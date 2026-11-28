@@ -1,4 +1,4 @@
-"""🇺🇸 미국주식(NASDAQ/NYSE) 데이터 로더 및 CAN SLIM 스크리너."""
+"""🇺🇸 미국주식(NASDAQ 100 + S&P 500 핵심 성장주 전수) 배치 로더 및 Stage 2 CAN SLIM 스크리너."""
 from __future__ import annotations
 
 import json
@@ -13,23 +13,47 @@ from core.base_detector import analyze_pivot_breakout
 from core.market_pulse import MarketPulseResult, evaluate_market_pulse
 from core.rs_rating import compute_rs_ratings
 
-# 미국 대표 성장/주도주 기본 유니버스 (티커: (기업명, KIS 거래소코드))
+# 미국 NASDAQ 100 + S&P 500 주도 성장주 100선 (티커: (기업명, KIS 거래소코드))
 DEFAULT_US_UNIVERSE: Dict[str, Tuple[str, str]] = {
-    "NVDA": ("NVIDIA", "NASD"),
-    "MSFT": ("Microsoft", "NASD"),
-    "AAPL": ("Apple", "NASD"),
-    "AMZN": ("Amazon", "NASD"),
-    "META": ("Meta Platforms", "NASD"),
-    "GOOGL": ("Alphabet", "NASD"),
-    "AVGO": ("Broadcom", "NASD"),
-    "TSLA": ("Tesla", "NASD"),
-    "PLTR": ("Palantir", "NASD"),
-    "AMD": ("AMD", "NASD"),
-    "LLY": ("Eli Lilly", "NYSE"),
-    "ANET": ("Arista Networks", "NYSE"),
-    "VST": ("Vistra Corp", "NYSE"),
-    "CRWD": ("CrowdStrike", "NASD"),
-    "NFLX": ("Netflix", "NASD"),
+    # 빅테크 / AI / 반도체
+    "NVDA": ("NVIDIA", "NASD"), "MSFT": ("Microsoft", "NASD"), "AAPL": ("Apple", "NASD"),
+    "AMZN": ("Amazon", "NASD"), "META": ("Meta Platforms", "NASD"), "GOOGL": ("Alphabet", "NASD"),
+    "AVGO": ("Broadcom", "NASD"), "TSLA": ("Tesla", "NASD"), "AMD": ("AMD", "NASD"),
+    "TSM": ("TSMC", "NYSE"), "ASML": ("ASML", "NASD"), "ARM": ("Arm Holdings", "NASD"),
+    "MU": ("Micron", "NASD"), "AMAT": ("Applied Materials", "NASD"), "LRCX": ("Lam Research", "NASD"),
+    "KLAC": ("KLA Corp", "NASD"), "QCOM": ("Qualcomm", "NASD"), "TXN": ("Texas Instruments", "NASD"),
+    "MRVL": ("Marvell Tech", "NASD"), "SMCI": ("Super Micro", "NASD"), "ANET": ("Arista Networks", "NYSE"),
+    "ORCL": ("Oracle", "NYSE"), "IBM": ("IBM", "NYSE"), "DELL": ("Dell Tech", "NYSE"),
+    "HPE": ("HP Enterprise", "NYSE"), "INTU": ("Intuit", "NASD"), "ADBE": ("Adobe", "NASD"),
+    # AI 소프트웨어 / 사이버보안 / 클라우드
+    "PLTR": ("Palantir", "NASD"), "CRWD": ("CrowdStrike", "NASD"), "PANW": ("Palo Alto", "NASD"),
+    "FTNT": ("Fortinet", "NASD"), "ZS": ("Zscaler", "NASD"), "NET": ("Cloudflare", "NYSE"),
+    "NOW": ("ServiceNow", "NYSE"), "CRM": ("Salesforce", "NYSE"), "SNOW": ("Snowflake", "NYSE"),
+    "DDOG": ("Datadog", "NASD"), "MDB": ("MongoDB", "NASD"), "APP": ("AppLovin", "NASD"),
+    "SHOP": ("Shopify", "NYSE"), "UBER": ("Uber", "NYSE"), "DASH": ("DoorDash", "NASD"),
+    "ABNB": ("Airbnb", "NASD"), "NFLX": ("Netflix", "NASD"), "SPOT": ("Spotify", "NYSE"),
+    "DUOL": ("Duolingo", "NASD"), "RBLX": ("Roblox", "NYSE"), "RDDT": ("Reddit", "NYSE"),
+    # 전력 / 에너지 / 원전 / 산업재 / 방산
+    "VST": ("Vistra Corp", "NYSE"), "CEG": ("Constellation Energy", "NASD"), "GEV": ("GE Vernova", "NYSE"),
+    "ETN": ("Eaton Corp", "NYSE"), "VRT": ("Vertiv", "NYSE"), "PWR": ("Quanta Services", "NYSE"),
+    "GE": ("GE Aerospace", "NYSE"), "CAT": ("Caterpillar", "NYSE"), "URI": ("United Rentals", "NYSE"),
+    "LMT": ("Lockheed Martin", "NYSE"), "RTX": ("RTX Corp", "NYSE"), "AXON": ("Axon Enterprise", "NASD"),
+    "HWM": ("Howmet Aerospace", "NYSE"), "TDG": ("TransDigm", "NYSE"), "FIX": ("Comfort Systems", "NYSE"),
+    "XOM": ("Exxon Mobil", "NYSE"), "CVX": ("Chevron", "NYSE"), "SLB": ("SLB", "NYSE"),
+    # 헬스케어 / 바이오 / 의료기기
+    "LLY": ("Eli Lilly", "NYSE"), "NVO": ("Novo Nordisk", "NYSE"), "ISRG": ("Intuitive Surgical", "NASD"),
+    "VRTX": ("Vertex Pharma", "NASD"), "REGN": ("Regeneron", "NASD"), "BSX": ("Boston Scientific", "NYSE"),
+    "SYK": ("Stryker", "NYSE"), "UNH": ("UnitedHealth", "NYSE"), "ABBV": ("AbbVie", "NYSE"),
+    "TMO": ("Thermo Fisher", "NYSE"), "DHR": ("Danaher", "NYSE"), "GILD": ("Gilead Sciences", "NASD"),
+    # 소비재 / 리테일 / 금융 / 핀테크
+    "WMT": ("Walmart", "NYSE"), "COST": ("Costco", "NASD"), "HD": ("Home Depot", "NYSE"),
+    "CMG": ("Chipotle", "NYSE"), "DECK": ("Deckers Outdoor", "NYSE"), "ONON": ("On Holding", "NYSE"),
+    "BKNG": ("Booking Holdings", "NASD"), "RCL": ("Royal Caribbean", "NYSE"), "MELI": ("MercadoLibre", "NASD"),
+    "JPM": ("JPMorgan Chase", "NYSE"), "GS": ("Goldman Sachs", "NYSE"), "MS": ("Morgan Stanley", "NYSE"),
+    "V": ("Visa", "NYSE"), "MA": ("Mastercard", "NYSE"), "AXP": ("American Express", "NYSE"),
+    "KKR": ("KKR & Co", "NYSE"), "APO": ("Apollo Global", "NYSE"), "BX": ("Blackstone", "NYSE"),
+    "COIN": ("Coinbase", "NASD"), "HOOD": ("Robinhood", "NASD"), "SOFI": ("SoFi Tech", "NASD"),
+    "NU": ("Nu Holdings", "NYSE"), "IBKR": ("Interactive Brokers", "NASD"), "PGR": ("Progressive", "NYSE"),
 }
 
 
@@ -37,25 +61,54 @@ def load_us_config(path: str = "us_market/config_us.yaml") -> Dict:
     return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
 
 
-def _fetch_yf_ohlcv(ticker: str, period: str = "1y") -> pd.DataFrame:
-    df = yf.download(ticker, period=period, progress=False, auto_adjust=True)
-    if df is None or df.empty:
-        return pd.DataFrame()
-    if isinstance(df.columns, pd.MultiIndex):
-        df.columns = df.columns.get_level_values(0)
-    return df[["Open", "High", "Low", "Close", "Volume"]].dropna()
+def _batch_fetch_yf(tickers: List[str], period: str = "1y") -> Dict[str, pd.DataFrame]:
+    """yfinance 배치 다운로드로 다수 미국 종목의 1년치 일봉을 초고속 수집합니다."""
+    if not tickers:
+        return {}
+    raw = yf.download(
+        tickers=tickers,
+        period=period,
+        group_by="ticker",
+        progress=False,
+        auto_adjust=True,
+        threads=True,
+    )
+    result: Dict[str, pd.DataFrame] = {}
+    if raw is None or raw.empty:
+        return result
+
+    if len(tickers) == 1:
+        t = tickers[0]
+        df = raw[["Open", "High", "Low", "Close", "Volume"]].dropna()
+        if not df.empty:
+            result[t] = df
+        return result
+
+    for t in tickers:
+        try:
+            if t in raw.columns.get_level_values(0):
+                df = raw[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
+                if len(df) >= 60:
+                    result[t] = df
+        except Exception:
+            continue
+    return result
 
 
 def run_us_screener(
     config_path: str = "us_market/config_us.yaml",
     universe: Dict[str, Tuple[str, str]] | None = None,
 ) -> Tuple[MarketPulseResult, List[Dict]]:
-    """미국주식 CAN SLIM(RS + 52주 신고가 근접 + 베이스/피벗 돌파 + M 추세) 스크리닝 실행."""
+    """미국주식 100선 전수 Stage 2 CAN SLIM 스크리닝 실행."""
     cfg = load_us_config(config_path)
     uni = universe or DEFAULT_US_UNIVERSE
 
+    bench_sym = cfg["market"]["benchmark_symbol"]
+    yf_list = [bench_sym] + list(uni.keys())
+    fetched = _batch_fetch_yf(yf_list, period="1y")
+
     # 1) 시장 추세(M) - NASDAQ (^IXIC)
-    nasdaq_df = _fetch_yf_ohlcv(cfg["market"]["benchmark_symbol"], period="1y")
+    nasdaq_df = fetched.get(bench_sym, pd.DataFrame())
     mp_cfg = cfg["market_pulse"]
     pulse = evaluate_market_pulse(
         nasdaq_df,
@@ -64,17 +117,15 @@ def run_us_screener(
         max_distribution_days_buy=mp_cfg["max_distribution_days_buy"],
     )
 
-    # 2) 종목별 일봉 수집
-    price_map: Dict[str, pd.DataFrame] = {}
-    for sym in uni.keys():
-        df = _fetch_yf_ohlcv(sym, period="1y")
-        if not df.empty:
-            price_map[sym] = df
+    # 2) 종목별 매핑
+    price_map: Dict[str, pd.DataFrame] = {
+        sym: fetched[sym] for sym in uni.keys() if sym in fetched
+    }
 
     # 3) RS Rating 산출 (L)
     rs_map = compute_rs_ratings(price_map)
 
-    # 4) 피벗/신고가/거래량(N, S) 분석
+    # 4) Stage 2 + 피벗/신고가/거래량(N, S) 분석
     cs_cfg = cfg["canslim"]
     risk_cfg = cfg["risk"]
     watchlist: List[Dict] = []
@@ -90,7 +141,24 @@ def run_us_screener(
             max_buy_slippage_pct=risk_cfg["max_buy_slippage_pct"],
         )
         name, exchange = uni[sym]
-        if rs >= cs_cfg["min_rs_rating"] or sig.is_breakout:
+        gap_to_pivot_pct = (
+            (sig.current_price - sig.pivot_price) / sig.pivot_price * 100.0
+            if sig.pivot_price > 0
+            else -99.0
+        )
+
+        if sig.is_breakout:
+            grade = "BREAKOUT"
+        elif sig.stage2_trend and sig.current_price > sig.pivot_price:
+            grade = "PRICE_BREAKOUT"
+        elif sig.stage2_trend and gap_to_pivot_pct >= -7.0 and rs >= 70:
+            grade = "PIVOT_READY"
+        elif sig.stage2_trend and rs >= 70:
+            grade = "STAGE2_LEADER"
+        else:
+            grade = "WATCH"
+
+        if grade != "WATCH" or rs >= cs_cfg["min_rs_rating"]:
             watchlist.append(
                 {
                     "symbol": sym,
@@ -99,21 +167,37 @@ def run_us_screener(
                     "rs_rating": rs,
                     "current_price": sig.current_price,
                     "pivot_price": sig.pivot_price,
+                    "gap_to_pivot_pct": round(gap_to_pivot_pct, 2),
                     "volume_ratio": sig.volume_ratio,
                     "distance_52w_pct": round(-sig.distance_from_52w_high * 100, 1),
                     "is_breakout": sig.is_breakout,
                     "stage2_trend": sig.stage2_trend,
+                    "grade": grade,
                     "reason": sig.reason,
                 }
             )
 
-    watchlist.sort(key=lambda x: (x["is_breakout"], x["rs_rating"]), reverse=True)
+    grade_order = {
+        "BREAKOUT": 4,
+        "PRICE_BREAKOUT": 3,
+        "PIVOT_READY": 2,
+        "STAGE2_LEADER": 1,
+        "WATCH": 0,
+    }
+    watchlist.sort(
+        key=lambda x: (grade_order.get(x["grade"], 0), x["stage2_trend"], x["rs_rating"]),
+        reverse=True,
+    )
 
     out_path = Path(cfg["universe"]["watchlist_file"])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(
         json.dumps(
-            {"market_pulse": pulse.__dict__, "watchlist": watchlist},
+            {
+                "scanned_count": len(price_map),
+                "market_pulse": pulse.__dict__,
+                "watchlist": watchlist,
+            },
             ensure_ascii=False,
             indent=2,
         ),
@@ -125,9 +209,9 @@ def run_us_screener(
 if __name__ == "__main__":
     p, wl = run_us_screener()
     print(f"[US 시장 추세(M)] {p.status} - {p.summary}")
-    for item in wl[:10]:
+    for item in wl[:15]:
         print(
-            f"  {item['symbol']} ({item['exchange']}) | RS:{item['rs_rating']} | "
-            f"현재가:${item['current_price']:,.2f} | 피벗:${item['pivot_price']:,.2f} | "
-            f"돌파:{item['is_breakout']} ({item['reason']})"
+            f"  [{item['grade']}] {item['symbol']} ({item['exchange']}) | RS:{item['rs_rating']} | "
+            f"현재가:${item['current_price']:,.2f} | 피벗:${item['pivot_price']:,.2f} ({item['gap_to_pivot_pct']:+.1f}%) | "
+            f"거래량:{item['volume_ratio']:.2f}x | Stage2:{item['stage2_trend']}"
         )

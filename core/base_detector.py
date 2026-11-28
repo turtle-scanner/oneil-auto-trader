@@ -74,10 +74,28 @@ def analyze_pivot_breakout(
     dist_52w = (high_52w - current_price) / high_52w if high_52w > 0 else 1.0
     is_near_52w = dist_52w <= max_distance_52w_high
 
-    # 이동평균선 (Stage 2 상승 추세 필터: 현재가 > 50일선 > 200일선)
+    # 이동평균선 (오닐 + 미너비니 Stage 2 완벽 정배열 템플릿)
+    # 1) 현재가 > 50일선 > 150일선 > 200일선
+    # 2) 200일선이 20거래일 전보다 우상향
+    # 3) 현재가가 52주 저점 대비 +25% 이상
     ma50 = float(close.rolling(50).mean().iloc[-1])
-    ma200 = float(close.rolling(200).mean().iloc[-1]) if len(close) >= 200 else ma50
-    stage2_trend = (current_price >= ma50) and (ma50 >= ma200 * 0.98)
+    ma150 = float(close.rolling(150).mean().iloc[-1]) if len(close) >= 150 else ma50
+    ma200_series = close.rolling(200).mean()
+    ma200 = float(ma200_series.iloc[-1]) if len(close) >= 200 else ma150
+    ma200_prev = (
+        float(ma200_series.iloc[-21])
+        if len(close) >= 221 and not pd.isna(ma200_series.iloc[-21])
+        else ma200
+    )
+    low_52w = float(low.tail(252).min())
+    above_52w_low = (current_price >= low_52w * 1.25) if low_52w > 0 else False
+    stage2_trend = (
+        (current_price >= ma50)
+        and (ma50 >= ma150 * 0.99)
+        and (ma150 >= ma200 * 0.99)
+        and (ma200 >= ma200_prev)
+        and above_52w_low
+    )
 
     # 50일 평균 거래량 (당일 제외 직전 50일)
     avg_vol_50d = float(volume.iloc[-51:-1].mean()) if len(volume) > 51 else float(volume.mean())

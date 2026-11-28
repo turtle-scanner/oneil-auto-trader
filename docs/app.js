@@ -111,15 +111,27 @@ function renderMarket(marketKey) {
   if (watchlist.length === 0) {
     wlTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
   } else {
-    wlTbody.innerHTML = watchlist.map((w) => `
+    wlTbody.innerHTML = watchlist.map((w) => {
+      let statusBadge = '<span style="color:#9ca3af;">관찰중</span>';
+      if (w.grade === "BREAKOUT" || w.is_breakout) {
+        statusBadge = '<span class="badge badge-green">🔥 Stage2 피벗 돌파</span>';
+      } else if (w.grade === "PRICE_BREAKOUT") {
+        statusBadge = '<span class="badge badge-yellow">⚡ 가격 돌파(거래량 대기)</span>';
+      } else if (w.grade === "PIVOT_READY") {
+        statusBadge = '<span class="badge badge-paper">👀 Stage2 피벗 임박</span>';
+      } else if (w.grade === "STAGE2_LEADER") {
+        statusBadge = '<span class="badge badge-paper">📈 Stage2 주도주</span>';
+      }
+      return `
       <tr>
         <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span></td>
         <td><strong>${w.rs_rating}</strong></td>
         <td>${formatMoney(w.current_price, cur)}</td>
         <td>${formatMoney(w.pivot_price, cur)}</td>
         <td>${Number(w.volume_ratio || 0).toFixed(2)}x</td>
-        <td>${w.is_breakout ? '<span class="badge badge-green">🔥 피벗 돌파</span>' : '<span style="color:#9ca3af;">관찰중</span>'}</td>
-      </tr>`).join("");
+        <td>${statusBadge}</td>
+      </tr>`;
+    }).join("");
   }
 
   // 6. 최근 매매 내역
