@@ -191,3 +191,94 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
   font-size: 12px;
   color: var(--muted);
 }
+
+/* ==========================================
+   📱 삼성 갤럭시 등 스마트폰 세로 화면 최적화 (<= 640px)
+   ========================================== */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .logo { font-size: 22px; }
+  .brand h1 { font-size: 15px; }
+  .subtitle { font-size: 11px; }
+  .topbar-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .btn-ghost { padding: 5px 8px; font-size: 11px; }
+  .updated-at { width: 100%; font-size: 11px; }
+
+  .market-tabs {
+    padding: 10px 12px 0;
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 10px 6px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .container {
+    padding: 12px 12px 28px;
+    gap: 12px;
+  }
+
+  .status-banner {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+  .banner-direction { font-size: 24px; }
+  .banner-right {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .banner-stat span { font-size: 11px; }
+  .banner-stat strong { font-size: 14px; }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+  .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .card-header h2 { font-size: 14px; }
+
+  .pulse-metric {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .chart-wrap { height: 170px; }
+  .stock-chart-wrap { height: 240px; }
+  .volume-chart-wrap { height: 105px; }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+    padding: 0 4px;
+  }
+  table { font-size: 12px; }
+  th, td { padding: 8px 6px; }
+  th:first-child, td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--card);
+    z-index: 1;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+  }
+}
