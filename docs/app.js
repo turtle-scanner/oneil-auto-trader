@@ -2,6 +2,7 @@ let dashboardData = null;
 let activeMarket = "kr";
 let equityChart = null;
 let stockChart = null;
+let volumeChart = null;
 let selectedSymbol = null;
 
 function formatMoney(val, currency) {
@@ -289,6 +290,67 @@ function renderStockChart(item, currency, stopRate) {
         },
         y: {
           ticks: { color: "#9ca3af" },
+          grid: { color: "#1f2937" },
+        },
+      },
+    },
+  });
+
+  // 하단 거래량 막대그래프 + 50일 평균 거래량선
+  const volCanvas = document.getElementById("volumeChart");
+  if (!volCanvas) return;
+  const vCtx = volCanvas.getContext("2d");
+  if (volumeChart) volumeChart.destroy();
+
+  const isUSColor = document.body.classList.contains("us-color-mode");
+  const upCol = isUSColor ? "rgba(16, 185, 129, 0.72)" : "rgba(239, 68, 68, 0.72)";
+  const downCol = isUSColor ? "rgba(239, 68, 68, 0.65)" : "rgba(59, 130, 246, 0.65)";
+  const barColors = (c.up_day || []).map((isUp) => (isUp ? upCol : downCol));
+
+  volumeChart = new Chart(vCtx, {
+    data: {
+      labels: c.dates,
+      datasets: [
+        {
+          type: "bar",
+          label: "일별 거래량",
+          data: c.volume || [],
+          backgroundColor: barColors,
+          borderRadius: 2,
+          order: 2,
+        },
+        {
+          type: "line",
+          label: "50일 평균 거래량",
+          data: c.vol_ma50 || [],
+          borderColor: "#fbbf24",
+          borderWidth: 1.6,
+          pointRadius: 0,
+          tension: 0.1,
+          order: 1,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: "#d1d5db", boxWidth: 12, font: { size: 11 } },
+        },
+      },
+      scales: {
+        x: {
+          ticks: { color: "#9ca3af", maxTicksLimit: 8 },
+          grid: { display: false },
+        },
+        y: {
+          ticks: {
+            color: "#9ca3af",
+            maxTicksLimit: 3,
+            callback: (v) => (v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : v),
+          },
           grid: { color: "#1f2937" },
         },
       },

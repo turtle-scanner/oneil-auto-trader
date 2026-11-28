@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=5" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body class="kr-color-mode">
@@ -119,6 +119,9 @@
       <div class="stock-chart-wrap">
         <canvas id="stockChart"></canvas>
       </div>
+      <div class="volume-chart-wrap">
+        <canvas id="volumeChart"></canvas>
+      </div>
     </section>
 
     <!-- 5. 오늘의 CAN SLIM 관심종목 + 최근 매매 기록 -->
@@ -174,6 +177,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
