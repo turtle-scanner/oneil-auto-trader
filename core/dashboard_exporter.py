@@ -1,0 +1,71 @@
+"""
+GitHub Pages 웹 대시보드(docs/index.html)가 읽어올 JSON 상태 데이터 생성기.
+국내(KR) / 미국(US) 계좌의 상승·하락 수익률, 시장 추세(M), 보유종목, CAN SLIM 관심종목, 자산 추이를 통합 저장합니다.
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+DEFAULT_DASHBOARD_PATH = Path("docs/data/dashboard_data.json")
+
+
+def load_dashboard_data(path: Path = DEFAULT_DASHBOARD_PATH) -> Dict[str, Any]:
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {
+        "updated_at": "",
+        "mode": "PAPER",
+        "kr": _empty_market_payload("KR", "KRW"),
+        "us": _empty_market_payload("US", "USD"),
+    }
+
+
+def _empty_market_payload(market: str, currency: str) -> Dict[str, Any]:
+    return {
+        "market": market,
+        "currency": currency,
+        "total_equity": 0.0,
+        "available_cash": 0.0,
+        "daily_pnl": 0.0,
+        "daily_pnl_pct": 0.0,
+        "total_pnl": 0.0,
+        "total_pnl_pct": 0.0,
+        "market_pulse": {
+            "status": "UNKNOWN",
+            "allow_new_buys": False,
+            "distribution_days": 0,
+            "summary": "데이터 갱신 전",
+        },
+        "holdings": [],
+        "watchlist": [],
+        "equity_history": [],
+        "recent_trades": [],
+    }
+
+
+def update_market_dashboard(
+    market_key: str,
+    payload: Dict[str, Any],
+    mode: str = "PAPER",
+    path: Path = DEFAULT_DASHBOARD_PATH,
+) -> Path:
+    """국내('kr') 또는 미국('us') 데이터를 병합해 docs/data/dashboard_data.json에 저장합니다."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = load_dashboard_data(path)
+    data["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S KST")
+    data["mode"] = mode
+    data[market_key.lower()] = payload
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 로컬에서 docs/index.html을 더블클릭(file://)으로 열 때도 CORS 없이 바로 보이도록 JS 파일 동시 생성
+    js_path = path.with_suffix(".js")
+    js_path.write_text(
+        f"window.ONEIL_DASHBOARD_DATA = {json.dumps(data, ensure_ascii=False, indent=2)};\n",
+        encoding="utf-8",
+    )
+    return path

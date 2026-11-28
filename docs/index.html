@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body class="kr-color-mode">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📈</span>
+      <div>
+        <h1>O'NEIL CAN SLIM TRADER</h1>
+        <p class="subtitle">한국투자증권(KIS) 국내 · 미국 독립 자동매매 현황판</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <span id="mode-badge" class="badge badge-paper">모의투자 (PAPER)</span>
+      <button id="color-toggle" class="btn-ghost" title="한국식(상승 빨강) / 미국식(상승 초록) 색상 전환">
+        🎨 한국식 색상 (▲빨강/▼파랑)
+      </button>
+      <span id="updated-at" class="updated-at">갱신: -</span>
+    </div>
+  </header>
+
+  <nav class="market-tabs">
+    <button class="tab-btn active" data-market="kr">🇰🇷 국내주식 (KOSPI/KOSDAQ · KRW)</button>
+    <button class="tab-btn" data-market="us">🇺🇸 미국주식 (NASDAQ/NYSE · USD)</button>
+  </nav>
+
+  <main class="container">
+    <!-- 1. 한눈에 보는 상승/하락 메인 배너 -->
+    <section id="status-banner" class="status-banner neutral">
+      <div class="banner-left">
+        <div class="banner-label">현재 계좌 수익 상태</div>
+        <div id="banner-direction" class="banner-direction">보합 0.00%</div>
+      </div>
+      <div class="banner-right">
+        <div class="banner-stat">
+          <span>총 평가자산</span>
+          <strong id="kpi-equity">-</strong>
+        </div>
+        <div class="banner-stat">
+          <span>평가 손익</span>
+          <strong id="kpi-pnl">-</strong>
+        </div>
+        <div class="banner-stat">
+          <span>주문 가능 현금</span>
+          <strong id="kpi-cash">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 시장 추세(M) 신호등 + 자산 추이 차트 -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>🚦 오닐 시장 추세 (M : Market Direction)</h2>
+          <span id="pulse-badge" class="badge">-</span>
+        </div>
+        <div class="pulse-body">
+          <div class="pulse-metric">
+            <span>최근 25일 분배일(Distribution Day)</span>
+            <strong id="pulse-dist-days">0일</strong>
+          </div>
+          <div class="pulse-metric">
+            <span>신규 피벗 돌파 매수 허용</span>
+            <strong id="pulse-allow-buy">-</strong>
+          </div>
+          <p id="pulse-summary" class="pulse-summary">-</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>📊 계좌 자산 추이</h2>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="equityChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 보유 종목 및 -7% 손절 / +20% 익절 게이지 -->
+    <section class="card">
+      <div class="card-header">
+        <h2>💼 보유 종목 & 오닐 손절(-7%) / 익절(+20%) 모니터링</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>종목</th>
+              <th>수량</th>
+              <th>평균단가</th>
+              <th>현재가</th>
+              <th>수익률</th>
+              <th>-7% 손절 ⟷ +20% 익절 위치</th>
+            </tr>
+          </thead>
+          <tbody id="holdings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. 오늘의 CAN SLIM 관심종목 + 최근 매매 기록 -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2>🎯 CAN SLIM 관심종목 (RS & 피벗 돌파)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>종목</th>
+                <th>RS</th>
+                <th>현재가</th>
+                <th>피벗가</th>
+                <th>거래량배수</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody id="watchlist-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>🧾 최근 자동매매 내역</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>시각</th>
+                <th>종목</th>
+                <th>구분</th>
+                <th>수량</th>
+                <th>체결가</th>
+                <th>손익</th>
+              </tr>
+            </thead>
+            <tbody id="trades-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    윌리엄 오닐 CAN SLIM 자동매매 대시보드 · GitHub Pages 정적 웹 호스팅 지원
+  </footer>
+
+  <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
+  <script src="data/dashboard_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

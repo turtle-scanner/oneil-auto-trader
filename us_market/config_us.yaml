@@ -1,0 +1,43 @@
+# ==========================================
+# 🇺🇸 미국주식 (NASDAQ / NYSE) 오닐 CAN SLIM 설정
+# ==========================================
+market:
+  name: "US"
+  currency: "USD"
+  benchmark_symbol: "^IXIC"       # NASDAQ 종합지수 (Market Direction 판별용)
+  default_exchange: "NASD"        # KIS 해외주식 기본 거래소 코드 (NASD / NYSE / AMEX)
+  timezone: "America/New_York"
+  open_time: "09:30"
+  close_time: "16:00"
+
+# CAN SLIM 스크리닝 기준
+canslim:
+  min_quarterly_eps_growth: 0.25  # C: 최근 분기 EPS YoY +25% 이상
+  min_annual_eps_growth: 0.25     # A: 연간 EPS 성장률 +25% 이상
+  min_roe: 0.17                   # A: ROE 17% 이상
+  min_rs_rating: 85               # L: 상대강도(RS) 85 이상 (미국장은 주도주 집중)
+  max_distance_from_52w_high: 0.15 # N: 52주 신고가 대비 15% 이내 근접
+  min_avg_volume_50d: 300000      # S: 최소 50일 평균 거래량 (유동성 필터)
+  breakout_volume_ratio: 1.5      # S: 피벗 돌파 시 거래량 >= 50일 평균의 150%
+
+# 시장 추세 (M - Distribution Day) 기준
+market_pulse:
+  distribution_drop_pct: -0.002   # 지수 -0.2% 이상 하락 + 전일 대비 거래량 증가 = 분배일
+  lookback_days: 25               # 최근 25거래일 기준
+  max_distribution_days_buy: 4    # 분배일 4일 이하일 때만 신규 매수 허용
+
+# 매매 및 리스크 관리 (오닐의 철칙)
+risk:
+  stop_loss_pct: -0.075           # -7.5% 도달 시 예외 없이 전량 손절
+  take_profit_pct: 0.20           # +20% 도달 시 1차 분할 익절
+  partial_take_profit_ratio: 0.50 # +20% 도달 시 보유 수량의 50% 익절
+  trailing_ma_period: 50          # 나머지 물량은 50일(10주) 이동평균선 이탈 시 청산
+  max_positions: 5                # 최대 동시 보유 종목 수
+  max_position_weight: 0.20       # 종목당 최대 투자 비중 (계좌의 20%)
+  max_buy_slippage_pct: 0.05      # 피벗 포인트 대비 +5% 이내 추격매수만 허용
+
+# 감시 유니버스 (S&P500 / NASDAQ100 주요 성장주 및 커스텀 리스트)
+universe:
+  preset: "NASDAQ100_GROWTH"
+  watchlist_file: "us_market/data/watchlist_us.json"
+  positions_file: "us_market/data/positions_us.json"

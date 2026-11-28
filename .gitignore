@@ -1,0 +1,10 @@
+# 보안: API 키 및 토큰 캐시는 절대 GitHub에 업로드 금지!
+.env
+.kis_token_*.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log
+kr_market/data/*.json
+us_market/data/*.json

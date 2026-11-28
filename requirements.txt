@@ -1,0 +1,15 @@
+# 윌리엄 오닐(CAN SLIM) 국내/미국 자동매매 시스템 필수 패키지
+pandas>=2.1.0
+numpy>=1.26.0
+requests>=2.31.0
+PyYAML>=6.0.1
+python-dotenv>=1.0.0
+
+# 데이터 수집 (국내/미국)
+yfinance>=0.2.40
+finance-datareader>=0.9.90
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+
+# 스케줄링 및 알림 (선택)
+schedule>=1.2.1
