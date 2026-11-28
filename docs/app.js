@@ -391,19 +391,43 @@ function renderEquityChart(history, currency) {
   });
 }
 
-async function initDashboard() {
+async function fetchLatestData() {
   try {
-    const res = await fetch(`data/dashboard_data.json?t=${Date.now()}`);
+    const res = await fetch(`data/dashboard_data.json?t=${Date.now()}`, { cache: "no-store" });
     if (res.ok) {
       dashboardData = await res.json();
+      renderMarket(activeMarket);
+      return true;
     }
   } catch (e) {
     // file:// 로컬 실행 시 dashboard_data.js 폴백 사용
   }
-  if (!dashboardData && window.ONEIL_DASHBOARD_DATA) {
+  return false;
+}
+
+async function initDashboard() {
+  const ok = await fetchLatestData();
+  if (!ok && !dashboardData && window.ONEIL_DASHBOARD_DATA) {
     dashboardData = window.ONEIL_DASHBOARD_DATA;
+    renderMarket(activeMarket);
   }
-  renderMarket(activeMarket);
+
+  // localhost 실시간 서버 모드일 때 60초마다 자동 새로고침 + 카운트다운 표시
+  const isLocalServer = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  if (isLocalServer) {
+    let remain = 60;
+    const updEl = document.getElementById("updated-at");
+    setInterval(async () => {
+      remain -= 1;
+      if (remain <= 0) {
+        remain = 60;
+        await fetchLatestData();
+      }
+      if (updEl && dashboardData) {
+        updEl.textContent = `🔴 LIVE 60초 자동갱신 (${remain}초 후) · 최근: ${dashboardData.updated_at || "-"}`;
+      }
+    }, 1000);
+  }
 }
 
 document.querySelectorAll(".tab-btn").forEach((btn) => {
