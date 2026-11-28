@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28 21:23:48 KST",
+  "updated_at": "2026-11-28 21:43:31 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -1140,7 +1140,12 @@
             true,
             false
           ]
-        }
+        },
+        "q_eps_growth_pct": 375.5,
+        "rev_growth_pct": 49.5,
+        "roe_pct": 37.6,
+        "ca_pass": true,
+        "ca_label": "✅ EPS +376% · ROE 38%"
       },
       {
         "symbol": "003490",
@@ -2255,7 +2260,12 @@
             false,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": null,
+        "rev_growth_pct": 21.4,
+        "roe_pct": 6.2,
+        "ca_pass": false,
+        "ca_label": "매출 +21% · ROE 6%"
       },
       {
         "symbol": "011200",
@@ -3370,7 +3380,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 405.9,
+        "rev_growth_pct": 52.5,
+        "roe_pct": 10.2,
+        "ca_pass": false,
+        "ca_label": "EPS +406% · ROE 10%"
       },
       {
         "symbol": "009150",
@@ -4485,7 +4500,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 113.2,
+        "rev_growth_pct": 30.3,
+        "roe_pct": 13.0,
+        "ca_pass": false,
+        "ca_label": "EPS +113% · ROE 13%"
       },
       {
         "symbol": "041510",
@@ -5600,7 +5620,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": -84.0,
+        "rev_growth_pct": -10.5,
+        "roe_pct": 7.1,
+        "ca_pass": false,
+        "ca_label": "EPS -84% · ROE 7%"
       },
       {
         "symbol": "068270",
@@ -6715,7 +6740,12 @@
             false,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": -77.4,
+        "rev_growth_pct": 53.1,
+        "roe_pct": 7.7,
+        "ca_pass": false,
+        "ca_label": "EPS -77% · ROE 8%"
       },
       {
         "symbol": "018260",
@@ -7830,7 +7860,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": -9.6,
+        "rev_growth_pct": 11.2,
+        "roe_pct": 6.3,
+        "ca_pass": false,
+        "ca_label": "EPS -10% · ROE 6%"
       },
       {
         "symbol": "090430",
@@ -8945,7 +8980,12 @@
             false,
             false
           ]
-        }
+        },
+        "q_eps_growth_pct": -14.8,
+        "rev_growth_pct": 11.1,
+        "roe_pct": 5.2,
+        "ca_pass": false,
+        "ca_label": "EPS -15% · ROE 5%"
       },
       {
         "symbol": "034730",
@@ -10060,7 +10100,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 491.7,
+        "rev_growth_pct": 38.4,
+        "roe_pct": 38.9,
+        "ca_pass": true,
+        "ca_label": "✅ EPS +492% · ROE 39%"
       },
       {
         "symbol": "138040",
@@ -11175,7 +11220,12 @@
             false,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 6.9,
+        "rev_growth_pct": 35.2,
+        "roe_pct": 20.5,
+        "ca_pass": true,
+        "ca_label": "✅ EPS +7% · ROE 20%"
       }
     ],
     "equity_history": [],
@@ -12321,7 +12371,12 @@
             false,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 33.5,
+        "rev_growth_pct": 36.3,
+        "roe_pct": 14.9,
+        "ca_pass": false,
+        "ca_label": "EPS +34% · ROE 15%"
       },
       {
         "symbol": "LLY",
@@ -13437,7 +13492,12 @@
             false,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 15.5,
+        "rev_growth_pct": 38.6,
+        "roe_pct": 86.0,
+        "ca_pass": true,
+        "ca_label": "✅ EPS +16% · ROE 86%"
       },
       {
         "symbol": "V",
@@ -14553,7 +14613,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 17.9,
+        "rev_growth_pct": 13.2,
+        "roe_pct": 63.5,
+        "ca_pass": false,
+        "ca_label": "EPS +18% · ROE 64%"
       },
       {
         "symbol": "ABBV",
@@ -15669,7 +15734,12 @@
             false,
             false
           ]
-        }
+        },
+        "q_eps_growth_pct": 2167.7,
+        "rev_growth_pct": 10.3,
+        "roe_pct": null,
+        "ca_pass": false,
+        "ca_label": "EPS +2168%"
       },
       {
         "symbol": "TMO",
@@ -16785,7 +16855,12 @@
             false,
             false
           ]
-        }
+        },
+        "q_eps_growth_pct": 6.5,
+        "rev_growth_pct": 9.1,
+        "roe_pct": 13.4,
+        "ca_pass": false,
+        "ca_label": "EPS +6% · ROE 13%"
       },
       {
         "symbol": "GILD",
@@ -17901,7 +17976,12 @@
             false,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": -20.4,
+        "rev_growth_pct": 6.8,
+        "roe_pct": -22.4,
+        "ca_pass": false,
+        "ca_label": "EPS -20% · ROE -22%"
       },
       {
         "symbol": "MA",
@@ -19017,7 +19097,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 17.9,
+        "rev_growth_pct": 14.0,
+        "roe_pct": 231.4,
+        "ca_pass": false,
+        "ca_label": "EPS +18% · ROE 231%"
       },
       {
         "symbol": "AAPL",
@@ -19538,7 +19623,7 @@
             279.5,
             277.8,
             276.09,
-            275.5,
+            275.51,
             276.64,
             276.84,
             276.62,
@@ -20133,7 +20218,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 11.8,
+        "rev_growth_pct": 11.7,
+        "roe_pct": 142.3,
+        "ca_pass": false,
+        "ca_label": "EPS +12% · ROE 142%"
       },
       {
         "symbol": "SPOT",
@@ -21249,7 +21339,12 @@
             true,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": -42.4,
+        "rev_growth_pct": 16.3,
+        "roe_pct": 35.8,
+        "ca_pass": false,
+        "ca_label": "EPS -42% · ROE 36%"
       },
       {
         "symbol": "COST",
@@ -22365,7 +22460,12 @@
             false,
             true
           ]
-        }
+        },
+        "q_eps_growth_pct": 14.9,
+        "rev_growth_pct": 11.1,
+        "roe_pct": 28.4,
+        "ca_pass": false,
+        "ca_label": "EPS +15% · ROE 28%"
       }
     ],
     "equity_history": [],

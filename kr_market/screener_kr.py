@@ -11,6 +11,7 @@ import yfinance as yf
 
 from core.base_detector import analyze_pivot_breakout
 from core.chart_builder import build_bollinger_chart_data
+from core.fundamentals import fetch_ca_fundamentals
 from core.market_pulse import MarketPulseResult, evaluate_market_pulse
 from core.rs_rating import compute_rs_ratings
 
@@ -248,11 +249,18 @@ def run_kr_screener(
         reverse=True,
     )
 
-    # 상위 12개 종목에만 웹 차트(볼린저 밴드 + 50일선) 데이터 첨부
+    # 상위 12개 종목에 웹 차트(볼린저+거래량) + 실적(C·A: 분기 이익성장률 & ROE) 첨부
     for item in watchlist[:12]:
         df_sym = price_map.get(item["symbol"])
         if df_sym is not None:
             item["chart"] = build_bollinger_chart_data(df_sym, days=120)
+        yf_sym = uni[item["symbol"]][1]
+        ca = fetch_ca_fundamentals(
+            yf_sym,
+            min_quarterly_growth=cs_cfg["min_quarterly_eps_growth"],
+            min_roe=cs_cfg["min_roe"],
+        )
+        item.update(ca)
 
     out_path = Path(cfg["universe"]["watchlist_file"])
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -33,6 +33,8 @@ def run_us_trading_cycle(dry_run: bool = True) -> None:
 
     pulse, watchlist = run_us_screener()
     notify(f"NASDAQ 추세(M): {pulse.status} - {pulse.summary}", tag="US")
+    if pulse.ftd_detected:
+        notify(f"🚨 [미국장 FTD 알림] {pulse.ftd_summary}", tag="US-FTD")
 
     recent_trades: List[Dict] = []
 

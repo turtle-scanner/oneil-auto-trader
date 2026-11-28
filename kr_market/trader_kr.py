@@ -33,6 +33,8 @@ def run_kr_trading_cycle(dry_run: bool = True) -> None:
 
     pulse, watchlist = run_kr_screener()
     notify(f"KOSPI 추세(M): {pulse.status} - {pulse.summary}", tag="KR")
+    if pulse.ftd_detected:
+        notify(f"🚨 [한국장 FTD 알림] {pulse.ftd_summary}", tag="KR-FTD")
 
     recent_trades: List[Dict] = []
 

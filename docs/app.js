@@ -4,6 +4,17 @@ let equityChart = null;
 let stockChart = null;
 let volumeChart = null;
 let selectedSymbol = null;
+let privacyMode = localStorage.getItem("oneil_privacy_mode") === "true";
+
+function formatAccountMoney(val, currency) {
+  if (privacyMode) return "••••••";
+  return formatMoney(val, currency);
+}
+
+function formatSignedAccountMoney(val, currency) {
+  if (privacyMode) return "••••••";
+  return formatSignedMoney(val, currency);
+}
 
 function formatMoney(val, currency) {
   const num = Number(val || 0);
@@ -54,11 +65,11 @@ function renderMarket(marketKey) {
     dirEl.textContent = `■ 보합 0.00%`;
   }
 
-  document.getElementById("kpi-equity").textContent = formatMoney(m.total_equity, cur);
+  document.getElementById("kpi-equity").textContent = formatAccountMoney(m.total_equity, cur);
   const pnlEl = document.getElementById("kpi-pnl");
-  pnlEl.textContent = formatSignedMoney(m.total_pnl, cur);
+  pnlEl.textContent = formatSignedAccountMoney(m.total_pnl, cur);
   pnlEl.className = pnlClass(pct);
-  document.getElementById("kpi-cash").textContent = formatMoney(m.available_cash, cur);
+  document.getElementById("kpi-cash").textContent = formatAccountMoney(m.available_cash, cur);
 
   // 2. 시장 추세 (M)
   const mp = m.market_pulse || {};
@@ -102,8 +113,8 @@ function renderMarket(marketKey) {
       return `
         <tr>
           <td><strong>${h.name || h.symbol}</strong> <span style="color:#9ca3af;">(${h.symbol})</span></td>
-          <td>${h.quantity}주</td>
-          <td>${formatMoney(h.avg_price, cur)}</td>
+          <td>${privacyMode ? "••" : `${h.quantity}주`}</td>
+          <td>${formatAccountMoney(h.avg_price, cur)}</td>
           <td>${formatMoney(h.current_price, cur)}</td>
           <td style="color:#f87171;font-weight:700;">${formatMoney(stopPrice, cur)}</td>
           <td class="${pnlClass(r)}">${r > 0 ? "+" : ""}${r.toFixed(2)}%</td>
@@ -120,7 +131,7 @@ function renderMarket(marketKey) {
   const wlTbody = document.getElementById("watchlist-tbody");
   const watchlist = m.watchlist || [];
   if (watchlist.length === 0) {
-    wlTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
+    wlTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
     renderStockChart(null, cur, stopRate);
   } else {
     if (!selectedSymbol || !watchlist.some((w) => w.symbol === selectedSymbol)) {
@@ -130,6 +141,8 @@ function renderMarket(marketKey) {
       const baseRef = Number(w.pivot_price || w.current_price || 0);
       const stopPrice = Number(w.stop_loss_price || (baseRef * stopRate));
       const isSelected = w.symbol === selectedSymbol;
+      const caLabel = w.ca_label || "-";
+      const caColor = w.ca_pass ? "#34d399" : "#9ca3af";
       let statusBadge = '<span style="color:#9ca3af;">관찰중</span>';
       if (w.grade === "BREAKOUT" || w.is_breakout) {
         statusBadge = '<span class="badge badge-green">🔥 Stage2 피벗 돌파</span>';
@@ -144,6 +157,7 @@ function renderMarket(marketKey) {
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
         <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span></td>
         <td><strong>${w.rs_rating}</strong></td>
+        <td style="color:${caColor};font-size:12px;">${caLabel}</td>
         <td>${formatMoney(w.current_price, cur)}</td>
         <td>${formatMoney(w.pivot_price, cur)}</td>
         <td style="color:#f87171;font-weight:700;">${formatMoney(stopPrice, cur)}</td>
@@ -451,5 +465,19 @@ document.getElementById("color-toggle").addEventListener("click", (e) => {
     e.target.textContent = "🎨 한국식 색상 (▲빨강/▼파랑)";
   }
 });
+
+const privacyBtn = document.getElementById("privacy-toggle");
+if (privacyBtn) {
+  const syncPrivacyLabel = () => {
+    privacyBtn.textContent = privacyMode ? "🔒 금액 숨김 ON" : "👁️ 금액 표시";
+  };
+  syncPrivacyLabel();
+  privacyBtn.addEventListener("click", () => {
+    privacyMode = !privacyMode;
+    localStorage.setItem("oneil_privacy_mode", String(privacyMode));
+    syncPrivacyLabel();
+    renderMarket(activeMarket);
+  });
+}
 
 initDashboard();
