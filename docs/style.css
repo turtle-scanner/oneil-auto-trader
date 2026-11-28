@@ -136,6 +136,8 @@ body {
 .card-header h2 { font-size: 15px; font-weight: 700; }
 
 .badge {
+  display: inline-block;
+  white-space: nowrap;
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
@@ -162,7 +164,7 @@ body {
 
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #1f2937; }
+th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #1f2937; white-space: nowrap; }
 th { color: var(--muted); font-weight: 600; font-size: 12px; }
 
 .txt-up { color: var(--up); font-weight: 700; }
