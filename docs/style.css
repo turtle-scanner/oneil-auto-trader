@@ -161,6 +161,10 @@ body {
 .pulse-summary { font-size: 13px; color: var(--muted); }
 
 .chart-wrap { position: relative; height: 210px; }
+.stock-chart-wrap { position: relative; height: 320px; }
+tr.clickable-row { cursor: pointer; transition: background 0.12s ease; }
+tr.clickable-row:hover { background: rgba(96, 165, 250, 0.12); }
+tr.clickable-row.selected-row { background: rgba(96, 165, 250, 0.22); }
 
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }

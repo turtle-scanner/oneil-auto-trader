@@ -10,6 +10,7 @@ import yaml
 import yfinance as yf
 
 from core.base_detector import analyze_pivot_breakout
+from core.chart_builder import build_bollinger_chart_data
 from core.market_pulse import MarketPulseResult, evaluate_market_pulse
 from core.rs_rating import compute_rs_ratings
 
@@ -247,6 +248,12 @@ def run_kr_screener(
         key=lambda x: (grade_order.get(x["grade"], 0), x["stage2_trend"], x["rs_rating"]),
         reverse=True,
     )
+
+    # 상위 12개 종목에만 웹 차트(볼린저 밴드 + 50일선) 데이터 첨부
+    for item in watchlist[:12]:
+        df_sym = price_map.get(item["symbol"])
+        if df_sym is not None:
+            item["chart"] = build_bollinger_chart_data(df_sym, days=120)
 
     out_path = Path(cfg["universe"]["watchlist_file"])
     out_path.parent.mkdir(parents=True, exist_ok=True)

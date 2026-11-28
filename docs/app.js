@@ -1,6 +1,8 @@
 let dashboardData = null;
 let activeMarket = "kr";
 let equityChart = null;
+let stockChart = null;
+let selectedSymbol = null;
 
 function formatMoney(val, currency) {
   const num = Number(val || 0);
@@ -113,10 +115,15 @@ function renderMarket(marketKey) {
   const watchlist = m.watchlist || [];
   if (watchlist.length === 0) {
     wlTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
+    renderStockChart(null, cur, stopRate);
   } else {
+    if (!selectedSymbol || !watchlist.some((w) => w.symbol === selectedSymbol)) {
+      selectedSymbol = watchlist[0].symbol;
+    }
     wlTbody.innerHTML = watchlist.map((w) => {
       const baseRef = Number(w.pivot_price || w.current_price || 0);
       const stopPrice = Number(w.stop_loss_price || (baseRef * stopRate));
+      const isSelected = w.symbol === selectedSymbol;
       let statusBadge = '<span style="color:#9ca3af;">관찰중</span>';
       if (w.grade === "BREAKOUT" || w.is_breakout) {
         statusBadge = '<span class="badge badge-green">🔥 Stage2 피벗 돌파</span>';
@@ -128,7 +135,7 @@ function renderMarket(marketKey) {
         statusBadge = '<span class="badge badge-paper">📈 Stage2 주도주</span>';
       }
       return `
-      <tr>
+      <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
         <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span></td>
         <td><strong>${w.rs_rating}</strong></td>
         <td>${formatMoney(w.current_price, cur)}</td>
@@ -138,6 +145,16 @@ function renderMarket(marketKey) {
         <td>${statusBadge}</td>
       </tr>`;
     }).join("");
+
+    wlTbody.querySelectorAll("tr.clickable-row").forEach((row) => {
+      row.addEventListener("click", () => {
+        selectedSymbol = row.dataset.symbol;
+        renderMarket(activeMarket);
+      });
+    });
+
+    const selectedItem = watchlist.find((w) => w.symbol === selectedSymbol) || watchlist[0];
+    renderStockChart(selectedItem, cur, stopRate);
   }
 
   // 6. 최근 매매 내역
@@ -159,6 +176,119 @@ function renderMarket(marketKey) {
         </tr>`;
     }).join("");
   }
+}
+
+function renderStockChart(item, currency, stopRate) {
+  const titleEl = document.getElementById("stock-chart-title");
+  const metaEl = document.getElementById("stock-chart-meta");
+  const canvas = document.getElementById("stockChart");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (stockChart) stockChart.destroy();
+
+  if (!item || !item.chart || !item.chart.dates || item.chart.dates.length === 0) {
+    titleEl.textContent = "📈 종목 주가 & 볼린저 밴드 (20일, ±2σ)";
+    metaEl.textContent = "표시할 차트 데이터가 없습니다.";
+    return;
+  }
+
+  const c = item.chart;
+  const n = c.dates.length;
+  const pivot = Number(item.pivot_price || 0);
+  const stopPrice = Number(item.stop_loss_price || (pivot * stopRate));
+
+  titleEl.textContent = `📈 ${item.name || item.symbol} (${item.symbol}) 주가 & 볼린저 밴드 (20, 2)`;
+  metaEl.textContent = `현재가 ${formatMoney(item.current_price, currency)} · 피벗 ${formatMoney(pivot, currency)} · 손절 ${formatMoney(stopPrice, currency)} · RS ${item.rs_rating}`;
+
+  stockChart = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: c.dates,
+      datasets: [
+        {
+          label: "볼린저 상단 (+2σ)",
+          data: c.bb_upper,
+          borderColor: "rgba(96, 165, 250, 0.55)",
+          borderWidth: 1,
+          pointRadius: 0,
+          fill: false,
+        },
+        {
+          label: "볼린저 하단 (-2σ)",
+          data: c.bb_lower,
+          borderColor: "rgba(96, 165, 250, 0.55)",
+          backgroundColor: "rgba(96, 165, 250, 0.10)",
+          borderWidth: 1,
+          pointRadius: 0,
+          fill: "-1",
+        },
+        {
+          label: "볼린저 중심선 (20일)",
+          data: c.bb_mid,
+          borderColor: "rgba(251, 191, 36, 0.75)",
+          borderWidth: 1.2,
+          borderDash: [4, 4],
+          pointRadius: 0,
+          fill: false,
+        },
+        {
+          label: "50일 이동평균선",
+          data: c.ma50,
+          borderColor: "#a78bfa",
+          borderWidth: 1.6,
+          pointRadius: 0,
+          fill: false,
+        },
+        {
+          label: "종가",
+          data: c.close,
+          borderColor: "#f8fafc",
+          borderWidth: 2.2,
+          pointRadius: 0,
+          tension: 0.1,
+          fill: false,
+        },
+        {
+          label: "피벗가 (돌파선)",
+          data: Array(n).fill(pivot),
+          borderColor: "#34d399",
+          borderWidth: 1.3,
+          borderDash: [6, 4],
+          pointRadius: 0,
+          fill: false,
+        },
+        {
+          label: "손절가 (-7%)",
+          data: Array(n).fill(stopPrice),
+          borderColor: "#f87171",
+          borderWidth: 1.3,
+          borderDash: [6, 4],
+          pointRadius: 0,
+          fill: false,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: "#d1d5db", boxWidth: 14, font: { size: 11 } },
+        },
+      },
+      scales: {
+        x: {
+          ticks: { color: "#9ca3af", maxTicksLimit: 8 },
+          grid: { color: "#1f2937" },
+        },
+        y: {
+          ticks: { color: "#9ca3af" },
+          grid: { color: "#1f2937" },
+        },
+      },
+    },
+  });
 }
 
 function renderEquityChart(history, currency) {

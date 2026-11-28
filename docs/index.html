@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body class="kr-color-mode">
@@ -106,7 +106,18 @@
       </div>
     </section>
 
-    <!-- 4. 오늘의 CAN SLIM 관심종목 + 최근 매매 기록 -->
+    <!-- 4. 종목별 주가 & 볼린저 밴드(20, 2) + 피벗/손절 인터랙티브 차트 -->
+    <section class="card">
+      <div class="card-header">
+        <h2 id="stock-chart-title">📈 종목 주가 & 볼린저 밴드 (20일, ±2σ) · 피벗 / 손절선</h2>
+        <span id="stock-chart-meta" class="updated-at">아래 관심종목을 클릭하면 차트가 전환됩니다</span>
+      </div>
+      <div class="stock-chart-wrap">
+        <canvas id="stockChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 5. 오늘의 CAN SLIM 관심종목 + 최근 매매 기록 -->
     <section class="grid-2">
       <div class="card">
         <div class="card-header">
@@ -159,6 +170,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
