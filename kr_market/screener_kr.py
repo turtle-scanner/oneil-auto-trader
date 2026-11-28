@@ -217,6 +217,7 @@ def run_kr_screener(
             grade = "WATCH"
 
         if grade != "WATCH" or rs >= cs_cfg["min_rs_rating"]:
+            stop_loss_price = round(sig.pivot_price * (1.0 + risk_cfg["stop_loss_pct"]), 0)
             watchlist.append(
                 {
                     "symbol": code,
@@ -224,6 +225,7 @@ def run_kr_screener(
                     "rs_rating": rs,
                     "current_price": sig.current_price,
                     "pivot_price": sig.pivot_price,
+                    "stop_loss_price": stop_loss_price,
                     "gap_to_pivot_pct": round(gap_to_pivot_pct, 2),
                     "volume_ratio": sig.volume_ratio,
                     "distance_52w_pct": round(-sig.distance_from_52w_high * 100, 1),

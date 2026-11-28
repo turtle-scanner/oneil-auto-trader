@@ -80,11 +80,13 @@ function renderMarket(marketKey) {
   // 4. 보유종목 테이블
   const holdTbody = document.getElementById("holdings-tbody");
   const holdings = m.holdings || [];
+  const stopRate = marketKey === "us" ? 0.925 : 0.93;
   if (holdings.length === 0) {
-    holdTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">현재 보유 중인 종목이 없습니다.</td></tr>`;
+    holdTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#9ca3af;">현재 보유 중인 종목이 없습니다.</td></tr>`;
   } else {
     holdTbody.innerHTML = holdings.map((h) => {
       const r = Number(h.pnl_pct || 0);
+      const stopPrice = Number(h.stop_loss_price || (Number(h.avg_price || 0) * stopRate));
       // -7% ~ +20% 범위를 0~100% 게이지로 매핑
       const clamped = Math.max(-7, Math.min(20, r));
       const fillPct = ((clamped + 7) / 27) * 100;
@@ -95,6 +97,7 @@ function renderMarket(marketKey) {
           <td>${h.quantity}주</td>
           <td>${formatMoney(h.avg_price, cur)}</td>
           <td>${formatMoney(h.current_price, cur)}</td>
+          <td style="color:#f87171;font-weight:700;">${formatMoney(stopPrice, cur)}</td>
           <td class="${pnlClass(r)}">${r > 0 ? "+" : ""}${r.toFixed(2)}%</td>
           <td>
             <div class="gauge">
@@ -109,9 +112,11 @@ function renderMarket(marketKey) {
   const wlTbody = document.getElementById("watchlist-tbody");
   const watchlist = m.watchlist || [];
   if (watchlist.length === 0) {
-    wlTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
+    wlTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
   } else {
     wlTbody.innerHTML = watchlist.map((w) => {
+      const baseRef = Number(w.pivot_price || w.current_price || 0);
+      const stopPrice = Number(w.stop_loss_price || (baseRef * stopRate));
       let statusBadge = '<span style="color:#9ca3af;">관찰중</span>';
       if (w.grade === "BREAKOUT" || w.is_breakout) {
         statusBadge = '<span class="badge badge-green">🔥 Stage2 피벗 돌파</span>';
@@ -128,6 +133,7 @@ function renderMarket(marketKey) {
         <td><strong>${w.rs_rating}</strong></td>
         <td>${formatMoney(w.current_price, cur)}</td>
         <td>${formatMoney(w.pivot_price, cur)}</td>
+        <td style="color:#f87171;font-weight:700;">${formatMoney(stopPrice, cur)}</td>
         <td>${Number(w.volume_ratio || 0).toFixed(2)}x</td>
         <td>${statusBadge}</td>
       </tr>`;
