@@ -74,6 +74,11 @@ function renderMarket(marketKey) {
   }
   document.getElementById("pulse-dist-days").textContent = `${mp.distribution_days ?? 0}일`;
   document.getElementById("pulse-allow-buy").textContent = mp.allow_new_buys ? "✅ 허용" : "⛔ 차단";
+  const ftdEl = document.getElementById("pulse-ftd");
+  if (ftdEl) {
+    ftdEl.textContent = mp.ftd_summary || "⏳ FTD 대기 중";
+    ftdEl.style.color = mp.ftd_detected ? "#34d399" : "#fbbf24";
+  }
   document.getElementById("pulse-summary").textContent = mp.summary || "-";
 
   // 3. 자산 추이 차트

@@ -1,0 +1,36 @@
+{
+  "kr": {
+    "market": "KR (국내 15종목 vs KOSPI)",
+    "period": "2007-01-19 ~ 2026-11-27 (19.9년)",
+    "initial_capital": 10000000,
+    "final_equity": 73751170.36,
+    "total_return_pct": 637.51,
+    "cagr_pct": 10.59,
+    "mdd_pct": -18.46,
+    "bench_return_pct": 261.3,
+    "bench_cagr_pct": 6.68,
+    "bench_mdd_pct": -54.54,
+    "total_exits": 219,
+    "win_rate_pct": 62.56,
+    "avg_win_pct": 27.4,
+    "avg_loss_pct": -8.51,
+    "profit_factor": 5.38
+  },
+  "us": {
+    "market": "US (미국 15종목 vs NASDAQ)",
+    "period": "2007-01-17 ~ 2026-11-27 (19.9년)",
+    "initial_capital": 10000,
+    "final_equity": 43665.19,
+    "total_return_pct": 336.65,
+    "cagr_pct": 7.7,
+    "mdd_pct": -16.3,
+    "bench_return_pct": 873.19,
+    "bench_cagr_pct": 12.14,
+    "bench_mdd_pct": -55.63,
+    "total_exits": 194,
+    "win_rate_pct": 71.13,
+    "avg_win_pct": 17.82,
+    "avg_loss_pct": -9.15,
+    "profit_factor": 4.8
+  }
+}

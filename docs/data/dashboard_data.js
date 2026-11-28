@@ -1,5 +1,5 @@
 window.ONEIL_DASHBOARD_DATA = {
-  "updated_at": "2026-11-28 21:14:51 KST",
+  "updated_at": "2026-11-28 21:15:48 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -19,6 +19,10 @@ window.ONEIL_DASHBOARD_DATA = {
       "latest_close": 4915.68,
       "ma50": 5853.42,
       "ma200": 6516.85,
+      "ftd_detected": true,
+      "ftd_date": "2026-11-27",
+      "rally_day_count": 4,
+      "ftd_summary": "🟢 FTD 발생 (2026-11-27, 반등 4일차) — 상승장 전환 신호!",
       "summary": "약세/조정장 경보 (분배일 9일, 50일선 아래) -> 신규 매수 전면 차단"
     },
     "holdings": [],
@@ -7535,6 +7539,10 @@ window.ONEIL_DASHBOARD_DATA = {
       "latest_close": 24129.5,
       "ma50": 25932.91,
       "ma200": 25172.96,
+      "ftd_detected": false,
+      "ftd_date": "",
+      "rally_day_count": 4,
+      "ftd_summary": "⏳ 반등 시도 4일차 (4~10일차 +1.25% & 거래량↑ 대기)",
       "summary": "약세/조정장 경보 (분배일 8일, 50일선 아래) -> 신규 매수 전면 차단"
     },
     "holdings": [],
@@ -8550,7 +8558,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1392.38
           ],
           "bb_upper": [
-            1168.54,
+            1168.55,
             1174.01,
             1184.61,
             1187.43,
@@ -8568,7 +8576,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1216.11,
             1223.81,
             1230.2,
-            1243.01,
+            1243.0,
             1250.1,
             1256.83,
             1259.24,
