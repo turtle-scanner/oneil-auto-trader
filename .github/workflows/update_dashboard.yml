@@ -1,17 +1,28 @@
-name: Update O'Neil Dashboard (KR & US)
+name: O'Neil Paper Auto Trader & Dashboard Sync (KR & US)
 
 on:
   workflow_dispatch:
+    inputs:
+      market:
+        description: "실행할 시장 (kr / us / both)"
+        required: false
+        default: "both"
   schedule:
-    # 한국 장 마감 후 (평일 16:10 KST = 07:10 UTC) & 미국 장 마감 후 (평일 07:10 KST = 22:10 UTC)
-    - cron: "10 7 * * 1-5"
-    - cron: "10 22 * * 1-5"
+    # 🇰🇷 한국 정규장 자동매매 (월~금 KST 09:15, 11:30, 14:30, 15:15 -> UTC 00:15, 02:30, 05:30, 06:15)
+    - cron: "15 0 * * 1-5"
+    - cron: "30 2 * * 1-5"
+    - cron: "30 5 * * 1-5"
+    - cron: "15 6 * * 1-5"
+    # 🇺🇸 미국 정규장 자동매매 (KST 23:45, 02:00, 05:30 -> UTC 14:45, 17:00, 20:30)
+    - cron: "45 14 * * 1-5"
+    - cron: "0 17 * * 1-5"
+    - cron: "30 20 * * 1-5"
 
 permissions:
   contents: write
 
 jobs:
-  update-dashboard:
+  paper-auto-trade:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -26,21 +37,33 @@ jobs:
         run: |
           pip install -r requirements.txt
 
-      - name: Run KR & US Screeners (Dry-Run Dashboard Sync)
+      - name: Run Paper Auto Trading & Dashboard Sync
         env:
-          KIS_IS_PAPER: ${{ secrets.KIS_IS_PAPER || 'true' }}
+          # [안전장치] 클라우드 자동매매는 모의투자(PAPER)로 강제 고정
+          KIS_IS_PAPER: "true"
           KIS_PAPER_APP_KEY: ${{ secrets.KIS_PAPER_APP_KEY }}
           KIS_PAPER_APP_SECRET: ${{ secrets.KIS_PAPER_APP_SECRET }}
           KIS_PAPER_ACCOUNT_NO: ${{ secrets.KIS_PAPER_ACCOUNT_NO }}
           KIS_PAPER_ACCOUNT_PRDT_CD: ${{ secrets.KIS_PAPER_ACCOUNT_PRDT_CD || '01' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          python -m kr_market.trader_kr
-          python -m us_market.trader_us
+          TARGET="${{ github.event.inputs.market }}"
+          if [ -z "$TARGET" ]; then
+            HOUR_UTC=$(date -u +%H)
+            if [ "$HOUR_UTC" -lt 10 ]; then
+              TARGET="kr"
+            else
+              TARGET="us"
+            fi
+          fi
+          echo "Running O'Neil Paper Auto Trader for market=$TARGET"
+          python run_realtime_bot.py --market "$TARGET" --once --live-order
 
-      - name: Commit updated dashboard data
+      - name: Commit and push updated dashboard
         run: |
           git config user.name "oneil-bot"
           git config user.email "oneil-bot@users.noreply.github.com"
           git add docs/data/dashboard_data.json docs/data/dashboard_data.js
-          git diff --staged --quiet || git commit -m "chore: update KR/US O'Neil dashboard data"
+          git diff --staged --quiet || git commit -m "chore: paper auto-trade & dashboard sync"
           git push
