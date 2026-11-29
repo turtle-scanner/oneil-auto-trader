@@ -17,6 +17,7 @@ from pathlib import Path
 
 from core.notifier import notify
 from kr_market.trader_kr import run_kr_trading_cycle
+from run_realtime_bot import is_kr_market_open, is_us_market_open
 from us_market.trader_us import run_us_trading_cycle
 
 
@@ -33,16 +34,29 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 def _updater_loop(market: str, interval: int, live_order: bool) -> None:
     dry_run = not live_order
+    first_run = True
     while True:
+        kr_open = is_kr_market_open()
+        us_open = is_us_market_open()
+        any_open = kr_open or us_open
         try:
-            if market in ("kr", "both"):
-                run_kr_trading_cycle(dry_run=dry_run)
-            if market in ("us", "both"):
-                run_us_trading_cycle(dry_run=dry_run)
-            notify(f"로컬 실시간 대시보드 데이터 갱신 완료 (다음 갱신 {interval}초 후)", tag="LIVE")
+            if first_run or any_open:
+                if market in ("kr", "both") and (first_run or kr_open):
+                    run_kr_trading_cycle(dry_run=dry_run)
+                if market in ("us", "both") and (first_run or us_open):
+                    run_us_trading_cycle(dry_run=dry_run)
+                first_run = False
+                wait_sec = max(15, interval) if any_open else 600
+                notify(
+                    f"로컬 대시보드 갱신 완료 ({'정규장 60초 모드' if any_open else '장 외 절전 10분 모드'}, 다음 갱신 {wait_sec}초 후)",
+                    tag="LIVE",
+                )
+            else:
+                wait_sec = 600
         except Exception as e:
             notify(f"실시간 갱신 오류 (다음 주기에 재시도): {e}", tag="ERR")
-        time.sleep(max(15, interval))
+            wait_sec = 120
+        time.sleep(wait_sec)
 
 
 def main() -> None:
