@@ -1,5 +1,5 @@
 window.ONEIL_DASHBOARD_DATA = {
-  "updated_at": "2026-11-30 17:16:41 KST",
+  "updated_at": "2026-11-30 19:00:18 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -11246,9 +11246,9 @@ window.ONEIL_DASHBOARD_DATA = {
       "distribution_days": 8,
       "above_ma50": false,
       "above_ma200": false,
-      "latest_close": 24449.27,
-      "ma50": 25891.45,
-      "ma200": 25182.22,
+      "latest_close": 24430.04,
+      "ma50": 25891.06,
+      "ma200": 25182.13,
       "ftd_detected": false,
       "ftd_date": "",
       "rally_day_count": 5,
@@ -11262,16 +11262,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Palo Alto",
         "exchange": "NASD",
         "rs_rating": 99.0,
-        "current_price": 408.54,
+        "current_price": 409.11,
         "pivot_price": 421.48,
         "stop_loss_price": 389.87,
-        "gap_to_pivot_pct": -3.07,
-        "volume_ratio": 0.74,
-        "distance_52w_pct": -5.5,
+        "gap_to_pivot_pct": -2.93,
+        "volume_ratio": 0.93,
+        "distance_52w_pct": -5.4,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(421.48) 미돌파 / 거래량 부족(74%)",
+        "reason": "피벗(421.48) 미돌파 / 거래량 부족(93%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -11515,7 +11515,7 @@ window.ONEIL_DASHBOARD_DATA = {
             352.99,
             356.14,
             366.76,
-            408.54
+            409.11
           ],
           "bb_upper": [
             299.94,
@@ -11637,7 +11637,7 @@ window.ONEIL_DASHBOARD_DATA = {
             387.81,
             379.38,
             376.09,
-            388.28
+            388.48
           ],
           "bb_mid": [
             261.04,
@@ -11759,7 +11759,7 @@ window.ONEIL_DASHBOARD_DATA = {
             341.64,
             339.72,
             339.03,
-            341.17
+            341.19
           ],
           "bb_lower": [
             222.14,
@@ -11881,7 +11881,7 @@ window.ONEIL_DASHBOARD_DATA = {
             295.47,
             300.07,
             301.98,
-            294.05
+            293.91
           ],
           "ma50": [
             210.51,
@@ -12003,7 +12003,7 @@ window.ONEIL_DASHBOARD_DATA = {
             366.57,
             366.18,
             366.01,
-            366.91
+            366.92
           ],
           "volume": [
             6495500.0,
@@ -12125,7 +12125,7 @@ window.ONEIL_DASHBOARD_DATA = {
             5989300.0,
             6690900.0,
             5330400.0,
-            4945294.0
+            6211432.0
           ],
           "vol_ma50": [
             8407290.0,
@@ -12247,7 +12247,7 @@ window.ONEIL_DASHBOARD_DATA = {
             6653018.0,
             6681982.0,
             6662782.0,
-            6485672.0
+            6510995.0
           ],
           "up_day": [
             true,
@@ -12383,16 +12383,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Zscaler",
         "exchange": "NASD",
         "rs_rating": 97.1,
-        "current_price": 259.09,
+        "current_price": 258.69,
         "pivot_price": 267.87,
         "stop_loss_price": 247.78,
-        "gap_to_pivot_pct": -3.28,
-        "volume_ratio": 0.73,
-        "distance_52w_pct": -3.3,
+        "gap_to_pivot_pct": -3.43,
+        "volume_ratio": 0.93,
+        "distance_52w_pct": -3.4,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(267.87) 미돌파 / 거래량 부족(73%)",
+        "reason": "피벗(267.87) 미돌파 / 거래량 부족(93%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -12636,7 +12636,7 @@ window.ONEIL_DASHBOARD_DATA = {
             231.62,
             230.86,
             239.49,
-            259.09
+            258.69
           ],
           "bb_upper": [
             192.05,
@@ -12758,7 +12758,7 @@ window.ONEIL_DASHBOARD_DATA = {
             253.56,
             248.04,
             246.03,
-            251.53
+            251.41
           ],
           "bb_mid": [
             150.29,
@@ -12880,7 +12880,7 @@ window.ONEIL_DASHBOARD_DATA = {
             211.25,
             210.0,
             209.59,
-            210.65
+            210.63
           ],
           "bb_lower": [
             108.53,
@@ -13002,7 +13002,7 @@ window.ONEIL_DASHBOARD_DATA = {
             168.94,
             171.97,
             173.14,
-            169.77
+            169.85
           ],
           "ma50": [
             142.19,
@@ -13124,7 +13124,7 @@ window.ONEIL_DASHBOARD_DATA = {
             213.93,
             214.71,
             215.55,
-            216.79
+            216.78
           ],
           "volume": [
             3928400.0,
@@ -13246,7 +13246,7 @@ window.ONEIL_DASHBOARD_DATA = {
             6830000.0,
             4632100.0,
             2293500.0,
-            2285894.0
+            2924412.0
           ],
           "vol_ma50": [
             4660418.0,
@@ -13368,7 +13368,7 @@ window.ONEIL_DASHBOARD_DATA = {
             3130228.0,
             3156754.0,
             3142296.0,
-            3090714.0
+            3103484.0
           ],
           "up_day": [
             false,
@@ -13503,17 +13503,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "REGN",
         "name": "Regeneron",
         "exchange": "NASD",
-        "rs_rating": 92.3,
-        "current_price": 970.04,
+        "rs_rating": 93.2,
+        "current_price": 969.35,
         "pivot_price": 992.57,
         "stop_loss_price": 918.13,
-        "gap_to_pivot_pct": -2.27,
-        "volume_ratio": 0.24,
-        "distance_52w_pct": -2.9,
+        "gap_to_pivot_pct": -2.34,
+        "volume_ratio": 0.35,
+        "distance_52w_pct": -3.0,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(992.57) 미돌파 / 거래량 부족(24%)",
+        "reason": "피벗(992.57) 미돌파 / 거래량 부족(35%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -13757,7 +13757,7 @@ window.ONEIL_DASHBOARD_DATA = {
             987.09,
             981.87,
             992.14,
-            970.04
+            969.35
           ],
           "bb_upper": [
             703.53,
@@ -13879,7 +13879,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1016.3,
             1009.66,
             998.12,
-            1000.76
+            1000.66
           ],
           "bb_mid": [
             635.19,
@@ -14001,7 +14001,7 @@ window.ONEIL_DASHBOARD_DATA = {
             927.38,
             935.85,
             944.56,
-            946.72
+            946.68
           ],
           "bb_lower": [
             566.86,
@@ -14123,7 +14123,7 @@ window.ONEIL_DASHBOARD_DATA = {
             838.46,
             862.04,
             891.0,
-            892.68
+            892.71
           ],
           "ma50": [
             696.54,
@@ -14245,7 +14245,7 @@ window.ONEIL_DASHBOARD_DATA = {
             836.19,
             840.35,
             844.42,
-            848.14
+            848.13
           ],
           "volume": [
             816100.0,
@@ -14367,7 +14367,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1133400.0,
             854600.0,
             487600.0,
-            210075.0
+            309322.0
           ],
           "vol_ma50": [
             940204.0,
@@ -14489,7 +14489,7 @@ window.ONEIL_DASHBOARD_DATA = {
             875466.0,
             884900.0,
             880596.0,
-            835346.0
+            837330.0
           ],
           "up_day": [
             false,
@@ -14624,17 +14624,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "LLY",
         "name": "Eli Lilly",
         "exchange": "NYSE",
-        "rs_rating": 91.3,
-        "current_price": 1381.81,
+        "rs_rating": 92.2,
+        "current_price": 1390.17,
         "pivot_price": 1475.25,
         "stop_loss_price": 1364.61,
-        "gap_to_pivot_pct": -6.33,
-        "volume_ratio": 0.3,
-        "distance_52w_pct": -6.3,
+        "gap_to_pivot_pct": -5.77,
+        "volume_ratio": 0.4,
+        "distance_52w_pct": -5.8,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(1,475.25) 미돌파 / 거래량 부족(30%)",
+        "reason": "피벗(1,475.25) 미돌파 / 거래량 부족(40%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -14878,7 +14878,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1407.59,
             1392.22,
             1392.38,
-            1381.81
+            1390.17
           ],
           "bb_upper": [
             1174.01,
@@ -14898,7 +14898,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1216.11,
             1223.81,
             1230.2,
-            1243.0,
+            1243.01,
             1250.1,
             1256.83,
             1259.24,
@@ -15000,7 +15000,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1472.83,
             1460.27,
             1460.09,
-            1458.4
+            1458.46
           ],
           "bb_mid": [
             1069.69,
@@ -15122,7 +15122,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1393.45,
             1398.73,
             1399.74,
-            1398.04
+            1398.46
           ],
           "bb_lower": [
             965.37,
@@ -15244,7 +15244,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1314.07,
             1337.18,
             1339.4,
-            1337.69
+            1338.46
           ],
           "ma50": [
             984.75,
@@ -15366,7 +15366,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1275.6,
             1280.71,
             1285.54,
-            1290.15
+            1290.31
           ],
           "volume": [
             2700600.0,
@@ -15488,7 +15488,7 @@ window.ONEIL_DASHBOARD_DATA = {
             3081000.0,
             2927400.0,
             1761400.0,
-            812365.0
+            1085094.0
           ],
           "vol_ma50": [
             3278484.0,
@@ -15610,7 +15610,7 @@ window.ONEIL_DASHBOARD_DATA = {
             2701102.0,
             2730142.0,
             2727442.0,
-            2652837.0
+            2658292.0
           ],
           "up_day": [
             false,
@@ -15745,17 +15745,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "TMO",
         "name": "Thermo Fisher",
         "exchange": "NYSE",
-        "rs_rating": 89.4,
-        "current_price": 683.8,
+        "rs_rating": 89.3,
+        "current_price": 684.97,
         "pivot_price": 727.56,
         "stop_loss_price": 672.99,
-        "gap_to_pivot_pct": -6.01,
-        "volume_ratio": 0.17,
-        "distance_52w_pct": -6.0,
+        "gap_to_pivot_pct": -5.85,
+        "volume_ratio": 0.25,
+        "distance_52w_pct": -5.9,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(727.56) 미돌파 / 거래량 부족(17%)",
+        "reason": "피벗(727.56) 미돌파 / 거래량 부족(25%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -15999,7 +15999,7 @@ window.ONEIL_DASHBOARD_DATA = {
             695.62,
             685.52,
             683.04,
-            683.8
+            684.97
           ],
           "bb_upper": [
             503.39,
@@ -16121,7 +16121,7 @@ window.ONEIL_DASHBOARD_DATA = {
             723.94,
             723.25,
             721.8,
-            721.54
+            721.51
           ],
           "bb_mid": [
             464.51,
@@ -16243,7 +16243,7 @@ window.ONEIL_DASHBOARD_DATA = {
             696.96,
             696.03,
             694.72,
-            694.06
+            694.12
           ],
           "bb_lower": [
             425.62,
@@ -16365,7 +16365,7 @@ window.ONEIL_DASHBOARD_DATA = {
             669.98,
             668.81,
             667.65,
-            666.58
+            666.73
           ],
           "ma50": [
             478.85,
@@ -16487,7 +16487,7 @@ window.ONEIL_DASHBOARD_DATA = {
             681.07,
             681.81,
             682.3,
-            682.95
+            682.97
           ],
           "volume": [
             2051000.0,
@@ -16609,7 +16609,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1719300.0,
             1642800.0,
             1001900.0,
-            379080.0
+            551134.0
           ],
           "vol_ma50": [
             2294122.0,
@@ -16731,7 +16731,7 @@ window.ONEIL_DASHBOARD_DATA = {
             2275292.0,
             2250548.0,
             2186594.0,
-            2102586.0
+            2106027.0
           ],
           "up_day": [
             false,
@@ -16866,17 +16866,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "V",
         "name": "Visa",
         "exchange": "NYSE",
-        "rs_rating": 87.5,
-        "current_price": 427.08,
+        "rs_rating": 87.4,
+        "current_price": 428.36,
         "pivot_price": 441.41,
         "stop_loss_price": 408.3,
-        "gap_to_pivot_pct": -3.25,
-        "volume_ratio": 0.34,
-        "distance_52w_pct": -3.2,
+        "gap_to_pivot_pct": -2.96,
+        "volume_ratio": 0.46,
+        "distance_52w_pct": -3.0,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(441.41) 미돌파 / 거래량 부족(34%)",
+        "reason": "피벗(441.41) 미돌파 / 거래량 부족(46%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -17120,7 +17120,7 @@ window.ONEIL_DASHBOARD_DATA = {
             416.78,
             424.39,
             429.56,
-            427.08
+            428.36
           ],
           "bb_upper": [
             333.42,
@@ -17242,7 +17242,7 @@ window.ONEIL_DASHBOARD_DATA = {
             436.11,
             435.57,
             436.66,
-            437.34
+            437.52
           ],
           "bb_mid": [
             323.36,
@@ -17364,7 +17364,7 @@ window.ONEIL_DASHBOARD_DATA = {
             417.55,
             418.78,
             419.77,
-            420.48
+            420.54
           ],
           "bb_lower": [
             313.3,
@@ -17486,7 +17486,7 @@ window.ONEIL_DASHBOARD_DATA = {
             398.99,
             401.99,
             402.88,
-            403.62
+            403.57
           ],
           "ma50": [
             316.69,
@@ -17608,7 +17608,7 @@ window.ONEIL_DASHBOARD_DATA = {
             395.58,
             396.66,
             397.87,
-            399.06
+            399.09
           ],
           "volume": [
             5793100.0,
@@ -17730,7 +17730,7 @@ window.ONEIL_DASHBOARD_DATA = {
             6253600.0,
             6591500.0,
             3689500.0,
-            2339178.0
+            3110478.0
           ],
           "vol_ma50": [
             7386672.0,
@@ -17852,7 +17852,7 @@ window.ONEIL_DASHBOARD_DATA = {
             6835832.0,
             6823616.0,
             6803206.0,
-            6458330.0
+            6473756.0
           ],
           "up_day": [
             false,
@@ -17987,17 +17987,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "ABBV",
         "name": "AbbVie",
         "exchange": "NYSE",
-        "rs_rating": 85.5,
-        "current_price": 288.45,
+        "rs_rating": 85.4,
+        "current_price": 290.28,
         "pivot_price": 302.98,
         "stop_loss_price": 280.26,
-        "gap_to_pivot_pct": -4.8,
-        "volume_ratio": 0.36,
-        "distance_52w_pct": -4.8,
+        "gap_to_pivot_pct": -4.19,
+        "volume_ratio": 0.58,
+        "distance_52w_pct": -4.2,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(302.98) 미돌파 / 거래량 부족(36%)",
+        "reason": "피벗(302.98) 미돌파 / 거래량 부족(58%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -18241,7 +18241,7 @@ window.ONEIL_DASHBOARD_DATA = {
             300.28,
             294.48,
             291.88,
-            288.45
+            290.28
           ],
           "bb_upper": [
             225.06,
@@ -18363,7 +18363,7 @@ window.ONEIL_DASHBOARD_DATA = {
             299.94,
             300.11,
             300.16,
-            299.82
+            299.81
           ],
           "bb_mid": [
             213.72,
@@ -18485,7 +18485,7 @@ window.ONEIL_DASHBOARD_DATA = {
             291.22,
             291.64,
             291.7,
-            291.38
+            291.47
           ],
           "bb_lower": [
             202.38,
@@ -18607,7 +18607,7 @@ window.ONEIL_DASHBOARD_DATA = {
             282.5,
             283.17,
             283.24,
-            282.94
+            283.12
           ],
           "ma50": [
             207.3,
@@ -18729,7 +18729,7 @@ window.ONEIL_DASHBOARD_DATA = {
             279.59,
             280.27,
             280.86,
-            281.38
+            281.41
           ],
           "volume": [
             4147300.0,
@@ -18851,7 +18851,7 @@ window.ONEIL_DASHBOARD_DATA = {
             5923900.0,
             6163300.0,
             4160800.0,
-            1893500.0
+            2993685.0
           ],
           "vol_ma50": [
             6118014.0,
@@ -18973,7 +18973,7 @@ window.ONEIL_DASHBOARD_DATA = {
             5115368.0,
             5176278.0,
             5189344.0,
-            5063682.0
+            5085686.0
           ],
           "up_day": [
             false,
@@ -19108,17 +19108,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "MA",
         "name": "Mastercard",
         "exchange": "NYSE",
-        "rs_rating": 84.6,
-        "current_price": 660.38,
+        "rs_rating": 84.4,
+        "current_price": 662.39,
         "pivot_price": 681.99,
         "stop_loss_price": 630.84,
-        "gap_to_pivot_pct": -3.17,
-        "volume_ratio": 0.31,
-        "distance_52w_pct": -3.2,
+        "gap_to_pivot_pct": -2.87,
+        "volume_ratio": 0.42,
+        "distance_52w_pct": -2.9,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(681.99) 미돌파 / 거래량 부족(31%)",
+        "reason": "피벗(681.99) 미돌파 / 거래량 부족(42%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -19362,7 +19362,7 @@ window.ONEIL_DASHBOARD_DATA = {
             647.44,
             659.97,
             666.96,
-            660.38
+            662.39
           ],
           "bb_upper": [
             506.34,
@@ -19484,7 +19484,7 @@ window.ONEIL_DASHBOARD_DATA = {
             677.47,
             674.9,
             676.66,
-            677.28
+            677.53
           ],
           "bb_mid": [
             490.41,
@@ -19606,7 +19606,7 @@ window.ONEIL_DASHBOARD_DATA = {
             647.28,
             649.76,
             651.33,
-            652.44
+            652.54
           ],
           "bb_lower": [
             474.48,
@@ -19728,7 +19728,7 @@ window.ONEIL_DASHBOARD_DATA = {
             617.09,
             624.63,
             625.99,
-            627.61
+            627.56
           ],
           "ma50": [
             498.01,
@@ -19737,7 +19737,7 @@ window.ONEIL_DASHBOARD_DATA = {
             497.71,
             497.72,
             497.63,
-            497.3,
+            497.31,
             496.92,
             496.71,
             496.42,
@@ -19850,7 +19850,7 @@ window.ONEIL_DASHBOARD_DATA = {
             609.48,
             611.35,
             613.39,
-            615.31
+            615.35
           ],
           "volume": [
             3239900.0,
@@ -19972,7 +19972,7 @@ window.ONEIL_DASHBOARD_DATA = {
             2640200.0,
             3544000.0,
             1668400.0,
-            978860.0
+            1330069.0
           ],
           "vol_ma50": [
             3623092.0,
@@ -20094,7 +20094,7 @@ window.ONEIL_DASHBOARD_DATA = {
             3143160.0,
             3166334.0,
             3158290.0,
-            3069071.0
+            3076095.0
           ],
           "up_day": [
             false,
@@ -20229,17 +20229,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "GILD",
         "name": "Gilead Sciences",
         "exchange": "NASD",
-        "rs_rating": 83.6,
-        "current_price": 174.61,
+        "rs_rating": 83.5,
+        "current_price": 175.49,
         "pivot_price": 179.68,
         "stop_loss_price": 166.2,
-        "gap_to_pivot_pct": -2.82,
-        "volume_ratio": 0.24,
-        "distance_52w_pct": -2.8,
+        "gap_to_pivot_pct": -2.33,
+        "volume_ratio": 0.32,
+        "distance_52w_pct": -2.3,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(179.68) 미돌파 / 거래량 부족(24%)",
+        "reason": "피벗(179.68) 미돌파 / 거래량 부족(32%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -20483,7 +20483,7 @@ window.ONEIL_DASHBOARD_DATA = {
             178.29,
             176.74,
             177.0,
-            174.61
+            175.49
           ],
           "bb_upper": [
             135.64,
@@ -20605,7 +20605,7 @@ window.ONEIL_DASHBOARD_DATA = {
             176.26,
             176.46,
             177.48,
-            177.93
+            178.08
           ],
           "bb_mid": [
             128.9,
@@ -20727,7 +20727,7 @@ window.ONEIL_DASHBOARD_DATA = {
             168.84,
             169.72,
             170.29,
-            170.48
+            170.53
           ],
           "bb_lower": [
             122.16,
@@ -20849,7 +20849,7 @@ window.ONEIL_DASHBOARD_DATA = {
             161.42,
             162.98,
             163.1,
-            163.04
+            162.97
           ],
           "ma50": [
             131.92,
@@ -20971,7 +20971,7 @@ window.ONEIL_DASHBOARD_DATA = {
             158.38,
             158.96,
             159.49,
-            159.98
+            159.99
           ],
           "volume": [
             10154200.0,
@@ -21093,7 +21093,7 @@ window.ONEIL_DASHBOARD_DATA = {
             9269700.0,
             6200700.0,
             3040100.0,
-            1470543.0
+            1984808.0
           ],
           "vol_ma50": [
             6625672.0,
@@ -21215,7 +21215,7 @@ window.ONEIL_DASHBOARD_DATA = {
             6321650.0,
             6341906.0,
             6245864.0,
-            5947033.0
+            5957318.0
           ],
           "up_day": [
             false,
@@ -21350,17 +21350,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "AAPL",
         "name": "Apple",
         "exchange": "NASD",
-        "rs_rating": 82.7,
-        "current_price": 353.29,
+        "rs_rating": 82.5,
+        "current_price": 355.06,
         "pivot_price": 360.83,
         "stop_loss_price": 333.77,
-        "gap_to_pivot_pct": -2.09,
-        "volume_ratio": 0.32,
-        "distance_52w_pct": -2.1,
+        "gap_to_pivot_pct": -1.6,
+        "volume_ratio": 0.43,
+        "distance_52w_pct": -1.6,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(360.83) 미돌파 / 거래량 부족(32%)",
+        "reason": "피벗(360.83) 미돌파 / 거래량 부족(43%)",
         "chart": {
           "dates": [
             "2026-06-10",
@@ -21604,7 +21604,7 @@ window.ONEIL_DASHBOARD_DATA = {
             354.07,
             355.58,
             358.54,
-            353.29
+            355.06
           ],
           "bb_upper": [
             317.94,
@@ -21726,7 +21726,7 @@ window.ONEIL_DASHBOARD_DATA = {
             360.55,
             361.41,
             362.66,
-            363.05
+            363.27
           ],
           "bb_mid": [
             303.9,
@@ -21848,7 +21848,7 @@ window.ONEIL_DASHBOARD_DATA = {
             347.94,
             348.54,
             349.04,
-            349.48
+            349.57
           ],
           "bb_lower": [
             289.87,
@@ -21970,7 +21970,7 @@ window.ONEIL_DASHBOARD_DATA = {
             335.33,
             335.67,
             335.41,
-            335.91
+            335.87
           ],
           "ma50": [
             283.35,
@@ -22092,7 +22092,7 @@ window.ONEIL_DASHBOARD_DATA = {
             342.37,
             342.84,
             343.27,
-            343.62
+            343.66
           ],
           "volume": [
             52793300.0,
@@ -22214,7 +22214,7 @@ window.ONEIL_DASHBOARD_DATA = {
             41270400.0,
             54285300.0,
             22683900.0,
-            13980106.0
+            18916147.0
           ],
           "vol_ma50": [
             47873502.0,
@@ -22336,7 +22336,7 @@ window.ONEIL_DASHBOARD_DATA = {
             43732648.0,
             44098734.0,
             43818408.0,
-            42366246.0
+            42464967.0
           ],
           "up_day": [
             true,
