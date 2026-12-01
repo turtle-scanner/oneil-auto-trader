@@ -1,5 +1,5 @@
 window.ONEIL_DASHBOARD_DATA = {
-  "updated_at": "2026-12-01 05:06:52 KST",
+  "updated_at": "2026-12-01 07:34:17 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -16,9 +16,9 @@ window.ONEIL_DASHBOARD_DATA = {
       "distribution_days": 9,
       "above_ma50": false,
       "above_ma200": false,
-      "latest_close": 5344.11,
-      "ma50": 5797.82,
-      "ma200": 6516.38,
+      "latest_close": 5284.58,
+      "ma50": 5796.63,
+      "ma200": 6516.08,
       "ftd_detected": true,
       "ftd_date": "2026-11-27",
       "rally_day_count": 6,
@@ -31,16 +31,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "192820",
         "name": "코스맥스",
         "rs_rating": 99.0,
-        "current_price": 328500.0,
+        "current_price": 327000.0,
         "pivot_price": 348000.0,
         "stop_loss_price": 323640.0,
-        "gap_to_pivot_pct": -5.6,
-        "volume_ratio": 0.69,
-        "distance_52w_pct": -5.6,
+        "gap_to_pivot_pct": -6.03,
+        "volume_ratio": 1.07,
+        "distance_52w_pct": -6.0,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "베이스 깊이 부적합(36.2%) / 피벗(348,000.00) 미돌파 / 거래량 부족(69%)",
+        "reason": "베이스 깊이 부적합(36.2%) / 피벗(348,000.00) 미돌파 / 거래량 부족(107%)",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -284,7 +284,7 @@ window.ONEIL_DASHBOARD_DATA = {
             336500.0,
             315000.0,
             321000.0,
-            328500.0
+            327000.0
           ],
           "bb_upper": [
             209655.0,
@@ -406,7 +406,7 @@ window.ONEIL_DASHBOARD_DATA = {
             329184.15,
             333624.5,
             338816.28,
-            344121.55
+            343819.14
           ],
           "bb_mid": [
             179900.0,
@@ -528,7 +528,7 @@ window.ONEIL_DASHBOARD_DATA = {
             275350.0,
             278750.0,
             282050.0,
-            286050.0
+            285975.0
           ],
           "bb_lower": [
             150145.0,
@@ -650,7 +650,7 @@ window.ONEIL_DASHBOARD_DATA = {
             221515.85,
             223875.5,
             225283.72,
-            227978.45
+            228130.86
           ],
           "ma50": [
             193913.22,
@@ -772,7 +772,7 @@ window.ONEIL_DASHBOARD_DATA = {
             276600.0,
             277380.0,
             278340.0,
-            279300.0
+            279270.0
           ],
           "volume": [
             62497.0,
@@ -894,7 +894,7 @@ window.ONEIL_DASHBOARD_DATA = {
             152894.0,
             214847.0,
             160708.0,
-            72542.0
+            111976.0
           ],
           "vol_ma50": [
             89262.0,
@@ -1016,7 +1016,7 @@ window.ONEIL_DASHBOARD_DATA = {
             101397.0,
             103069.0,
             105082.0,
-            104905.0
+            105694.0
           ],
           "up_day": [
             true,
@@ -1150,17 +1150,17 @@ window.ONEIL_DASHBOARD_DATA = {
       {
         "symbol": "003490",
         "name": "대한항공",
-        "rs_rating": 95.7,
-        "current_price": 30800.0,
+        "rs_rating": 96.8,
+        "current_price": 31200.0,
         "pivot_price": 32950.0,
         "stop_loss_price": 30643.0,
-        "gap_to_pivot_pct": -6.53,
-        "volume_ratio": 0.44,
-        "distance_52w_pct": -6.5,
+        "gap_to_pivot_pct": -5.31,
+        "volume_ratio": 0.62,
+        "distance_52w_pct": -5.3,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(32,950.00) 미돌파 / 거래량 부족(44%)",
+        "reason": "피벗(32,950.00) 미돌파 / 거래량 부족(62%)",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -1404,7 +1404,7 @@ window.ONEIL_DASHBOARD_DATA = {
             29700.0,
             30150.0,
             31300.0,
-            30800.0
+            31200.0
           ],
           "bb_upper": [
             27816.08,
@@ -1526,7 +1526,7 @@ window.ONEIL_DASHBOARD_DATA = {
             33596.76,
             33126.08,
             33041.77,
-            32963.92
+            32984.66
           ],
           "bb_mid": [
             25845.0,
@@ -1648,7 +1648,7 @@ window.ONEIL_DASHBOARD_DATA = {
             30575.0,
             30755.0,
             30890.0,
-            30972.5
+            30992.5
           ],
           "bb_lower": [
             23873.92,
@@ -1770,7 +1770,7 @@ window.ONEIL_DASHBOARD_DATA = {
             27553.24,
             28383.92,
             28738.23,
-            28981.08
+            29000.34
           ],
           "ma50": [
             25094.21,
@@ -1892,7 +1892,7 @@ window.ONEIL_DASHBOARD_DATA = {
             29668.0,
             29674.0,
             29713.0,
-            29748.0
+            29756.0
           ],
           "volume": [
             1827147.0,
@@ -2014,7 +2014,7 @@ window.ONEIL_DASHBOARD_DATA = {
             3163350.0,
             1739553.0,
             2354656.0,
-            1172099.0
+            1662695.0
           ],
           "vol_ma50": [
             1895434.0,
@@ -2136,7 +2136,7 @@ window.ONEIL_DASHBOARD_DATA = {
             2661155.0,
             2654379.0,
             2681992.0,
-            2678985.0
+            2688797.0
           ],
           "up_day": [
             true,
@@ -2270,17 +2270,17 @@ window.ONEIL_DASHBOARD_DATA = {
       {
         "symbol": "138040",
         "name": "메리츠금융지주",
-        "rs_rating": 93.5,
-        "current_price": 132100.0,
+        "rs_rating": 94.6,
+        "current_price": 133300.0,
         "pivot_price": 139200.0,
         "stop_loss_price": 129456.0,
-        "gap_to_pivot_pct": -5.1,
-        "volume_ratio": 0.47,
-        "distance_52w_pct": -11.8,
+        "gap_to_pivot_pct": -4.24,
+        "volume_ratio": 0.68,
+        "distance_52w_pct": -11.0,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(139,200.00) 미돌파 / 거래량 부족(47%)",
+        "reason": "피벗(139,200.00) 미돌파 / 거래량 부족(68%)",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -2524,7 +2524,7 @@ window.ONEIL_DASHBOARD_DATA = {
             122800.0,
             124900.0,
             130100.0,
-            132100.0
+            133300.0
           ],
           "bb_upper": [
             111779.17,
@@ -2646,7 +2646,7 @@ window.ONEIL_DASHBOARD_DATA = {
             137132.12,
             136184.89,
             136265.36,
-            136537.84
+            136759.73
           ],
           "bb_mid": [
             106915.0,
@@ -2768,7 +2768,7 @@ window.ONEIL_DASHBOARD_DATA = {
             125925.0,
             125510.0,
             125540.0,
-            125625.0
+            125685.0
           ],
           "bb_lower": [
             102050.83,
@@ -2890,7 +2890,7 @@ window.ONEIL_DASHBOARD_DATA = {
             114717.88,
             114835.11,
             114814.64,
-            114712.16
+            114610.27
           ],
           "ma50": [
             111560.0,
@@ -3012,7 +3012,7 @@ window.ONEIL_DASHBOARD_DATA = {
             127638.0,
             127496.0,
             127568.0,
-            127710.0
+            127734.0
           ],
           "volume": [
             364454.0,
@@ -3134,7 +3134,7 @@ window.ONEIL_DASHBOARD_DATA = {
             114584.0,
             124227.0,
             387499.0,
-            102204.0
+            149401.0
           ],
           "vol_ma50": [
             295088.0,
@@ -3256,7 +3256,7 @@ window.ONEIL_DASHBOARD_DATA = {
             217889.0,
             215328.0,
             219444.0,
-            217689.0
+            218633.0
           ],
           "up_day": [
             true,
@@ -3391,16 +3391,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "011200",
         "name": "HMM",
         "rs_rating": 91.3,
-        "current_price": 22750.0,
+        "current_price": 22950.0,
         "pivot_price": 24250.0,
         "stop_loss_price": 22552.0,
-        "gap_to_pivot_pct": -6.19,
-        "volume_ratio": 0.4,
-        "distance_52w_pct": -8.8,
+        "gap_to_pivot_pct": -5.36,
+        "volume_ratio": 0.57,
+        "distance_52w_pct": -8.0,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(24,250.00) 미돌파 / 거래량 부족(40%)",
+        "reason": "피벗(24,250.00) 미돌파 / 거래량 부족(57%)",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -3644,7 +3644,7 @@ window.ONEIL_DASHBOARD_DATA = {
             22150.0,
             22400.0,
             22800.0,
-            22750.0
+            22950.0
           ],
           "bb_upper": [
             20579.0,
@@ -3766,7 +3766,7 @@ window.ONEIL_DASHBOARD_DATA = {
             24145.69,
             24014.54,
             23845.56,
-            23760.36
+            23791.46
           ],
           "bb_mid": [
             19750.5,
@@ -3888,7 +3888,7 @@ window.ONEIL_DASHBOARD_DATA = {
             22032.5,
             21985.0,
             21940.0,
-            21915.0
+            21925.0
           ],
           "bb_lower": [
             18922.0,
@@ -4010,7 +4010,7 @@ window.ONEIL_DASHBOARD_DATA = {
             19919.31,
             19955.46,
             20034.44,
-            20069.64
+            20058.54
           ],
           "ma50": [
             20282.0,
@@ -4132,7 +4132,7 @@ window.ONEIL_DASHBOARD_DATA = {
             21928.0,
             21951.0,
             21994.0,
-            22042.0
+            22046.0
           ],
           "volume": [
             1307905.0,
@@ -4254,7 +4254,7 @@ window.ONEIL_DASHBOARD_DATA = {
             638804.0,
             686980.0,
             2306225.0,
-            551906.0
+            778639.0
           ],
           "vol_ma50": [
             1443915.0,
@@ -4376,7 +4376,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1336985.0,
             1332872.0,
             1365589.0,
-            1361373.0
+            1365908.0
           ],
           "up_day": [
             true,
@@ -4498,7 +4498,7 @@ window.ONEIL_DASHBOARD_DATA = {
             true,
             true,
             true,
-            false
+            true
           ]
         },
         "q_eps_growth_pct": 405.9,
@@ -4511,16 +4511,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "018260",
         "name": "삼성에스디에스",
         "rs_rating": 90.2,
-        "current_price": 216000.0,
+        "current_price": 214500.0,
         "pivot_price": 242500.0,
         "stop_loss_price": 225525.0,
-        "gap_to_pivot_pct": -10.93,
-        "volume_ratio": 0.66,
-        "distance_52w_pct": -44.4,
+        "gap_to_pivot_pct": -11.55,
+        "volume_ratio": 1.22,
+        "distance_52w_pct": -44.8,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "STAGE2_LEADER",
-        "reason": "52주 고점 대비 -44.4% / 피벗(242,500.00) 미돌파 / 거래량 부족(66%)",
+        "reason": "52주 고점 대비 -44.8% / 피벗(242,500.00) 미돌파 / 거래량 부족(122%)",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -4764,7 +4764,7 @@ window.ONEIL_DASHBOARD_DATA = {
             193100.0,
             201500.0,
             207000.0,
-            216000.0
+            214500.0
           ],
           "bb_upper": [
             333416.7,
@@ -4886,7 +4886,7 @@ window.ONEIL_DASHBOARD_DATA = {
             246299.54,
             246315.02,
             246279.03,
-            246685.76
+            246586.5
           ],
           "bb_mid": [
             224130.0,
@@ -5008,7 +5008,7 @@ window.ONEIL_DASHBOARD_DATA = {
             212100.0,
             212025.0,
             211950.0,
-            212675.0
+            212600.0
           ],
           "bb_lower": [
             114843.3,
@@ -5130,7 +5130,7 @@ window.ONEIL_DASHBOARD_DATA = {
             177900.46,
             177734.98,
             177620.97,
-            178664.24
+            178613.5
           ],
           "ma50": [
             188402.0,
@@ -5252,7 +5252,7 @@ window.ONEIL_DASHBOARD_DATA = {
             211884.0,
             211544.0,
             211274.0,
-            211244.0
+            211214.0
           ],
           "volume": [
             1111312.0,
@@ -5374,7 +5374,7 @@ window.ONEIL_DASHBOARD_DATA = {
             241629.0,
             271291.0,
             397741.0,
-            149595.0
+            276588.0
           ],
           "vol_ma50": [
             674394.0,
@@ -5496,7 +5496,7 @@ window.ONEIL_DASHBOARD_DATA = {
             218165.0,
             220725.0,
             226474.0,
-            227241.0
+            229781.0
           ],
           "up_day": [
             true,
@@ -5631,16 +5631,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "009150",
         "name": "삼성전기",
         "rs_rating": 97.9,
-        "current_price": 962000.0,
+        "current_price": 941000.0,
         "pivot_price": 1447000.0,
         "stop_loss_price": 1345710.0,
-        "gap_to_pivot_pct": -33.52,
-        "volume_ratio": 1.02,
-        "distance_52w_pct": -60.2,
+        "gap_to_pivot_pct": -34.97,
+        "volume_ratio": 1.33,
+        "distance_52w_pct": -61.1,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -60.2% / 베이스 깊이 부적합(48.7%) / 피벗(1,447,000.00) 미돌파 / 거래량 부족(102%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -61.1% / 베이스 깊이 부적합(48.7%) / 피벗(1,447,000.00) 미돌파 / 거래량 부족(133%)",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -5884,7 +5884,7 @@ window.ONEIL_DASHBOARD_DATA = {
             784000.0,
             821000.0,
             915000.0,
-            962000.0
+            941000.0
           ],
           "bb_upper": [
             2264636.2,
@@ -6006,7 +6006,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1182869.37,
             1129002.55,
             1068201.07,
-            1033752.64
+            1030344.51
           ],
           "bb_mid": [
             1432350.0,
@@ -6128,7 +6128,7 @@ window.ONEIL_DASHBOARD_DATA = {
             899750.0,
             881000.0,
             867100.0,
-            859950.0
+            858900.0
           ],
           "bb_lower": [
             600063.8,
@@ -6250,7 +6250,7 @@ window.ONEIL_DASHBOARD_DATA = {
             616630.63,
             632997.45,
             665998.93,
-            686147.36
+            687455.49
           ],
           "ma50": [
             961830.0,
@@ -6372,7 +6372,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1178600.0,
             1168280.0,
             1160240.0,
-            1151860.0
+            1151440.0
           ],
           "volume": [
             1650596.0,
@@ -6494,7 +6494,7 @@ window.ONEIL_DASHBOARD_DATA = {
             794205.0,
             920881.0,
             1277917.0,
-            815200.0
+            1064023.0
           ],
           "vol_ma50": [
             1058780.0,
@@ -6616,7 +6616,7 @@ window.ONEIL_DASHBOARD_DATA = {
             773977.0,
             782842.0,
             802138.0,
-            809816.0
+            814793.0
           ],
           "up_day": [
             true,
@@ -6750,17 +6750,17 @@ window.ONEIL_DASHBOARD_DATA = {
       {
         "symbol": "034730",
         "name": "SK",
-        "rs_rating": 96.8,
-        "current_price": 556000.0,
+        "rs_rating": 95.7,
+        "current_price": 549000.0,
         "pivot_price": 555000.0,
         "stop_loss_price": 516150.0,
-        "gap_to_pivot_pct": 0.18,
-        "volume_ratio": 0.73,
-        "distance_52w_pct": -36.9,
+        "gap_to_pivot_pct": -1.08,
+        "volume_ratio": 1.07,
+        "distance_52w_pct": -37.7,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -36.9% / 거래량 부족(73%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -37.7% / 피벗(555,000.00) 미돌파 / 거래량 부족(107%)",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -7004,7 +7004,7 @@ window.ONEIL_DASHBOARD_DATA = {
             430000.0,
             477000.0,
             527000.0,
-            556000.0
+            549000.0
           ],
           "bb_upper": [
             719328.71,
@@ -7126,7 +7126,7 @@ window.ONEIL_DASHBOARD_DATA = {
             534791.53,
             532297.43,
             533441.45,
-            545035.29
+            543017.25
           ],
           "bb_mid": [
             596328.07,
@@ -7248,7 +7248,7 @@ window.ONEIL_DASHBOARD_DATA = {
             478500.0,
             477200.0,
             477450.0,
-            479950.0
+            479600.0
           ],
           "bb_lower": [
             473327.43,
@@ -7370,7 +7370,7 @@ window.ONEIL_DASHBOARD_DATA = {
             422208.47,
             422102.57,
             421458.55,
-            414864.71
+            416182.75
           ],
           "ma50": [
             466033.84,
@@ -7492,7 +7492,7 @@ window.ONEIL_DASHBOARD_DATA = {
             510000.0,
             508140.0,
             507680.0,
-            507780.0
+            507640.0
           ],
           "volume": [
             230780.0,
@@ -7614,7 +7614,7 @@ window.ONEIL_DASHBOARD_DATA = {
             114854.0,
             117803.0,
             271226.0,
-            139368.0
+            204423.0
           ],
           "vol_ma50": [
             223880.0,
@@ -7736,7 +7736,7 @@ window.ONEIL_DASHBOARD_DATA = {
             186336.0,
             187127.0,
             190811.0,
-            191633.0
+            192934.0
           ],
           "up_day": [
             true,
@@ -7870,17 +7870,17 @@ window.ONEIL_DASHBOARD_DATA = {
       {
         "symbol": "068270",
         "name": "셀트리온",
-        "rs_rating": 94.6,
-        "current_price": 222000.0,
+        "rs_rating": 93.5,
+        "current_price": 222500.0,
         "pivot_price": 223000.0,
         "stop_loss_price": 207390.0,
-        "gap_to_pivot_pct": -0.45,
-        "volume_ratio": 0.69,
-        "distance_52w_pct": -7.1,
+        "gap_to_pivot_pct": -0.22,
+        "volume_ratio": 1.07,
+        "distance_52w_pct": -6.9,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 피벗(223,000.00) 미돌파 / 거래량 부족(69%)",
+        "reason": "50/200일선 정배열 미달 / 피벗(223,000.00) 미돌파 / 거래량 부족(107%)",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -8124,7 +8124,7 @@ window.ONEIL_DASHBOARD_DATA = {
             215500.0,
             221000.0,
             221500.0,
-            222000.0
+            222500.0
           ],
           "bb_upper": [
             193063.81,
@@ -8246,7 +8246,7 @@ window.ONEIL_DASHBOARD_DATA = {
             224352.62,
             225107.01,
             225412.85,
-            224415.47
+            224526.93
           ],
           "bb_mid": [
             178836.43,
@@ -8368,7 +8368,7 @@ window.ONEIL_DASHBOARD_DATA = {
             207475.0,
             208945.0,
             210420.0,
-            212025.0
+            212050.0
           ],
           "bb_lower": [
             164609.05,
@@ -8490,7 +8490,7 @@ window.ONEIL_DASHBOARD_DATA = {
             190597.38,
             192782.99,
             195427.15,
-            199634.53
+            199573.07
           ],
           "ma50": [
             186726.95,
@@ -8612,7 +8612,7 @@ window.ONEIL_DASHBOARD_DATA = {
             193644.0,
             194488.0,
             195368.0,
-            196264.0
+            196274.0
           ],
           "volume": [
             690173.0,
@@ -8734,7 +8734,7 @@ window.ONEIL_DASHBOARD_DATA = {
             360695.0,
             644519.0,
             695916.0,
-            367963.0
+            573733.0
           ],
           "vol_ma50": [
             623893.0,
@@ -8856,7 +8856,7 @@ window.ONEIL_DASHBOARD_DATA = {
             521946.0,
             526912.0,
             536726.0,
-            538893.0
+            543008.0
           ],
           "up_day": [
             true,
@@ -8991,16 +8991,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "041510",
         "name": "에스엠",
         "rs_rating": 92.4,
-        "current_price": 95800.0,
+        "current_price": 96000.0,
         "pivot_price": 104650.0,
         "stop_loss_price": 97324.0,
-        "gap_to_pivot_pct": -8.46,
-        "volume_ratio": 0.97,
-        "distance_52w_pct": -31.8,
+        "gap_to_pivot_pct": -8.27,
+        "volume_ratio": 1.55,
+        "distance_52w_pct": -31.6,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -31.8% / 피벗(104,650.00) 미돌파 / 거래량 부족(97%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -31.6% / 피벗(104,650.00) 미돌파",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -9244,7 +9244,7 @@ window.ONEIL_DASHBOARD_DATA = {
             100200.0,
             100400.0,
             103300.0,
-            95800.0
+            96000.0
           ],
           "bb_upper": [
             95963.82,
@@ -9366,7 +9366,7 @@ window.ONEIL_DASHBOARD_DATA = {
             102322.61,
             104780.96,
             107531.1,
-            108561.79
+            108590.0
           ],
           "bb_mid": [
             83450.0,
@@ -9488,7 +9488,7 @@ window.ONEIL_DASHBOARD_DATA = {
             82775.0,
             83975.0,
             85260.0,
-            86235.0
+            86245.0
           ],
           "bb_lower": [
             70936.18,
@@ -9610,7 +9610,7 @@ window.ONEIL_DASHBOARD_DATA = {
             63227.39,
             63169.04,
             62988.9,
-            63908.21
+            63900.0
           ],
           "ma50": [
             87826.0,
@@ -9732,7 +9732,7 @@ window.ONEIL_DASHBOARD_DATA = {
             82208.0,
             82456.0,
             82772.0,
-            82948.0
+            82952.0
           ],
           "volume": [
             137914.0,
@@ -9854,7 +9854,7 @@ window.ONEIL_DASHBOARD_DATA = {
             321539.0,
             291175.0,
             173376.0,
-            166154.0
+            267055.0
           ],
           "vol_ma50": [
             101366.0,
@@ -9976,7 +9976,7 @@ window.ONEIL_DASHBOARD_DATA = {
             168246.0,
             170474.0,
             171775.0,
-            172848.0
+            174866.0
           ],
           "up_day": [
             true,
@@ -10111,16 +10111,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "277810",
         "name": "레인보우로보틱스",
         "rs_rating": 89.1,
-        "current_price": 596000.0,
+        "current_price": 584000.0,
         "pivot_price": 593000.0,
         "stop_loss_price": 551490.0,
-        "gap_to_pivot_pct": 0.51,
-        "volume_ratio": 2.04,
-        "distance_52w_pct": -39.1,
+        "gap_to_pivot_pct": -1.52,
+        "volume_ratio": 2.67,
+        "distance_52w_pct": -40.4,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -39.1% / 베이스 깊이 부적합(49.3%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -40.3% / 베이스 깊이 부적합(49.3%) / 피벗(593,000.00) 미돌파",
         "chart": {
           "dates": [
             "2026-06-09",
@@ -10364,7 +10364,7 @@ window.ONEIL_DASHBOARD_DATA = {
             467000.0,
             531000.0,
             573000.0,
-            596000.0
+            584000.0
           ],
           "bb_upper": [
             903968.21,
@@ -10486,7 +10486,7 @@ window.ONEIL_DASHBOARD_DATA = {
             476220.64,
             506027.02,
             542388.78,
-            578191.56
+            574865.46
           ],
           "bb_mid": [
             743450.0,
@@ -10608,7 +10608,7 @@ window.ONEIL_DASHBOARD_DATA = {
             375150.0,
             383550.0,
             394075.0,
-            406475.0
+            405875.0
           ],
           "bb_lower": [
             582931.79,
@@ -10730,7 +10730,7 @@ window.ONEIL_DASHBOARD_DATA = {
             274079.36,
             261072.98,
             245761.22,
-            234758.44
+            236884.54
           ],
           "ma50": [
             662590.0,
@@ -10852,7 +10852,7 @@ window.ONEIL_DASHBOARD_DATA = {
             392370.0,
             394580.0,
             397370.0,
-            400820.0
+            400580.0
           ],
           "volume": [
             123696.0,
@@ -10974,7 +10974,7 @@ window.ONEIL_DASHBOARD_DATA = {
             220667.0,
             429143.0,
             402293.0,
-            211401.0
+            276082.0
           ],
           "vol_ma50": [
             193678.0,
@@ -11096,7 +11096,7 @@ window.ONEIL_DASHBOARD_DATA = {
             89741.0,
             97048.0,
             103457.0,
-            106609.0
+            107902.0
           ],
           "up_day": [
             true,
