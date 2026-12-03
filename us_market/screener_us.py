@@ -135,6 +135,7 @@ def run_us_screener(
     cs_cfg = cfg["canslim"]
     risk_cfg = cfg["risk"]
     watchlist: List[Dict] = []
+    pinned_us: Dict[str, Dict] = {}
 
     for sym, df in price_map.items():
         rs = rs_map.get(sym, 0.0)
@@ -164,26 +165,27 @@ def run_us_screener(
         else:
             grade = "WATCH"
 
+        stop_loss_price = round(sig.pivot_price * (1.0 + risk_cfg["stop_loss_pct"]), 2)
+        item_dict = {
+            "symbol": sym,
+            "name": name,
+            "exchange": exchange,
+            "rs_rating": rs,
+            "current_price": sig.current_price,
+            "pivot_price": sig.pivot_price,
+            "stop_loss_price": stop_loss_price,
+            "gap_to_pivot_pct": round(gap_to_pivot_pct, 2),
+            "volume_ratio": sig.volume_ratio,
+            "distance_52w_pct": round(-sig.distance_from_52w_high * 100, 1),
+            "is_breakout": sig.is_breakout,
+            "stage2_trend": sig.stage2_trend,
+            "grade": grade,
+            "reason": sig.reason,
+        }
+        if sym in ("NVDA", "AVGO"):
+            pinned_us[sym] = item_dict
         if grade != "WATCH" or rs >= cs_cfg["min_rs_rating"]:
-            stop_loss_price = round(sig.pivot_price * (1.0 + risk_cfg["stop_loss_pct"]), 2)
-            watchlist.append(
-                {
-                    "symbol": sym,
-                    "name": name,
-                    "exchange": exchange,
-                    "rs_rating": rs,
-                    "current_price": sig.current_price,
-                    "pivot_price": sig.pivot_price,
-                    "stop_loss_price": stop_loss_price,
-                    "gap_to_pivot_pct": round(gap_to_pivot_pct, 2),
-                    "volume_ratio": sig.volume_ratio,
-                    "distance_52w_pct": round(-sig.distance_from_52w_high * 100, 1),
-                    "is_breakout": sig.is_breakout,
-                    "stage2_trend": sig.stage2_trend,
-                    "grade": grade,
-                    "reason": sig.reason,
-                }
-            )
+            watchlist.append(item_dict)
 
     grade_order = {
         "BREAKOUT": 4,
@@ -196,6 +198,14 @@ def run_us_screener(
         key=lambda x: (grade_order.get(x["grade"], 0), x["stage2_trend"], x["rs_rating"]),
         reverse=True,
     )
+
+    # 상위 10개 + 하단 고정 관심종목(엔비디아·브로드컴) 중복 없이 추가
+    top10 = watchlist[:10]
+    top10_syms = {x["symbol"] for x in top10}
+    for psym in ("NVDA", "AVGO"):
+        if psym in pinned_us and psym not in top10_syms:
+            top10.append(pinned_us[psym])
+    watchlist = top10 + [x for x in watchlist[10:] if x["symbol"] not in ("NVDA", "AVGO")]
 
     # 상위 12개 종목에 웹 차트(볼린저+거래량) + 실적(C·A: 분기 이익성장률 & ROE) 첨부
     for item in watchlist[:12]:

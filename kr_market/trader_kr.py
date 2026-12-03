@@ -53,7 +53,7 @@ def run_kr_trading_cycle(dry_run: bool = True) -> None:
                 "total_pnl_pct": 0.0,
                 "market_pulse": pulse.__dict__,
                 "holdings": [],
-                "watchlist": watchlist[:10],
+                "watchlist": watchlist[:12],
                 "equity_history": [],
                 "recent_trades": [],
             },
@@ -150,7 +150,7 @@ def run_kr_trading_cycle(dry_run: bool = True) -> None:
             "total_pnl_pct": round(total_pnl_pct, 2),
             "market_pulse": pulse.__dict__,
             "holdings": holdings,
-            "watchlist": watchlist[:10],
+            "watchlist": watchlist[:12],
             "equity_history": [
                 {"date": datetime.now().strftime("%Y-%m-%d"), "equity": round(total_equity, 0)}
             ],

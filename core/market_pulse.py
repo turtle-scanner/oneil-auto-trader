@@ -126,18 +126,33 @@ def evaluate_market_pulse(
     above_ma200 = latest_close >= ma200
 
     recent = df.tail(lookback_days)
-    dist_days = int(recent["is_dist_day"].sum())
     ftd_detected, ftd_date, rally_day, ftd_summary = _detect_follow_through_day(df)
 
-    if dist_days > max_distribution_days_buy or (not above_ma50 and not above_ma200):
-        if ftd_detected and above_ma50:
+    # 윌리엄 오닐(IBD) 정석: FTD 발생 시 이전 조정장의 과거 분배일은 0으로 리셋하고
+    # FTD 발생일 '이후'의 분배일만 새로 카운트합니다!
+    if ftd_detected and ftd_date:
+        after_ftd = recent[recent.index.astype(str).str.slice(0, 10) > ftd_date]
+        dist_days = int(after_ftd["is_dist_day"].sum())
+    else:
+        dist_days = int(recent["is_dist_day"].sum())
+
+    if ftd_detected:
+        if dist_days <= 2:
+            status = "CONFIRMED_UPTREND"
+            allow_new_buys = True
+            summary = f"FTD({ftd_date}) 상승 추세 전환 확인 (FTD 이후 분배일 {dist_days}일, 50일선 {'위' if above_ma50 else '아래'}) -> 피벗 돌파 분할 매수 허용"
+        elif dist_days <= max_distribution_days_buy:
             status = "UPTREND_UNDER_PRESSURE"
             allow_new_buys = True
-            summary = f"FTD 발생({ftd_date})으로 반등 시도 중 (분배일 {dist_days}일) -> 소액 분할 진입 검토"
+            summary = f"FTD({ftd_date}) 이후 분배일 누적 ({dist_days}일) -> 소액 선별 진입 및 주의 필요"
         else:
             status = "MARKET_IN_CORRECTION"
             allow_new_buys = False
-            summary = f"약세/조정장 경보 (분배일 {dist_days}일, 50일선 {'위' if above_ma50 else '아래'}) -> 신규 매수 전면 차단"
+            summary = f"FTD({ftd_date}) 이후 분배일 과다 ({dist_days}일) -> 추세 훼손, 신규 매수 차단"
+    elif dist_days > max_distribution_days_buy or (not above_ma50 and not above_ma200):
+        status = "MARKET_IN_CORRECTION"
+        allow_new_buys = False
+        summary = f"약세/조정장 경보 (분배일 {dist_days}일, 50일선 {'위' if above_ma50 else '아래'}) -> 신규 매수 전면 차단"
     elif dist_days == max_distribution_days_buy or not above_ma50:
         status = "UPTREND_UNDER_PRESSURE"
         allow_new_buys = dist_days <= max_distribution_days_buy and above_ma50
