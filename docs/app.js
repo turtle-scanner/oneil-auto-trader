@@ -131,7 +131,7 @@ function renderMarket(marketKey) {
   const wlTbody = document.getElementById("watchlist-tbody");
   const watchlist = m.watchlist || [];
   if (watchlist.length === 0) {
-    wlTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
+    wlTbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
     renderStockChart(null, cur, stopRate);
   } else {
     if (!selectedSymbol || !watchlist.some((w) => w.symbol === selectedSymbol)) {
@@ -143,6 +143,14 @@ function renderMarket(marketKey) {
       const isSelected = w.symbol === selectedSymbol;
       const caLabel = w.ca_label || "-";
       const caColor = w.ca_pass ? "#34d399" : "#9ca3af";
+      const divRate = w.dividend_rate;
+      const divYield = w.dividend_yield_pct;
+      let divHtml = '<span style="color:#6b7280;">무배당</span>';
+      if (divRate != null && divYield != null) {
+        divHtml = `<span style="color:#fbbf24;font-weight:700;">${divYield.toFixed(2)}%</span> <span style="color:#9ca3af;font-size:11px;">(${formatMoney(divRate, cur)})</span>`;
+      } else if (divYield != null) {
+        divHtml = `<span style="color:#fbbf24;font-weight:700;">${divYield.toFixed(2)}%</span>`;
+      }
       let statusBadge = '<span style="color:#9ca3af;">관찰중</span>';
       if (w.grade === "BREAKOUT" || w.is_breakout) {
         statusBadge = '<span class="badge badge-green">🔥 Stage2 피벗 돌파</span>';
@@ -158,6 +166,7 @@ function renderMarket(marketKey) {
         <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span></td>
         <td><strong>${w.rs_rating}</strong></td>
         <td style="color:${caColor};font-size:12px;">${caLabel}</td>
+        <td style="white-space:nowrap;">${divHtml}</td>
         <td>${formatMoney(w.current_price, cur)}</td>
         <td>${formatMoney(w.pivot_price, cur)}</td>
         <td style="color:#f87171;font-weight:700;">${formatMoney(stopPrice, cur)}</td>

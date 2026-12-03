@@ -20,6 +20,8 @@ def fetch_ca_fundamentals(
         "roe_pct": None,
         "ca_pass": False,
         "ca_label": "-",
+        "dividend_rate": None,
+        "dividend_yield_pct": None,
     }
     try:
         info = yf.Ticker(yf_ticker).info or {}
@@ -30,6 +32,18 @@ def fetch_ca_fundamentals(
         q_eps_pct = round(q_eps * 100.0, 1) if isinstance(q_eps, (int, float)) else None
         rev_pct = round(rev_g * 100.0, 1) if isinstance(rev_g, (int, float)) else None
         roe_pct = round(roe * 100.0, 1) if isinstance(roe, (int, float)) else None
+
+        # 1년 주당 배당금 & 배당수익률(%) 계산
+        raw_div_rate = info.get("dividendRate")
+        raw_div_yield = info.get("dividendYield")
+        ref_price = info.get("currentPrice") or info.get("regularMarketPrice") or info.get("previousClose")
+        div_rate = round(float(raw_div_rate), 2) if isinstance(raw_div_rate, (int, float)) and raw_div_rate > 0 else None
+        div_yield_pct = None
+        if div_rate is not None and isinstance(ref_price, (int, float)) and ref_price > 0:
+            div_yield_pct = round((div_rate / float(ref_price)) * 100.0, 2)
+        elif isinstance(raw_div_yield, (int, float)) and raw_div_yield > 0:
+            # yfinance 버전에 따라 0.025(소수) 또는 2.5(백분율)로 올 수 있어 안전 정규화
+            div_yield_pct = round(float(raw_div_yield) * 100.0 if raw_div_yield < 0.35 else float(raw_div_yield), 2)
 
         c_ok = (q_eps is not None and q_eps >= min_quarterly_growth) or (
             rev_g is not None and rev_g >= min_quarterly_growth
@@ -55,6 +69,8 @@ def fetch_ca_fundamentals(
             "roe_pct": roe_pct,
             "ca_pass": ca_pass,
             "ca_label": label,
+            "dividend_rate": div_rate,
+            "dividend_yield_pct": div_yield_pct,
         }
     except Exception:
         return default
