@@ -56,6 +56,10 @@ DEFAULT_US_UNIVERSE: Dict[str, Tuple[str, str]] = {
     "KKR": ("KKR & Co", "NYSE"), "APO": ("Apollo Global", "NYSE"), "BX": ("Blackstone", "NYSE"),
     "COIN": ("Coinbase", "NASD"), "HOOD": ("Robinhood", "NASD"), "SOFI": ("SoFi Tech", "NASD"),
     "NU": ("Nu Holdings", "NYSE"), "IBKR": ("Interactive Brokers", "NASD"), "PGR": ("Progressive", "NYSE"),
+    # IBD 50 공식 상위 주도주 & ETF
+    "SN": ("SharkNinja", "NYSE"), "KNSA": ("Kiniksa Pharma", "NASD"), "TENB": ("Tenable Holdings", "NASD"),
+    "STGW": ("Stagwell", "NASD"), "ANF": ("Abercrombie & Fitch", "NYSE"), "LYV": ("Live Nation", "NYSE"),
+    "FFTY": ("IBD 50 ETF", "NYSE"),
 }
 
 
