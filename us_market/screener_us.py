@@ -194,17 +194,15 @@ def run_us_screener(
         "STAGE2_LEADER": 1,
         "WATCH": 0,
     }
-    watchlist.sort(
-        key=lambda x: (grade_order.get(x["grade"], 0), x["stage2_trend"], x["rs_rating"]),
-        reverse=True,
-    )
+    watchlist.sort(key=lambda x: x["rs_rating"], reverse=True)
 
-    # 상위 10개 + 하단 고정 관심종목(엔비디아·브로드컴) 중복 없이 추가
+    # 상위 10개 + 하단 고정 관심종목(엔비디아·브로드컴) 중복 없이 추가 후 전체 RS 높은 순 정렬
     top10 = watchlist[:10]
     top10_syms = {x["symbol"] for x in top10}
     for psym in ("NVDA", "AVGO"):
         if psym in pinned_us and psym not in top10_syms:
             top10.append(pinned_us[psym])
+    top10.sort(key=lambda x: x["rs_rating"], reverse=True)
     watchlist = top10 + [x for x in watchlist[10:] if x["symbol"] not in ("NVDA", "AVGO")]
 
     # 상위 12개 종목에 웹 차트(볼린저+거래량) + 실적(C·A: 분기 이익성장률 & ROE) 첨부
