@@ -90,37 +90,60 @@ def load_us_config(path: str = "us_market/config_us.yaml") -> Dict:
     return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
 
 
-def _batch_fetch_yf(tickers: List[str], period: str = "1y") -> Dict[str, pd.DataFrame]:
-    """yfinance 배치 다운로드로 다수 미국 종목의 1년치 일봉을 초고속 수집합니다."""
+def _load_full_us_universe() -> Dict[str, Tuple[str, str]]:
+    """S&P 500 전 종목(503개) + 나스닥 100 + IBD 50 핵심주 통합 유니버스(~550+종목) 로드."""
+    merged: Dict[str, Tuple[str, str]] = {}
+    sp500_path = Path("us_market/data/sp500_constituents.json")
+    if sp500_path.exists():
+        try:
+            sp_data = json.loads(sp500_path.read_text(encoding="utf-8"))
+            for sym, val in sp_data.items():
+                if isinstance(val, list) and len(val) >= 2:
+                    merged[sym] = (str(val[0]), str(val[1]))
+        except Exception:
+            pass
+    # DEFAULT_US_UNIVERSE(나스닥100·IBD50·핵심성장주)로 덮어써서 정확한 거래소/기업명 유지
+    merged.update(DEFAULT_US_UNIVERSE)
+    return merged
+
+
+def _batch_fetch_yf(tickers: List[str], period: str = "1y", chunk_size: int = 120) -> Dict[str, pd.DataFrame]:
+    """yfinance 청크 배치 다운로드로 S&P500+나스닥100 550+ 종목의 1년치 일봉을 안정·고속 수집합니다."""
     if not tickers:
         return {}
-    raw = yf.download(
-        tickers=tickers,
-        period=period,
-        group_by="ticker",
-        progress=False,
-        auto_adjust=True,
-        threads=True,
-    )
     result: Dict[str, pd.DataFrame] = {}
-    if raw is None or raw.empty:
-        return result
-
-    if len(tickers) == 1:
-        t = tickers[0]
-        df = raw[["Open", "High", "Low", "Close", "Volume"]].dropna()
-        if not df.empty:
-            result[t] = df
-        return result
-
-    for t in tickers:
+    for start in range(0, len(tickers), chunk_size):
+        chunk = tickers[start : start + chunk_size]
         try:
-            if t in raw.columns.get_level_values(0):
-                df = raw[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
-                if len(df) >= 60:
-                    result[t] = df
+            raw = yf.download(
+                tickers=chunk,
+                period=period,
+                group_by="ticker",
+                progress=False,
+                auto_adjust=True,
+                threads=True,
+            )
         except Exception:
             continue
+        if raw is None or raw.empty:
+            continue
+
+        if len(chunk) == 1:
+            t = chunk[0]
+            df = raw[["Open", "High", "Low", "Close", "Volume"]].dropna()
+            if not df.empty:
+                result[t] = df
+            continue
+
+        lvl0 = set(raw.columns.get_level_values(0))
+        for t in chunk:
+            try:
+                if t in lvl0:
+                    df = raw[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
+                    if len(df) >= 60:
+                        result[t] = df
+            except Exception:
+                continue
     return result
 
 
@@ -128,9 +151,9 @@ def run_us_screener(
     config_path: str = "us_market/config_us.yaml",
     universe: Dict[str, Tuple[str, str]] | None = None,
 ) -> Tuple[MarketPulseResult, List[Dict]]:
-    """미국주식 100선 전수 Stage 2 CAN SLIM 스크리닝 실행."""
+    """미국주식 S&P 500 + 나스닥 100 + IBD 50 전수 Stage 2 CAN SLIM 스크리닝 실행."""
     cfg = load_us_config(config_path)
-    uni = universe or DEFAULT_US_UNIVERSE
+    uni = universe or _load_full_us_universe()
 
     bench_sym = cfg["market"]["benchmark_symbol"]
     yf_list = [bench_sym] + list(uni.keys())
