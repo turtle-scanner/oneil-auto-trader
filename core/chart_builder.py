@@ -11,6 +11,9 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120) -> Dict:
         return {}
 
     data = df.copy().sort_index()
+    open_p = data["Open"] if "Open" in data.columns else data["Close"]
+    high_p = data["High"] if "High" in data.columns else data["Close"]
+    low_p = data["Low"] if "Low" in data.columns else data["Close"]
     close = data["Close"]
     volume = data["Volume"]
 
@@ -20,10 +23,13 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120) -> Dict:
     bb_lower = bb_mid - 2.0 * bb_std
     ma50 = close.rolling(50).mean()
     vol_ma50 = volume.rolling(50).mean()
-    up_day = close >= close.shift(1)
+    up_day = close >= open_p
 
     chart_df = pd.DataFrame(
         {
+            "open": open_p,
+            "high": high_p,
+            "low": low_p,
             "close": close,
             "bb_upper": bb_upper,
             "bb_mid": bb_mid,
@@ -40,6 +46,9 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120) -> Dict:
 
     return {
         "dates": [str(idx)[:10] for idx in chart_df.index],
+        "open": _to_list(chart_df["open"], 2),
+        "high": _to_list(chart_df["high"], 2),
+        "low": _to_list(chart_df["low"], 2),
         "close": _to_list(chart_df["close"], 2),
         "bb_upper": _to_list(chart_df["bb_upper"], 2),
         "bb_mid": _to_list(chart_df["bb_mid"], 2),

@@ -216,19 +216,87 @@ function renderStockChart(item, currency, stopRate) {
   const n = c.dates.length;
   const pivot = Number(item.pivot_price || 0);
   const stopPrice = Number(item.stop_loss_price || (pivot * stopRate));
+  const hasOHLC = Array.isArray(c.open) && Array.isArray(c.high) && Array.isArray(c.low) && c.open.length === n;
+  const isUSColor = document.body.classList.contains("us-color-mode");
+  const candleUp = isUSColor ? "#10b981" : "#ef4444";
+  const candleDown = isUSColor ? "#ef4444" : "#3b82f6";
 
-  titleEl.textContent = `📈 ${item.name || item.symbol} (${item.symbol}) 주가 & 볼린저 밴드 (20, 2)`;
+  // Y축 고가·저가 잘림 방지 범위 계산
+  let minY = Infinity, maxY = -Infinity;
+  const checkArr = (arr) => {
+    if (!Array.isArray(arr)) return;
+    arr.forEach((v) => {
+      if (v !== null && v !== undefined && Number.isFinite(Number(v))) {
+        const num = Number(v);
+        if (num < minY) minY = num;
+        if (num > maxY) maxY = num;
+      }
+    });
+  };
+  checkArr(hasOHLC ? c.low : c.close);
+  checkArr(hasOHLC ? c.high : c.close);
+  checkArr(c.bb_lower);
+  checkArr(c.bb_upper);
+  if (pivot > 0) { if (pivot > maxY) maxY = pivot; if (pivot < minY) minY = pivot; }
+  if (stopPrice > 0) { if (stopPrice < minY) minY = stopPrice; }
+  const padY = Number.isFinite(maxY - minY) ? (maxY - minY) * 0.04 : 0;
+
+  // Chart.js 일봉 캔들스틱 커스텀 플러그인
+  const candlestickPlugin = {
+    id: "candlestickPlugin",
+    afterDatasetsDraw(chart) {
+      if (!hasOHLC) return;
+      const { ctx: g, scales: { x, y }, chartArea } = chart;
+      if (!x || !y) return;
+      g.save();
+      g.beginPath();
+      g.rect(chartArea.left, chartArea.top, chartArea.right - chartArea.left, chartArea.bottom - chartArea.top);
+      g.clip();
+
+      const step = n > 1 ? Math.abs(x.getPixelForValue(1) - x.getPixelForValue(0)) : 8;
+      const bodyW = Math.max(2.5, Math.min(9, step * 0.65));
+
+      for (let i = 0; i < n; i++) {
+        const o = c.open[i], h = c.high[i], l = c.low[i], cl = c.close[i];
+        if (o == null || h == null || l == null || cl == null) continue;
+        const cx = x.getPixelForValue(i);
+        const yO = y.getPixelForValue(o);
+        const yH = y.getPixelForValue(h);
+        const yL = y.getPixelForValue(l);
+        const yC = y.getPixelForValue(cl);
+        const col = cl >= o ? candleUp : candleDown;
+
+        // 심지 (고가 ~ 저가)
+        g.strokeStyle = col;
+        g.lineWidth = 1.2;
+        g.beginPath();
+        g.moveTo(cx, yH);
+        g.lineTo(cx, yL);
+        g.stroke();
+
+        // 몸통 (시가 ~ 종가)
+        const top = Math.min(yO, yC);
+        const height = Math.max(1.5, Math.abs(yC - yO));
+        g.fillStyle = col;
+        g.fillRect(cx - bodyW / 2, top, bodyW, height);
+      }
+      g.restore();
+    },
+  };
+
+  titleEl.textContent = `🕯️ ${item.name || item.symbol} (${item.symbol}) 일봉 캔들 & 볼린저 밴드 (20, 2)`;
   metaEl.textContent = `현재가 ${formatMoney(item.current_price, currency)} · 피벗 ${formatMoney(pivot, currency)} · 손절 ${formatMoney(stopPrice, currency)} · RS ${item.rs_rating}`;
 
   stockChart = new Chart(ctx, {
     type: "line",
+    plugins: [candlestickPlugin],
     data: {
       labels: c.dates,
       datasets: [
         {
           label: "볼린저 상단 (+2σ)",
           data: c.bb_upper,
-          borderColor: "rgba(96, 165, 250, 0.55)",
+          borderColor: "rgba(96, 165, 250, 0.5)",
           borderWidth: 1,
           pointRadius: 0,
           fill: false,
@@ -236,8 +304,8 @@ function renderStockChart(item, currency, stopRate) {
         {
           label: "볼린저 하단 (-2σ)",
           data: c.bb_lower,
-          borderColor: "rgba(96, 165, 250, 0.55)",
-          backgroundColor: "rgba(96, 165, 250, 0.10)",
+          borderColor: "rgba(96, 165, 250, 0.5)",
+          backgroundColor: "rgba(96, 165, 250, 0.08)",
           borderWidth: 1,
           pointRadius: 0,
           fill: "-1",
@@ -260,10 +328,11 @@ function renderStockChart(item, currency, stopRate) {
           fill: false,
         },
         {
-          label: "종가",
+          label: hasOHLC ? "일봉 캔들 (종가)" : "종가",
           data: c.close,
-          borderColor: "#f8fafc",
-          borderWidth: 2.2,
+          borderColor: hasOHLC ? "rgba(0,0,0,0)" : "#f8fafc",
+          backgroundColor: candleUp,
+          borderWidth: hasOHLC ? 0 : 2.2,
           pointRadius: 0,
           tension: 0.1,
           fill: false,
@@ -296,6 +365,21 @@ function renderStockChart(item, currency, stopRate) {
         legend: {
           labels: { color: "#d1d5db", boxWidth: 14, font: { size: 11 } },
         },
+        tooltip: {
+          callbacks: {
+            beforeBody(items) {
+              if (!hasOHLC || !items.length) return [];
+              const idx = items[0].dataIndex;
+              const o = c.open[idx], h = c.high[idx], l = c.low[idx], cl = c.close[idx];
+              if (o == null || h == null || l == null || cl == null) return [];
+              const chg = o > 0 ? ((cl - o) / o * 100).toFixed(2) : "0.00";
+              return [
+                `시가: ${formatMoney(o, currency)} | 고가: ${formatMoney(h, currency)}`,
+                `저가: ${formatMoney(l, currency)} | 종가: ${formatMoney(cl, currency)} (${cl >= o ? "+" : ""}${chg}%)`,
+              ];
+            },
+          },
+        },
       },
       scales: {
         x: {
@@ -303,6 +387,8 @@ function renderStockChart(item, currency, stopRate) {
           grid: { color: "#1f2937" },
         },
         y: {
+          suggestedMin: Number.isFinite(minY) ? minY - padY : undefined,
+          suggestedMax: Number.isFinite(maxY) ? maxY + padY : undefined,
           ticks: { color: "#9ca3af" },
           grid: { color: "#1f2937" },
         },
@@ -316,7 +402,6 @@ function renderStockChart(item, currency, stopRate) {
   const vCtx = volCanvas.getContext("2d");
   if (volumeChart) volumeChart.destroy();
 
-  const isUSColor = document.body.classList.contains("us-color-mode");
   const upCol = isUSColor ? "rgba(16, 185, 129, 0.72)" : "rgba(239, 68, 68, 0.72)";
   const downCol = isUSColor ? "rgba(239, 68, 68, 0.65)" : "rgba(59, 130, 246, 0.65)";
   const barColors = (c.up_day || []).map((isUp) => (isUp ? upCol : downCol));
