@@ -11258,9 +11258,9 @@ window.ONEIL_DASHBOARD_DATA = {
     "holdings": [],
     "watchlist": [
       {
-        "symbol": "PANW",
-        "name": "Palo Alto",
-        "exchange": "NASD",
+        "symbol": "SN",
+        "name": "SharkNinja",
+        "exchange": "NYSE",
         "rs_rating": 99.0,
         "current_price": 404.58,
         "pivot_price": 411.85,
@@ -12379,8 +12379,8 @@ window.ONEIL_DASHBOARD_DATA = {
         "ca_label": "EPS +44% · ROE 2%"
       },
       {
-        "symbol": "ZS",
-        "name": "Zscaler",
+        "symbol": "STGW",
+        "name": "Stagwell",
         "exchange": "NASD",
         "rs_rating": 98.0,
         "current_price": 264.94,
@@ -13775,7 +13775,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1216.11,
             1223.81,
             1230.2,
-            1243.01,
+            1243.0,
             1250.1,
             1256.83,
             1259.24,
