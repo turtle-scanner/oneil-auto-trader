@@ -113,7 +113,8 @@ def evaluate_market_pulse(
     df = index_df.copy().sort_index()
     df["pct_chg"] = df["Close"].pct_change()
     df["vol_up"] = df["Volume"] > df["Volume"].shift(1)
-    df["is_dist_day"] = (df["pct_chg"] <= drop_pct_threshold) & df["vol_up"]
+    # 1) 전통 분배일(-0.2% 이상 하락 + 거래량 증가) OR 2) -2.0% 이상 지수 급락(대형주 투매·거래대금 폭증 충격)
+    df["is_dist_day"] = ((df["pct_chg"] <= drop_pct_threshold) & df["vol_up"]) | (df["pct_chg"] <= -0.02)
 
     ma50 = float(df["Close"].rolling(50).mean().iloc[-1])
     ma200 = (
