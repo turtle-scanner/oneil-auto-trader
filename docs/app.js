@@ -7,7 +7,7 @@ let selectedSymbol = null;
 let privacyMode = localStorage.getItem("oneil_privacy_mode") === "true";
 
 // === 1,000만원(국내) / $10,000(미국) 모의투자 시뮬레이터 & 세금 엔진 ===
-const SIM_STORE_KEY = "oneil_sim_portfolio_v1";
+const SIM_STORE_KEY = "oneil_sim_portfolio_v2";
 const SIM_CONFIG = {
   kr: {
     initialCash: 10000000,
@@ -44,12 +44,50 @@ function defaultSimMarket(key) {
   };
 }
 
+function seedInitialPortfolio() {
+  const kr = defaultSimMarket("kr");
+  const us = defaultSimMarket("us");
+  const tStr = "12. 05. 09:33";
+
+  // 🇰🇷 코스맥스 1주 (330,500원), SK 1주 (554,000원) 모의 매수 반영
+  const krSeeds = [
+    { symbol: "192820", name: "코스맥스", price: 330500, qty: 1 },
+    { symbol: "034730", name: "SK", price: 554000, qty: 1 },
+  ];
+  krSeeds.forEach((s) => {
+    const gross = s.price * s.qty;
+    const fee = gross * SIM_CONFIG.kr.buyFeeRate;
+    kr.cash -= gross + fee;
+    kr.totalFeeTax += fee;
+    kr.holdings[s.symbol] = { symbol: s.symbol, name: s.name, quantity: s.qty, avg_price: s.price, last_price: s.price };
+    kr.trades.unshift({ time: tStr, symbol: s.symbol, name: s.name, side: "BUY", qty: s.qty, price: s.price, fee_tax: fee, pnl_pct: 0 });
+  });
+
+  // 🇺🇸 KNSA 1주 ($108.90), SN 1주 ($262.71) 모의 매수 반영
+  const usSeeds = [
+    { symbol: "KNSA", name: "Kiniksa Pharma", price: 108.90, qty: 1 },
+    { symbol: "SN", name: "SharkNinja", price: 262.71, qty: 1 },
+  ];
+  usSeeds.forEach((s) => {
+    const gross = s.price * s.qty;
+    const fee = gross * SIM_CONFIG.us.buyFeeRate;
+    us.cash -= gross + fee;
+    us.totalFeeTax += fee;
+    us.holdings[s.symbol] = { symbol: s.symbol, name: s.name, quantity: s.qty, avg_price: s.price, last_price: s.price };
+    us.trades.unshift({ time: tStr, symbol: s.symbol, name: s.name, side: "BUY", qty: s.qty, price: s.price, fee_tax: fee, pnl_pct: 0 });
+  });
+
+  return { kr, us };
+}
+
 function loadSimState() {
   try {
     const raw = JSON.parse(localStorage.getItem(SIM_STORE_KEY) || "null");
     if (raw && raw.kr && raw.us) return raw;
   } catch (e) {}
-  return { kr: defaultSimMarket("kr"), us: defaultSimMarket("us") };
+  const seeded = seedInitialPortfolio();
+  try { localStorage.setItem(SIM_STORE_KEY, JSON.stringify(seeded)); } catch (e) {}
+  return seeded;
 }
 
 let simState = loadSimState();
