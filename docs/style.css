@@ -282,3 +282,102 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
     box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
   }
 }
+
+/* === 모의투자 주문창 (1,000만원 / $10,000 · 세금 자동 적용) === */
+.sim-card { border: 1.5px solid #38bdf8; }
+.sim-order-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1.8fr 1.2fr 0.8fr;
+  gap: 12px;
+  align-items: end;
+}
+@media (max-width: 900px) {
+  .sim-order-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .sim-order-grid { grid-template-columns: 1fr; }
+}
+.sim-field label {
+  display: block;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+.sim-stock-box, .sim-est-box {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #f8fafc;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+}
+.sim-qty-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sim-input {
+  width: 76px;
+  background: #0f172a;
+  border: 1.5px solid #38bdf8;
+  border-radius: 8px;
+  padding: 8px 9px;
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 800;
+}
+.sim-pct-btn {
+  background: #1e293b;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sim-pct-btn:hover { border-color: #38bdf8; color: #fff; }
+.btn-sim-buy {
+  width: 100%;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: 1px solid #34d399;
+  color: #022c22;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-sim-buy:hover { filter: brightness(1.08); }
+.btn-sim-reset {
+  background: #1e293b;
+  border: 1px solid #f43f5e;
+  color: #fda4af;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.btn-sim-reset:hover { background: #e11d48; color: #fff; }
+.btn-sell-sm {
+  background: #1e293b;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 4px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 4px;
+}
+.btn-sell-sm.full { border-color: #f43f5e; color: #fda4af; }
+.btn-sell-sm.full:hover { background: #e11d48; color: #fff; }
+.btn-sell-sm.half { border-color: #fbbf24; color: #fde68a; }
+.btn-sell-sm.half:hover { background: #d97706; color: #fff; }

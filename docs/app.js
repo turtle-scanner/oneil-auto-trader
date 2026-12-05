@@ -6,6 +6,252 @@ let volumeChart = null;
 let selectedSymbol = null;
 let privacyMode = localStorage.getItem("oneil_privacy_mode") === "true";
 
+// === 1,000만원(국내) / $10,000(미국) 모의투자 시뮬레이터 & 세금 엔진 ===
+const SIM_STORE_KEY = "oneil_sim_portfolio_v1";
+const SIM_CONFIG = {
+  kr: {
+    initialCash: 10000000,
+    buyFeeRate: 0.00015,      // 국내 매수 수수료 0.015%
+    sellFeeRate: 0.00015,     // 국내 매도 수수료 0.015%
+    sellTaxRate: 0.0015,      // 국내 증권거래세 0.15% (농특세 포함)
+    capGainsRate: 0.0,        // 국내 소액주주 양도세 비과세
+    capGainsExempt: 0,
+    taxBadge: "국내 수수료 0.015% · 매도 증권거래세 0.15%",
+    resetLabel: "🔄 1,000만원 초기화",
+  },
+  us: {
+    initialCash: 10000,
+    buyFeeRate: 0.001,        // 미국 매수 수수료 0.10%
+    sellFeeRate: 0.001,       // 미국 매도 수수료 0.10%
+    sellTaxRate: 0.0,         // 미국 매도 거래세 없음 (SEC Fee 극소)
+    capGainsRate: 0.22,       // 해외주식 양도소득세 22% (지방세 포함)
+    capGainsExempt: 1800,     // 연간 250만원(약 $1,800) 기본공제
+    taxBadge: "미국 수수료 0.10% · 양도세 22% ($1,800 공제 초과분)",
+    resetLabel: "🔄 $10,000 초기화",
+  },
+};
+
+function defaultSimMarket(key) {
+  const cfg = SIM_CONFIG[key];
+  const today = new Date().toISOString().slice(0, 10);
+  return {
+    cash: cfg.initialCash,
+    holdings: {}, // { symbol: { symbol, name, quantity, avg_price, last_price } }
+    trades: [],   // [{ time, symbol, name, side, qty, price, fee_tax, pnl_pct }]
+    realizedPnl: 0,
+    totalFeeTax: 0,
+    equityHistory: [{ date: today, equity: cfg.initialCash }],
+  };
+}
+
+function loadSimState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SIM_STORE_KEY) || "null");
+    if (raw && raw.kr && raw.us) return raw;
+  } catch (e) {}
+  return { kr: defaultSimMarket("kr"), us: defaultSimMarket("us") };
+}
+
+let simState = loadSimState();
+function saveSimState() {
+  try { localStorage.setItem(SIM_STORE_KEY, JSON.stringify(simState)); } catch (e) {}
+}
+
+function getLatestPriceForSymbol(marketKey, sym, fallback) {
+  const wl = (dashboardData && dashboardData[marketKey] && dashboardData[marketKey].watchlist) || [];
+  const found = wl.find((w) => w.symbol === sym);
+  return found ? Number(found.current_price || fallback || 0) : Number(fallback || 0);
+}
+
+function computeSimSummary(marketKey) {
+  const cfg = SIM_CONFIG[marketKey];
+  const st = simState[marketKey];
+  const stopRate = marketKey === "us" ? 0.925 : 0.93;
+  let stockValue = 0;
+  const holdingsArr = [];
+
+  Object.values(st.holdings).forEach((h) => {
+    if (!h || h.quantity <= 0) return;
+    const curPrice = getLatestPriceForSymbol(marketKey, h.symbol, h.last_price || h.avg_price);
+    h.last_price = curPrice;
+    const val = curPrice * h.quantity;
+    stockValue += val;
+    const pnlPct = h.avg_price > 0 ? ((curPrice - h.avg_price) / h.avg_price) * 100 : 0;
+    holdingsArr.push({
+      symbol: h.symbol,
+      name: h.name,
+      quantity: h.quantity,
+      avg_price: h.avg_price,
+      current_price: curPrice,
+      stop_loss_price: h.avg_price * stopRate,
+      pnl_pct: pnlPct,
+    });
+  });
+
+  // 미국 연간 양도소득세 예상치 (연간 $1,800 공제 초과 순실현이익의 22%)
+  const taxableGain = Math.max(0, (st.realizedPnl || 0) - cfg.capGainsExempt);
+  const estCapGainsTax = taxableGain * cfg.capGainsRate;
+  const totalEquity = st.cash + stockValue - estCapGainsTax;
+  const totalPnl = totalEquity - cfg.initialCash;
+  const totalPnlPct = cfg.initialCash > 0 ? (totalPnl / cfg.initialCash) * 100 : 0;
+
+  return {
+    cash: st.cash,
+    totalEquity,
+    totalPnl,
+    totalPnlPct,
+    holdings: holdingsArr,
+    trades: st.trades || [],
+    totalFeeTax: st.totalFeeTax || 0,
+    estCapGainsTax,
+    equityHistory: st.equityHistory || [],
+  };
+}
+
+function pushEquitySnapshot(marketKey) {
+  const st = simState[marketKey];
+  const sum = computeSimSummary(marketKey);
+  const nowStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+  st.equityHistory.push({ date: nowStr, equity: Math.round(sum.totalEquity * 100) / 100 });
+  if (st.equityHistory.length > 30) st.equityHistory = st.equityHistory.slice(-30);
+}
+
+function executeSimBuy() {
+  const m = dashboardData && dashboardData[activeMarket];
+  if (!m) return;
+  const wl = m.watchlist || [];
+  const item = wl.find((w) => w.symbol === selectedSymbol) || wl[0];
+  if (!item) return;
+
+  const cfg = SIM_CONFIG[activeMarket];
+  const st = simState[activeMarket];
+  const cur = m.currency || (activeMarket === "kr" ? "KRW" : "USD");
+  const price = Number(item.current_price || 0);
+  const qty = Math.floor(Number(document.getElementById("sim-qty-input").value || 0));
+  if (price <= 0 || qty <= 0) {
+    alert("주문 수량을 1주 이상 입력해 주세요.");
+    return;
+  }
+
+  const gross = price * qty;
+  const fee = gross * cfg.buyFeeRate;
+  const totalCost = gross + fee;
+  if (totalCost > st.cash + 1e-6) {
+    alert(`주문 가능 현금이 부족합니다!\n필요 금액: ${formatMoney(totalCost, cur)}\n보유 현금: ${formatMoney(st.cash, cur)}`);
+    return;
+  }
+
+  st.cash -= totalCost;
+  st.totalFeeTax += fee;
+  const prev = st.holdings[item.symbol];
+  if (prev && prev.quantity > 0) {
+    const newQty = prev.quantity + qty;
+    prev.avg_price = (prev.avg_price * prev.quantity + gross) / newQty;
+    prev.quantity = newQty;
+    prev.last_price = price;
+  } else {
+    st.holdings[item.symbol] = {
+      symbol: item.symbol,
+      name: item.name || item.symbol,
+      quantity: qty,
+      avg_price: price,
+      last_price: price,
+    };
+  }
+
+  const nowStr = new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  st.trades.unshift({
+    time: nowStr,
+    symbol: item.symbol,
+    name: item.name || item.symbol,
+    side: "BUY",
+    qty,
+    price,
+    fee_tax: fee,
+    pnl_pct: 0,
+  });
+  if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
+
+  pushEquitySnapshot(activeMarket);
+  saveSimState();
+  renderMarket(activeMarket);
+}
+
+function executeSimSell(sym, ratio) {
+  const st = simState[activeMarket];
+  const cfg = SIM_CONFIG[activeMarket];
+  const h = st.holdings[sym];
+  if (!h || h.quantity <= 0) return;
+
+  const sellQty = ratio >= 1 ? h.quantity : Math.max(1, Math.floor(h.quantity * ratio));
+  const price = getLatestPriceForSymbol(activeMarket, sym, h.last_price || h.avg_price);
+  const gross = price * sellQty;
+  const feeTax = gross * (cfg.sellFeeRate + cfg.sellTaxRate);
+  const netProceeds = gross - feeTax;
+  const costBasis = h.avg_price * sellQty;
+  const netPnl = netProceeds - costBasis;
+  const pnlPct = costBasis > 0 ? (netPnl / costBasis) * 100 : 0;
+
+  st.cash += netProceeds;
+  st.totalFeeTax += feeTax;
+  st.realizedPnl = (st.realizedPnl || 0) + netPnl;
+  h.quantity -= sellQty;
+  if (h.quantity <= 0) delete st.holdings[sym];
+
+  const nowStr = new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  st.trades.unshift({
+    time: nowStr,
+    symbol: sym,
+    name: h.name || sym,
+    side: "SELL",
+    qty: sellQty,
+    price,
+    fee_tax: feeTax,
+    pnl_pct: pnlPct,
+  });
+  if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
+
+  pushEquitySnapshot(activeMarket);
+  saveSimState();
+  renderMarket(activeMarket);
+}
+
+function updateSimOrderBox(item, cur) {
+  const stockEl = document.getElementById("sim-selected-stock");
+  const estEl = document.getElementById("sim-est-cost");
+  const qtyEl = document.getElementById("sim-qty-input");
+  const badgeEl = document.getElementById("sim-tax-badge");
+  const sumEl = document.getElementById("sim-tax-summary");
+  const resetBtn = document.getElementById("btn-sim-reset");
+  if (!stockEl || !estEl || !qtyEl) return;
+
+  const cfg = SIM_CONFIG[activeMarket];
+  const sim = computeSimSummary(activeMarket);
+  if (badgeEl) badgeEl.textContent = cfg.taxBadge;
+  if (resetBtn) resetBtn.textContent = cfg.resetLabel;
+  if (sumEl) {
+    const capTxt = activeMarket === "us" && sim.estCapGainsTax > 0
+      ? ` · 예상 양도세 ${formatMoney(sim.estCapGainsTax, cur)}`
+      : "";
+    sumEl.textContent = `누적 수수료·거래세: ${formatMoney(sim.totalFeeTax, cur)}${capTxt}`;
+  }
+
+  if (!item) {
+    stockEl.textContent = "종목을 선택하세요";
+    estEl.textContent = "-";
+    return;
+  }
+  const price = Number(item.current_price || 0);
+  stockEl.innerHTML = `<span>${item.name || item.symbol} <small style="color:#94a3b8;">(${item.symbol})</small> · <span style="color:#38bdf8;">${formatMoney(price, cur)}</span></span>`;
+
+  const qty = Math.max(0, Math.floor(Number(qtyEl.value || 0)));
+  const gross = price * qty;
+  const fee = gross * cfg.buyFeeRate;
+  estEl.textContent = qty > 0
+    ? `${formatMoney(gross + fee, cur)} (수수료 ${formatMoney(fee, cur)})`
+    : "-";
+}
+
 function formatAccountMoney(val, currency) {
   if (privacyMode) return "••••••";
   return formatMoney(val, currency);
@@ -48,10 +294,11 @@ function renderMarket(marketKey) {
   modeBadge.className = `badge ${isLive ? "badge-live" : "badge-paper"}`;
   document.getElementById("updated-at").textContent = `최근 갱신: ${dashboardData.updated_at || "-"}`;
 
-  // 1. 상승/하락 메인 배너
+  // 1. 상승/하락 메인 배너 (모의투자 1,000만원 / $10,000 실시간 연동)
+  const sim = computeSimSummary(marketKey);
   const banner = document.getElementById("status-banner");
   const dirEl = document.getElementById("banner-direction");
-  const pct = Number(m.total_pnl_pct || 0);
+  const pct = Number(sim.totalPnlPct || 0);
 
   banner.classList.remove("up", "down", "neutral");
   if (pct > 0) {
@@ -65,11 +312,11 @@ function renderMarket(marketKey) {
     dirEl.textContent = `■ 보합 0.00%`;
   }
 
-  document.getElementById("kpi-equity").textContent = formatAccountMoney(m.total_equity, cur);
+  document.getElementById("kpi-equity").textContent = formatAccountMoney(sim.totalEquity, cur);
   const pnlEl = document.getElementById("kpi-pnl");
-  pnlEl.textContent = formatSignedAccountMoney(m.total_pnl, cur);
+  pnlEl.textContent = formatSignedAccountMoney(sim.totalPnl, cur);
   pnlEl.className = pnlClass(pct);
-  document.getElementById("kpi-cash").textContent = formatAccountMoney(m.available_cash, cur);
+  document.getElementById("kpi-cash").textContent = formatAccountMoney(sim.cash, cur);
 
   // 2. 시장 추세 (M)
   const mp = m.market_pulse || {};
@@ -94,19 +341,18 @@ function renderMarket(marketKey) {
   document.getElementById("pulse-summary").textContent = mp.summary || "-";
 
   // 3. 자산 추이 차트
-  renderEquityChart(m.equity_history || [], cur);
+  renderEquityChart(sim.equityHistory || [], cur);
 
-  // 4. 보유종목 테이블
+  // 4. 보유종목 테이블 (모의투자 보유 종목 + 분할/전량 매도 버튼)
   const holdTbody = document.getElementById("holdings-tbody");
-  const holdings = m.holdings || [];
+  const holdings = sim.holdings || [];
   const stopRate = marketKey === "us" ? 0.925 : 0.93;
   if (holdings.length === 0) {
-    holdTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#9ca3af;">현재 보유 중인 종목이 없습니다.</td></tr>`;
+    holdTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#9ca3af;">현재 보유 중인 모의투자 종목이 없습니다. 위 주문창에서 관심종목을 매수해 보세요!</td></tr>`;
   } else {
     holdTbody.innerHTML = holdings.map((h) => {
       const r = Number(h.pnl_pct || 0);
       const stopPrice = Number(h.stop_loss_price || (Number(h.avg_price || 0) * stopRate));
-      // -7% ~ +20% 범위를 0~100% 게이지로 매핑
       const clamped = Math.max(-7, Math.min(20, r));
       const fillPct = ((clamped + 7) / 27) * 100;
       const barColor = r <= -5 ? "#ef4444" : r >= 15 ? "#10b981" : "#60a5fa";
@@ -122,6 +368,10 @@ function renderMarket(marketKey) {
             <div class="gauge">
               <div class="gauge-fill" style="width:${fillPct.toFixed(0)}%;background:${barColor};"></div>
             </div>
+          </td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn-sell-sm half" onclick="executeSimSell('${h.symbol}', 0.5)">50%</button>
+            <button type="button" class="btn-sell-sm full" onclick="executeSimSell('${h.symbol}', 1.0)">전량</button>
           </td>
         </tr>`;
     }).join("");
@@ -184,13 +434,14 @@ function renderMarket(marketKey) {
 
     const selectedItem = watchlist.find((w) => w.symbol === selectedSymbol) || watchlist[0];
     renderStockChart(selectedItem, cur, stopRate);
+    updateSimOrderBox(selectedItem, cur);
   }
 
-  // 6. 최근 매매 내역
+  // 6. 최근 매매 내역 (모의투자 거래 기록 연동)
   const trTbody = document.getElementById("trades-tbody");
-  const trades = m.recent_trades || [];
+  const trades = sim.trades || [];
   if (trades.length === 0) {
-    trTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">최근 매매 내역이 없습니다.</td></tr>`;
+    trTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">최근 모의매매 내역이 없습니다.</td></tr>`;
   } else {
     trTbody.innerHTML = trades.map((t) => {
       const r = Number(t.pnl_pct || 0);
@@ -198,7 +449,7 @@ function renderMarket(marketKey) {
         <tr>
           <td>${t.time}</td>
           <td>${t.name || t.symbol}</td>
-          <td><span class="badge ${t.side === "BUY" ? "badge-green" : "badge-red"}">${t.side}</span></td>
+          <td><span class="badge ${t.side === "BUY" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : "매도"}</span></td>
           <td>${t.qty}주</td>
           <td>${formatMoney(t.price, cur)}</td>
           <td class="${pnlClass(r)}">${t.side === "BUY" ? "-" : `${r > 0 ? "+" : ""}${r.toFixed(2)}%`}</td>
@@ -573,5 +824,49 @@ if (privacyBtn) {
     renderMarket(activeMarket);
   });
 }
+
+// 모의투자 주문창 이벤트 바인딩
+const simBuyBtn = document.getElementById("btn-sim-buy");
+if (simBuyBtn) simBuyBtn.addEventListener("click", executeSimBuy);
+
+const simResetBtn = document.getElementById("btn-sim-reset");
+if (simResetBtn) {
+  simResetBtn.addEventListener("click", () => {
+    const label = activeMarket === "kr" ? "국내주식 1,000만원" : "미국주식 $10,000";
+    if (!confirm(`${label} 모의투자 계좌를 초기 상태로 리셋할까요?`)) return;
+    simState[activeMarket] = defaultSimMarket(activeMarket);
+    saveSimState();
+    renderMarket(activeMarket);
+  });
+}
+
+const simQtyInput = document.getElementById("sim-qty-input");
+if (simQtyInput) {
+  simQtyInput.addEventListener("input", () => {
+    const m = dashboardData && dashboardData[activeMarket];
+    if (!m) return;
+    const wl = m.watchlist || [];
+    const item = wl.find((w) => w.symbol === selectedSymbol) || wl[0];
+    updateSimOrderBox(item, m.currency || (activeMarket === "kr" ? "KRW" : "USD"));
+  });
+}
+
+document.querySelectorAll(".sim-pct-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const pct = Number(btn.dataset.pct || 0);
+    const m = dashboardData && dashboardData[activeMarket];
+    if (!m) return;
+    const wl = m.watchlist || [];
+    const item = wl.find((w) => w.symbol === selectedSymbol) || wl[0];
+    if (!item) return;
+    const price = Number(item.current_price || 0);
+    if (price <= 0) return;
+    const cfg = SIM_CONFIG[activeMarket];
+    const avail = simState[activeMarket].cash * pct;
+    const maxQty = Math.floor(avail / (price * (1 + cfg.buyFeeRate)));
+    if (simQtyInput) simQtyInput.value = Math.max(1, maxQty);
+    updateSimOrderBox(item, m.currency || (activeMarket === "kr" ? "KRW" : "USD"));
+  });
+});
 
 initDashboard();
