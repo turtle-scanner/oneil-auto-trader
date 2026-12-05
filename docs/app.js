@@ -91,8 +91,59 @@ function loadSimState() {
 }
 
 let simState = loadSimState();
+let autoStopLossEnabled = localStorage.getItem("oneil_auto_sl") !== "false";
+
 function saveSimState() {
   try { localStorage.setItem(SIM_STORE_KEY, JSON.stringify(simState)); } catch (e) {}
+}
+
+function runAutoStopLoss(marketKey) {
+  if (!autoStopLossEnabled || !dashboardData || !dashboardData[marketKey]) return;
+  const st = simState[marketKey];
+  const cfg = SIM_CONFIG[marketKey];
+  const stopPct = -7.0;
+  let triggered = false;
+
+  Object.keys(st.holdings).forEach((sym) => {
+    const h = st.holdings[sym];
+    if (!h || h.quantity <= 0 || !h.avg_price) return;
+    const curPrice = getLatestPriceForSymbol(marketKey, sym, 0);
+    if (curPrice <= 0) return;
+    const pnlPct = ((curPrice - h.avg_price) / h.avg_price) * 100;
+    if (pnlPct <= stopPct) {
+      const sellQty = h.quantity;
+      const gross = curPrice * sellQty;
+      const feeTax = gross * (cfg.sellFeeRate + cfg.sellTaxRate);
+      const netProceeds = gross - feeTax;
+      const costBasis = h.avg_price * sellQty;
+      const netPnl = netProceeds - costBasis;
+      const realPct = costBasis > 0 ? (netPnl / costBasis) * 100 : pnlPct;
+
+      st.cash += netProceeds;
+      st.totalFeeTax += feeTax;
+      st.realizedPnl = (st.realizedPnl || 0) + netPnl;
+      delete st.holdings[sym];
+
+      const nowStr = new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+      st.trades.unshift({
+        time: nowStr,
+        symbol: sym,
+        name: h.name || sym,
+        side: "AUTO_SL",
+        qty: sellQty,
+        price: curPrice,
+        fee_tax: feeTax,
+        pnl_pct: realPct,
+      });
+      if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
+      triggered = true;
+    }
+  });
+
+  if (triggered) {
+    pushEquitySnapshot(marketKey);
+    saveSimState();
+  }
 }
 
 function getLatestPriceForSymbol(marketKey, sym, fallback) {
@@ -104,7 +155,7 @@ function getLatestPriceForSymbol(marketKey, sym, fallback) {
 function computeSimSummary(marketKey) {
   const cfg = SIM_CONFIG[marketKey];
   const st = simState[marketKey];
-  const stopRate = marketKey === "us" ? 0.925 : 0.93;
+  const stopRate = 0.93;
   let stockValue = 0;
   const holdingsArr = [];
 
@@ -332,7 +383,8 @@ function renderMarket(marketKey) {
   modeBadge.className = `badge ${isLive ? "badge-live" : "badge-paper"}`;
   document.getElementById("updated-at").textContent = `최근 갱신: ${dashboardData.updated_at || "-"}`;
 
-  // 1. 상승/하락 메인 배너 (모의투자 1,000만원 / $10,000 실시간 연동)
+  // 1. 상승/하락 메인 배너 (자동손절 체크 후 모의투자 1,000만원 / $10,000 실시간 연동)
+  runAutoStopLoss(marketKey);
   const sim = computeSimSummary(marketKey);
   const banner = document.getElementById("status-banner");
   const dirEl = document.getElementById("banner-direction");
@@ -384,7 +436,7 @@ function renderMarket(marketKey) {
   // 4. 보유종목 테이블 (모의투자 보유 종목 + 분할/전량 매도 버튼)
   const holdTbody = document.getElementById("holdings-tbody");
   const holdings = sim.holdings || [];
-  const stopRate = marketKey === "us" ? 0.925 : 0.93;
+  const stopRate = 0.93;
   if (holdings.length === 0) {
     holdTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#9ca3af;">현재 보유 중인 모의투자 종목이 없습니다. 위 주문창에서 관심종목을 매수해 보세요!</td></tr>`;
   } else {
@@ -487,7 +539,7 @@ function renderMarket(marketKey) {
         <tr>
           <td>${t.time}</td>
           <td>${t.name || t.symbol}</td>
-          <td><span class="badge ${t.side === "BUY" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : "매도"}</span></td>
+          <td><span class="badge ${t.side === "BUY" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : t.side === "AUTO_SL" ? "🛑 자동손절" : "매도"}</span></td>
           <td>${t.qty}주</td>
           <td>${formatMoney(t.price, cur)}</td>
           <td class="${pnlClass(r)}">${t.side === "BUY" ? "-" : `${r > 0 ? "+" : ""}${r.toFixed(2)}%`}</td>
@@ -859,6 +911,23 @@ if (privacyBtn) {
     privacyMode = !privacyMode;
     localStorage.setItem("oneil_privacy_mode", String(privacyMode));
     syncPrivacyLabel();
+    renderMarket(activeMarket);
+  });
+}
+
+// 자동손절(-7%) ON/OFF 토글 버튼
+const autoSlBtn = document.getElementById("btn-auto-sl");
+if (autoSlBtn) {
+  const syncAutoSlLabel = () => {
+    autoSlBtn.textContent = autoStopLossEnabled ? `🛡️ 자동손절(-7%) ON` : `⚪ 자동손절 OFF`;
+    autoSlBtn.style.borderColor = autoStopLossEnabled ? "#10b981" : "#64748b";
+    autoSlBtn.style.color = autoStopLossEnabled ? "#6ee7b7" : "#94a3b8";
+  };
+  syncAutoSlLabel();
+  autoSlBtn.addEventListener("click", () => {
+    autoStopLossEnabled = !autoStopLossEnabled;
+    localStorage.setItem("oneil_auto_sl", String(autoStopLossEnabled));
+    syncAutoSlLabel();
     renderMarket(activeMarket);
   });
 }
