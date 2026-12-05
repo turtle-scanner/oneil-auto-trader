@@ -133,6 +133,15 @@ function renderDailyQuote() {
 
 let simState = loadSimState();
 let autoStopLossEnabled = localStorage.getItem("oneil_auto_sl") !== "false";
+let cashReserveLockEnabled = localStorage.getItem("oneil_cash_lock_30") !== "false";
+const CASH_RESERVE_RATIO = 0.30; // 총 평가자산의 30%는 하락장 후 FTD 기회용 비상 현금으로 보호
+
+function getSpendableCash(marketKey) {
+  const sim = computeSimSummary(marketKey);
+  if (!cashReserveLockEnabled) return Math.max(0, sim.cash);
+  const reserve = sim.totalEquity * CASH_RESERVE_RATIO;
+  return Math.max(0, sim.cash - reserve);
+}
 
 function saveSimState() {
   try { localStorage.setItem(SIM_STORE_KEY, JSON.stringify(simState)); } catch (e) {}
@@ -320,6 +329,19 @@ function executeSimBuy() {
   const gross = price * qty;
   const fee = gross * cfg.buyFeeRate;
   const totalCost = gross + fee;
+  const simNow = computeSimSummary(activeMarket);
+  const reserveAmt = simNow.totalEquity * CASH_RESERVE_RATIO;
+  if (cashReserveLockEnabled && (st.cash - totalCost) < reserveAmt - 1e-6) {
+    const spendable = Math.max(0, st.cash - reserveAmt);
+    alert(
+      `🔒 몰빵 방지 안전장치 (비상현금 30% 보호)!\n\n` +
+      `총 평가자산의 30%(${formatMoney(reserveAmt, cur)})는 하락장 후 다음 FTD 기회용 비상 현금으로 잠겨 있습니다.\n` +
+      `• 현재 추가 매수 가능액: ${formatMoney(spendable, cur)}\n` +
+      `• 요청 주문액: ${formatMoney(totalCost, cur)}\n\n` +
+      `(FTD 발생 후 비상금을 쓰려면 상단 [🔒 비상현금 30% 보호] 버튼을 눌러 해제하세요.)`
+    );
+    return;
+  }
   if (totalCost > st.cash + 1e-6) {
     alert(`주문 가능 현금이 부족합니다!\n필요 금액: ${formatMoney(totalCost, cur)}\n보유 현금: ${formatMoney(st.cash, cur)}`);
     return;
@@ -423,7 +445,10 @@ function updateSimOrderBox(item, cur) {
     const capTxt = activeMarket === "us" && sim.estCapGainsTax > 0
       ? ` · 예상 양도세 ${formatMoney(sim.estCapGainsTax, cur)}`
       : "";
-    sumEl.textContent = `누적 수수료·거래세: ${formatMoney(sim.totalFeeTax, cur)}${capTxt}`;
+    const resTxt = cashReserveLockEnabled
+      ? ` · 🔒 FTD 비상금(30%) ${formatMoney(sim.totalEquity * CASH_RESERVE_RATIO, cur)}`
+      : "";
+    sumEl.textContent = `누적 수수료·거래세: ${formatMoney(sim.totalFeeTax, cur)}${capTxt}${resTxt}`;
   }
 
   if (!item) {
@@ -1076,6 +1101,23 @@ if (privacyBtn) {
   });
 }
 
+// 비상현금 30% 보호 ON/OFF 토글 버튼
+const cashLockBtn = document.getElementById("btn-cash-lock");
+if (cashLockBtn) {
+  const syncCashLockLabel = () => {
+    cashLockBtn.textContent = cashReserveLockEnabled ? "🔒 비상현금 30% 보호 ON" : "🔓 비상현금 30% 잠금 해제";
+    cashLockBtn.style.borderColor = cashReserveLockEnabled ? "#38bdf8" : "#f59e0b";
+    cashLockBtn.style.color = cashReserveLockEnabled ? "#7dd3fc" : "#fde68a";
+  };
+  syncCashLockLabel();
+  cashLockBtn.addEventListener("click", () => {
+    cashReserveLockEnabled = !cashReserveLockEnabled;
+    localStorage.setItem("oneil_cash_lock_30", String(cashReserveLockEnabled));
+    syncCashLockLabel();
+    renderMarket(activeMarket);
+  });
+}
+
 // 자동손절(-7%) ON/OFF 토글 버튼
 const autoSlBtn = document.getElementById("btn-auto-sl");
 if (autoSlBtn) {
@@ -1130,9 +1172,9 @@ document.querySelectorAll(".sim-pct-btn").forEach((btn) => {
     const price = Number(item.current_price || 0);
     if (price <= 0) return;
     const cfg = SIM_CONFIG[activeMarket];
-    const avail = simState[activeMarket].cash * pct;
+    const avail = getSpendableCash(activeMarket) * pct;
     const maxQty = Math.floor(avail / (price * (1 + cfg.buyFeeRate)));
-    if (simQtyInput) simQtyInput.value = Math.max(1, maxQty);
+    if (simQtyInput) simQtyInput.value = Math.max(0, maxQty);
     updateSimOrderBox(item, m.currency || (activeMarket === "kr" ? "KRW" : "USD"));
   });
 });
