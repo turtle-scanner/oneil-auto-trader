@@ -90,11 +90,69 @@ function loadSimState() {
   return seeded;
 }
 
+// === 매일 바뀌는 윌리엄 오닐 핵심 격언 31선 ===
+const ONEIL_QUOTES = [
+  "주식시장의 절대 법칙: 매수가 대비 7~8% 하락하면 예외 없이, 이유 불문하고 손절하라.",
+  "대부분의 투자자는 오를 땐 조금 먹고 팔고, 내릴 땐 본전 생각에 버티다 크게 잃는다. 정반대로 하라.",
+  "시장 방향(M)을 거스르지 마라. 주가 움직임의 75%는 전체 시장 추세를 따른다.",
+  "분배일(Distribution Day)이 4~5주 내 5일 이상 쌓이면 큰손이 탈출 중이다. 매수를 멈추고 현금을 쥐어라.",
+  "조정장에서 가장 먼저 바닥을 다지고 추세전환일(FTD)에 신고가를 뚫는 종목이 진짜 대장주다.",
+  "싸 보인다고 떨어지는 주식을 사지 마라. 비싸 보여도 더 높게 올라가는 신고가 주도주를 사라.",
+  "피벗 돌파 후 1~3주 만에 +20% 이상 폭등한 주식은 팔지 말고 최소 8주간 보유하라 (8주 보유 규칙).",
+  "절대 손실 중인 주식에 물타기하지 마라. 수익이 나고 있는 주식에만 +2~3% 구간에서 비중을 줄여 불타기하라.",
+  "피벗 포인트에서 +5% 이상 멀어진 주식은 추격 매수하지 마라. 조급함이 손절을 부른다.",
+  "주식을 사고 나서 손절하는 것은 실패가 아니다. 집 화재보험료를 내는 것과 같다.",
+  "50일 이동평균선은 기관 투자자의 생명선이다. 거래량이 터지며 50일선이 깨지면 미련 없이 나와라.",
+  "실적 없는 스토리(테마)에 속지 마라. 최근 분기 EPS +25% 이상 성장이 없는 주식은 쳐다보지 마라.",
+  "상대강도(RS) 80 미만인 약한 주식에 시간을 낭비하지 마라. 시장을 이기는 상위 10%만 매매하라.",
+  "개별 종목 수익의 절반은 그 종목이 속한 주도 업종(섹터)의 힘에서 나온다.",
+  "거래량은 거짓말을 하지 않는다. 피벗 돌파 시 평소보다 최소 50% 이상 거래량이 터져야 진짜다.",
+  "폭락 후 고점 대비 50% 이상 무너진 옛날 대장주에 집착하지 마라. 새 상승장에는 새 주도주가 뜬다.",
+  "주식시장에서 가장 비싼 네 단어는 '이번엔 다를 거야'이다. 역사는 100년 넘게 똑같이 반복된다.",
+  "계좌가 반토막(-50%) 나면 본전을 찾는 데 +100%가 필요하다. 작은 손실일 때 자르는 것이 유일한 해답이다.",
+  "뉴스나 남의 의견이 아니라 차트와 거래량이 말해주는 사실(Fact)만 믿어라.",
+  "약세장에서는 현금을 쥐고 아무것도 하지 않는 것이 최고의 투자이자 가장 큰 수익이다.",
+  "강세장 초입의 1~2기 베이스 돌파가 가장 안전하다. 누구나 다 아는 3~4기 후기 베이스는 조심하라.",
+  "하루아침에 부자가 되려 빚투(신용·대출)를 쓰면, -7% 손절 규율이 무너져 시장에서 퇴출된다.",
+  "10번 매매해서 4번만 크게 맞추고 6번을 -7%로 작게 자르면, 당신은 전설적인 수익을 낼 수 있다.",
+  "승리하는 투자자는 희망과 두려움이 아니라 미리 정해둔 숫자와 규칙으로 움직인다.",
+  "주가가 횡보하는데 거래량만 폭증하고 윗꼬리가 길다면(스톨링), 큰손이 몰래 팔고 있는 신호다.",
+  "수익을 내는 비결은 모든 종목을 맞추는 것이 아니라, 틀렸을 때 아주 적게 잃는 것이다.",
+  "시장에 FTD(추세전환일)가 뜨기 전까지는 바닥을 예측해 미리 뛰어들지 마라.",
+  "ROE 17% 이상으로 돈을 효율적으로 버는 우량 성장주만이 기관의 지속적인 매수를 끌어낸다.",
+  "장중 호가창에 휘둘리지 마라. 진짜 중요한 것은 장 마감 종가와 주봉 추세다.",
+  "완벽한 매매는 없다. 규율을 지킨 손절은 잘한 매매이고, 규율을 어긴 수익은 위험한 습관이다.",
+  "오늘의 손실을 복기하고 기록하는 투자자만이 다음 대세 상승장의 주인이 된다."
+];
+
+let currentQuoteIdx = (Math.floor(Date.now() / 86400000)) % ONEIL_QUOTES.length;
+function renderDailyQuote() {
+  const el = document.getElementById("oneil-quote-text");
+  if (el) el.textContent = `"${ONEIL_QUOTES[currentQuoteIdx]}"`;
+}
+
 let simState = loadSimState();
 let autoStopLossEnabled = localStorage.getItem("oneil_auto_sl") !== "false";
 
 function saveSimState() {
   try { localStorage.setItem(SIM_STORE_KEY, JSON.stringify(simState)); } catch (e) {}
+}
+
+function getLatestMa50ForSymbol(marketKey, sym) {
+  const wl = (dashboardData && dashboardData[marketKey] && dashboardData[marketKey].watchlist) || [];
+  const found = wl.find((w) => w.symbol === sym);
+  const ma50Arr = found && found.chart && found.chart.ma50;
+  if (!Array.isArray(ma50Arr) || ma50Arr.length === 0) return null;
+  for (let i = ma50Arr.length - 1; i >= 0; i--) {
+    if (ma50Arr[i] !== null && ma50Arr[i] !== undefined) return Number(ma50Arr[i]);
+  }
+  return null;
+}
+
+function daysSince(isoDate) {
+  if (!isoDate) return 0;
+  const diff = Date.now() - new Date(isoDate).getTime();
+  return Math.max(0, Math.floor(diff / 86400000));
 }
 
 function runAutoStopLoss(marketKey) {
@@ -107,39 +165,20 @@ function runAutoStopLoss(marketKey) {
   Object.keys(st.holdings).forEach((sym) => {
     const h = st.holdings[sym];
     if (!h || h.quantity <= 0 || !h.avg_price) return;
+    if (!h.buy_date) h.buy_date = new Date().toISOString().slice(0, 10);
     const curPrice = getLatestPriceForSymbol(marketKey, sym, 0);
     if (curPrice <= 0) return;
     const pnlPct = ((curPrice - h.avg_price) / h.avg_price) * 100;
-    if (pnlPct <= stopPct) {
-      const sellQty = h.quantity;
-      const gross = curPrice * sellQty;
-      const feeTax = gross * (cfg.sellFeeRate + cfg.sellTaxRate);
-      const netProceeds = gross - feeTax;
-      const costBasis = h.avg_price * sellQty;
-      const netPnl = netProceeds - costBasis;
-      const realPct = costBasis > 0 ? (netPnl / costBasis) * 100 : pnlPct;
+    const heldDays = daysSince(h.buy_date);
 
-      st.cash += netProceeds;
-      st.totalFeeTax += feeTax;
-      st.realizedPnl = (st.realizedPnl || 0) + netPnl;
-      delete st.holdings[sym];
-
-      const nowStr = new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
-      st.trades.unshift({
-        time: nowStr,
-        symbol: sym,
-        name: h.name || sym,
-        side: "AUTO_SL",
-        qty: sellQty,
-        price: curPrice,
-        fee_tax: feeTax,
-        pnl_pct: realPct,
-      });
-      if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
+    // 🚀 8주 보유 규칙 체크: 매수 후 21일(3주) 이내에 +20% 달성 시 56일(8주) 보유 보호 발동!
+    if (pnlPct >= 20.0 && heldDays <= 21 && !h.hold_8w) {
+      h.hold_8w = true;
       triggered = true;
-    } else if (pnlPct >= 20.0 && !h.tp20_done) {
-      // +20% 도달 시 자동 50% 분할 익절 (1주만 보유 중이면 전량 익절)
-      const sellQty = h.quantity >= 2 ? Math.floor(h.quantity * 0.5) : h.quantity;
+    }
+    const is8wProtected = Boolean(h.hold_8w && heldDays < 56);
+
+    const recordSell = (sellQty, sideCode) => {
       const gross = curPrice * sellQty;
       const feeTax = gross * (cfg.sellFeeRate + cfg.sellTaxRate);
       const netProceeds = gross - feeTax;
@@ -151,7 +190,6 @@ function runAutoStopLoss(marketKey) {
       st.totalFeeTax += feeTax;
       st.realizedPnl = (st.realizedPnl || 0) + netPnl;
       h.quantity -= sellQty;
-      h.tp20_done = true;
       if (h.quantity <= 0) delete st.holdings[sym];
 
       const nowStr = new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -159,7 +197,7 @@ function runAutoStopLoss(marketKey) {
         time: nowStr,
         symbol: sym,
         name: h.name || sym,
-        side: "AUTO_TP",
+        side: sideCode,
         qty: sellQty,
         price: curPrice,
         fee_tax: feeTax,
@@ -167,6 +205,22 @@ function runAutoStopLoss(marketKey) {
       });
       if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
       triggered = true;
+    };
+
+    // 1) -7.0% 자동 손절
+    if (pnlPct <= stopPct) {
+      recordSell(h.quantity, "AUTO_SL");
+    // 2) +20% 도달 시 자동 50% 분할 익절 (단, 8주 보유 규칙 발동 중이면 보호!)
+    } else if (pnlPct >= 20.0 && !h.tp20_done && !is8wProtected) {
+      const sellQty = h.quantity >= 2 ? Math.floor(h.quantity * 0.5) : h.quantity;
+      h.tp20_done = true;
+      recordSell(sellQty, "AUTO_TP");
+    // 3) 50일선 이탈 자동 추세 청산 (+20% 익절 후 잔여 물량 또는 8주 보유 종료 후)
+    } else if ((h.tp20_done || (h.hold_8w && heldDays >= 56)) && h.quantity > 0) {
+      const ma50 = getLatestMa50ForSymbol(marketKey, sym);
+      if (ma50 && curPrice < ma50) {
+        recordSell(h.quantity, "AUTO_MA50");
+      }
     }
   });
 
@@ -204,6 +258,8 @@ function computeSimSummary(marketKey) {
       current_price: curPrice,
       stop_loss_price: h.avg_price * stopRate,
       pnl_pct: pnlPct,
+      hold_8w: Boolean(h.hold_8w),
+      buy_date: h.buy_date || new Date().toISOString().slice(0, 10),
     });
   });
 
@@ -246,10 +302,19 @@ function executeSimBuy() {
   const st = simState[activeMarket];
   const cur = m.currency || (activeMarket === "kr" ? "KRW" : "USD");
   const price = Number(item.current_price || 0);
+  const pivot = Number(item.pivot_price || 0);
   const qty = Math.floor(Number(document.getElementById("sim-qty-input").value || 0));
   if (price <= 0 || qty <= 0) {
     alert("주문 수량을 1주 이상 입력해 주세요.");
     return;
+  }
+
+  // ⚠️ 윌리엄 오닐 추격 매수(+5% 초과) 경고 확인
+  if (pivot > 0 && price > pivot * 1.05) {
+    const overPct = (((price - pivot) / pivot) * 100).toFixed(1);
+    if (!confirm(`⚠️ 윌리엄 오닐 추격 매수 경고!\n현재가(${formatMoney(price, cur)})가 피벗가(${formatMoney(pivot, cur)}) 대비 +${overPct}% 높습니다 (+5% 초과).\n오닐 원칙상 눌림목 대기를 권장합니다. 그래도 모의 매수하시겠습니까?`)) {
+      return;
+    }
   }
 
   const gross = price * qty;
@@ -275,6 +340,7 @@ function executeSimBuy() {
       quantity: qty,
       avg_price: price,
       last_price: price,
+      buy_date: new Date().toISOString().slice(0, 10),
     };
   }
 
@@ -508,9 +574,12 @@ function renderMarket(marketKey) {
       const clamped = Math.max(-7, Math.min(20, r));
       const fillPct = ((clamped + 7) / 27) * 100;
       const barColor = r <= -5 ? "#ef4444" : r >= 15 ? "#10b981" : "#60a5fa";
+      const heldDays = daysSince(h.buy_date);
+      const tag8w = h.hold_8w && heldDays < 56 ? `<span class="tag-8w">🚀 8주보유(D-${56 - heldDays})</span>` : "";
+      const tagPyr = r >= 2.0 && r <= 3.5 ? `<span class="tag-pyr">🔺 불타기 적정</span>` : "";
       return `
         <tr>
-          <td><strong>${h.name || h.symbol}</strong> <span style="color:#9ca3af;">(${h.symbol})</span></td>
+          <td><strong>${h.name || h.symbol}</strong> <span style="color:#9ca3af;">(${h.symbol})</span>${tag8w}${tagPyr}</td>
           <td>${privacyMode ? "••" : `${h.quantity}주`}</td>
           <td>${formatAccountMoney(h.avg_price, cur)}</td>
           <td>${formatMoney(h.current_price, cur)}</td>
@@ -601,7 +670,7 @@ function renderMarket(marketKey) {
         <tr>
           <td>${t.time}</td>
           <td>${t.name || t.symbol}</td>
-          <td><span class="badge ${t.side === "BUY" || t.side === "AUTO_TP" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : t.side === "AUTO_SL" ? "🛑 자동손절" : t.side === "AUTO_TP" ? "💰 자동익절(+20%)" : "매도"}</span></td>
+          <td><span class="badge ${t.side === "BUY" || t.side === "AUTO_TP" || t.side === "AUTO_MA50" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : t.side === "AUTO_SL" ? "🛑 자동손절" : t.side === "AUTO_TP" ? "💰 자동익절(+20%)" : t.side === "AUTO_MA50" ? "📏 50일선 청산" : "매도"}</span></td>
           <td>${t.qty}주</td>
           <td>${formatMoney(t.price, cur)}</td>
           <td class="${pnlClass(r)}">${t.side === "BUY" ? "-" : `${r > 0 ? "+" : ""}${r.toFixed(2)}%`}</td>
@@ -1037,5 +1106,14 @@ document.querySelectorAll(".sim-pct-btn").forEach((btn) => {
     updateSimOrderBox(item, m.currency || (activeMarket === "kr" ? "KRW" : "USD"));
   });
 });
+
+const nextQuoteBtn = document.getElementById("btn-next-quote");
+if (nextQuoteBtn) {
+  nextQuoteBtn.addEventListener("click", () => {
+    currentQuoteIdx = (currentQuoteIdx + 1) % ONEIL_QUOTES.length;
+    renderDailyQuote();
+  });
+}
+renderDailyQuote();
 
 initDashboard();

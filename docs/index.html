@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body class="kr-color-mode">
@@ -35,6 +35,15 @@
   </nav>
 
   <main class="container">
+    <!-- 오늘의 윌리엄 오닐 격언 배너 (매일 자동 변경) -->
+    <div class="quote-banner" id="quote-banner">
+      <div class="quote-text-wrap">
+        <span class="quote-tag">📜 오늘의 윌리엄 오닐 격언</span>
+        <span id="oneil-quote-text" class="quote-body">-</span>
+      </div>
+      <button id="btn-next-quote" type="button" class="btn-quote-next">다음 격언 ↻</button>
+    </div>
+
     <!-- 1. 한눈에 보는 상승/하락 메인 배너 -->
     <section id="status-banner" class="status-banner neutral">
       <div class="banner-left">
@@ -231,6 +240,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

@@ -407,3 +407,51 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
   color: #cbd5e1;
 }
 .sim-score-bar strong { color: #38bdf8; }
+
+/* === 오늘의 윌리엄 오닐 격언 배너 & 오닐 배지 === */
+.quote-banner {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-left: 4px solid #fbbf24;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.quote-text-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; }
+.quote-tag {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 2px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.quote-body { font-size: 13px; color: #fef3c7; font-weight: 700; line-height: 1.5; }
+.btn-quote-next {
+  background: #1e293b;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-quote-next:hover { border-color: #fbbf24; color: #fbbf24; }
+.tag-8w {
+  display: inline-block; background: rgba(251,191,36,0.2); color: #fde68a;
+  border: 1px solid #fbbf24; border-radius: 99px; font-size: 10px; font-weight: 800;
+  padding: 1px 6px; margin-left: 4px;
+}
+.tag-pyr {
+  display: inline-block; background: rgba(56,189,248,0.2); color: #7dd3fc;
+  border: 1px solid #38bdf8; border-radius: 99px; font-size: 10px; font-weight: 800;
+  padding: 1px 6px; margin-left: 4px;
+}
