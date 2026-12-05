@@ -455,3 +455,58 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
   border: 1px solid #38bdf8; border-radius: 99px; font-size: 10px; font-weight: 800;
   padding: 1px 6px; margin-left: 4px;
 }
+
+/* === C·A·N·S·L·M 6대 자동 신호등 & 복기 메모 === */
+.canslim-lights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 11px;
+  padding: 8px 10px;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 9px;
+}
+.cs-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #94a3b8;
+}
+.cs-pill.pass {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+.cs-pill.fail {
+  border-color: #475569;
+  color: #64748b;
+}
+.cs-score {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fbbf24;
+}
+.sim-memo-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.sim-memo-input {
+  flex: 1;
+  min-width: 200px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  padding: 7px 10px;
+  color: #f8fafc;
+  font-size: 12.5px;
+}
+.sim-memo-input:focus { outline: none; border-color: #38bdf8; }

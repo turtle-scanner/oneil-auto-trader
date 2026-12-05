@@ -344,6 +344,10 @@ function executeSimBuy() {
     };
   }
 
+  const memoEl = document.getElementById("sim-memo-input");
+  const memoText = memoEl ? memoEl.value.trim() : "";
+  if (memoEl) memoEl.value = "";
+
   const nowStr = new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
   st.trades.unshift({
     time: nowStr,
@@ -354,6 +358,7 @@ function executeSimBuy() {
     price,
     fee_tax: fee,
     pnl_pct: 0,
+    memo: memoText,
   });
   if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
 
@@ -435,6 +440,31 @@ function updateSimOrderBox(item, cur) {
   estEl.textContent = qty > 0
     ? `${formatMoney(gross + fee, cur)} (수수료 ${formatMoney(fee, cur)})`
     : "-";
+
+  // 🚦 선택 종목 CAN SLIM 6대 자동 신호등 점등
+  const lightsEl = document.getElementById("sim-canslim-lights");
+  if (lightsEl) {
+    const mp = (dashboardData && dashboardData[activeMarket] && dashboardData[activeMarket].market_pulse) || {};
+    const cOk = (Number(item.q_eps_growth_pct) >= 25) || (Number(item.rev_growth_pct) >= 25);
+    const aOk = Number(item.roe_pct) >= 17;
+    const nOk = Boolean(item.is_breakout || item.grade === "PRICE_BREAKOUT" || Number(item.distance_52w_pct || -99) >= -15);
+    const sOk = Number(item.volume_ratio || 0) >= 1.2;
+    const lOk = Number(item.rs_rating || 0) >= 80;
+    const mOk = Boolean(mp.allow_new_buys);
+    const checks = [
+      { k: "C 분기실적(+25%)", ok: cOk },
+      { k: "A 수익성(ROE 17%+)", ok: aOk },
+      { k: "N 신고가·돌파", ok: nOk },
+      { k: "S 거래량(1.2x+)", ok: sOk },
+      { k: "L 주도주(RS 80+)", ok: lOk },
+      { k: "M 시장추세(상승)", ok: mOk },
+    ];
+    const score = checks.filter((x) => x.ok).length;
+    const verdict = score >= 5 ? "🏆 강력 매수 후보" : score >= 4 ? "👍 분할 진입 검토" : "⚠️ 기준 미달 (관망)";
+    lightsEl.innerHTML =
+      checks.map((x) => `<span class="cs-pill ${x.ok ? "pass" : "fail"}">${x.ok ? "✅" : "⬜"} ${x.k}</span>`).join("") +
+      `<span class="cs-score">오닐 점수 ${score}/6점 · ${verdict}</span>`;
+  }
 }
 
 function formatAccountMoney(val, currency) {
@@ -669,7 +699,7 @@ function renderMarket(marketKey) {
       return `
         <tr>
           <td>${t.time}</td>
-          <td>${t.name || t.symbol}</td>
+          <td>${t.name || t.symbol}${t.memo ? `<div style="font-size:11px;color:#94a3b8;margin-top:2px;">📓 ${t.memo}</div>` : ""}</td>
           <td><span class="badge ${t.side === "BUY" || t.side === "AUTO_TP" || t.side === "AUTO_MA50" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : t.side === "AUTO_SL" ? "🛑 자동손절" : t.side === "AUTO_TP" ? "💰 자동익절(+20%)" : t.side === "AUTO_MA50" ? "📏 50일선 청산" : "매도"}</span></td>
           <td>${t.qty}주</td>
           <td>${formatMoney(t.price, cur)}</td>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=10" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body class="kr-color-mode">
@@ -113,6 +113,8 @@
           <button id="btn-sim-reset" class="btn-sim-reset" type="button">🔄 1,000만원 초기화</button>
         </div>
       </div>
+      <!-- 🚦 선택 종목 CAN SLIM 6대 자동 신호등 -->
+      <div id="sim-canslim-lights" class="canslim-lights"></div>
       <div class="sim-order-grid">
         <div class="sim-field">
           <label>선택 종목 (아래 관심종목 클릭)</label>
@@ -136,6 +138,11 @@
         <div class="sim-field sim-action-field">
           <button id="btn-sim-buy" type="button" class="btn-sim-buy">🟢 모의 매수</button>
         </div>
+      </div>
+      <!-- 📓 오닐 매매 복기 1줄 메모 -->
+      <div class="sim-memo-row">
+        <span style="font-size:12px;color:#94a3b8;font-weight:700;white-space:nowrap;">📓 매매 복기 메모:</span>
+        <input id="sim-memo-input" type="text" class="sim-memo-input" placeholder="매수 근거를 1줄로 기록하세요 (예: 피벗 돌파 + 거래량 1.5배 확인, 20% 1차 분할진입)" />
       </div>
       <!-- 모의투자 성적표 요약 바 -->
       <div class="sim-score-bar" id="sim-score-bar">
@@ -240,6 +247,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
