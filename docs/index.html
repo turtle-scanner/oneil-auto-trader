@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body class="kr-color-mode">
@@ -56,6 +56,9 @@
         </div>
       </div>
     </section>
+
+    <!-- 분배일 5일+ 조정장 자동 경고 배너 (평소 상승장일 땐 숨김) -->
+    <div id="dist-alert-banner" class="dist-alert-banner" style="display:none;"></div>
 
     <!-- 2. 시장 추세(M) 신호등 + 자산 추이 차트 -->
     <section class="grid-2">
@@ -124,6 +127,14 @@
         <div class="sim-field sim-action-field">
           <button id="btn-sim-buy" type="button" class="btn-sim-buy">🟢 모의 매수</button>
         </div>
+      </div>
+      <!-- 모의투자 성적표 요약 바 -->
+      <div class="sim-score-bar" id="sim-score-bar">
+        <span>📊 <strong>모의투자 성적표</strong></span>
+        <span id="sim-stat-trades">청산 매매: 0회</span>
+        <span id="sim-stat-winrate">승률: -</span>
+        <span id="sim-stat-rr">손익비: -</span>
+        <span id="sim-stat-realized">누적 실현손익: 0원</span>
       </div>
     </section>
 
@@ -220,6 +231,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

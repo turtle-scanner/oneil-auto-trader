@@ -381,3 +381,29 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
 .btn-sell-sm.full:hover { background: #e11d48; color: #fff; }
 .btn-sell-sm.half { border-color: #fbbf24; color: #fde68a; }
 .btn-sell-sm.half:hover { background: #d97706; color: #fff; }
+
+/* === 분배일 5일+ 조정장 자동 경고 배너 & 모의투자 성적표 바 === */
+.dist-alert-banner {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.25), rgba(159, 18, 57, 0.2));
+  border: 2px solid #f43f5e;
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin-bottom: 14px;
+  color: #ffe4e6;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.22);
+}
+.sim-score-bar {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #1e293b;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+.sim-score-bar strong { color: #38bdf8; }

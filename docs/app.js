@@ -137,6 +137,36 @@ function runAutoStopLoss(marketKey) {
       });
       if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
       triggered = true;
+    } else if (pnlPct >= 20.0 && !h.tp20_done) {
+      // +20% 도달 시 자동 50% 분할 익절 (1주만 보유 중이면 전량 익절)
+      const sellQty = h.quantity >= 2 ? Math.floor(h.quantity * 0.5) : h.quantity;
+      const gross = curPrice * sellQty;
+      const feeTax = gross * (cfg.sellFeeRate + cfg.sellTaxRate);
+      const netProceeds = gross - feeTax;
+      const costBasis = h.avg_price * sellQty;
+      const netPnl = netProceeds - costBasis;
+      const realPct = costBasis > 0 ? (netPnl / costBasis) * 100 : pnlPct;
+
+      st.cash += netProceeds;
+      st.totalFeeTax += feeTax;
+      st.realizedPnl = (st.realizedPnl || 0) + netPnl;
+      h.quantity -= sellQty;
+      h.tp20_done = true;
+      if (h.quantity <= 0) delete st.holdings[sym];
+
+      const nowStr = new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+      st.trades.unshift({
+        time: nowStr,
+        symbol: sym,
+        name: h.name || sym,
+        side: "AUTO_TP",
+        qty: sellQty,
+        price: curPrice,
+        fee_tax: feeTax,
+        pnl_pct: realPct,
+      });
+      if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
+      triggered = true;
     }
   });
 
@@ -430,6 +460,38 @@ function renderMarket(marketKey) {
   }
   document.getElementById("pulse-summary").textContent = mp.summary || "-";
 
+  // 분배일 5일+ 조정장 자동 경고 배너 표시
+  const alertBanner = document.getElementById("dist-alert-banner");
+  if (alertBanner) {
+    const dDays = Number(mp.distribution_days || 0);
+    if (dDays >= 5 || mp.status === "MARKET_IN_CORRECTION") {
+      alertBanner.style.display = "block";
+      alertBanner.innerHTML = `🚨 <strong>[분배일 ${dDays}일 경보 — 조정/약세장 진입]</strong> 윌리엄 오닐 정석 대응: ① 신규 매수 전면 중단 · ② 손실/약한 종목 비중 축소(현금 확보) · ③ 다음 FTD(추세전환일) 초록불까지 대기!`;
+    } else {
+      alertBanner.style.display = "none";
+    }
+  }
+
+  // 모의투자 성적표(승률 · 손익비 · 누적 실현손익) 업데이트
+  const closedTrades = (sim.trades || []).filter((t) => t.side !== "BUY");
+  const wins = closedTrades.filter((t) => Number(t.pnl_pct || 0) > 0);
+  const losses = closedTrades.filter((t) => Number(t.pnl_pct || 0) < 0);
+  const winRate = closedTrades.length ? (wins.length / closedTrades.length) * 100 : null;
+  const avgWin = wins.length ? wins.reduce((a, b) => a + Number(b.pnl_pct || 0), 0) / wins.length : 0;
+  const avgLoss = losses.length ? Math.abs(losses.reduce((a, b) => a + Number(b.pnl_pct || 0), 0) / losses.length) : 0;
+  const rrText = avgWin > 0 && avgLoss > 0 ? `${(avgWin / avgLoss).toFixed(2)} : 1` : (avgWin > 0 ? "손실 0 (최상)" : "-");
+  const stTradesEl = document.getElementById("sim-stat-trades");
+  const stWinEl = document.getElementById("sim-stat-winrate");
+  const stRrEl = document.getElementById("sim-stat-rr");
+  const stRealEl = document.getElementById("sim-stat-realized");
+  if (stTradesEl) stTradesEl.textContent = `청산 매매: ${closedTrades.length}회 (승 ${wins.length} / 패 ${losses.length})`;
+  if (stWinEl) stWinEl.textContent = `승률: ${winRate !== null ? winRate.toFixed(1) + "%" : "-"}`;
+  if (stRrEl) stRrEl.textContent = `손익비: ${rrText}`;
+  if (stRealEl) {
+    const netReal = (simState[marketKey].realizedPnl || 0) - (sim.estCapGainsTax || 0);
+    stRealEl.innerHTML = `누적 실현손익(세후): <span class="${pnlClass(netReal)}" style="font-weight:800;">${formatSignedAccountMoney(netReal, cur)}</span>`;
+  }
+
   // 3. 자산 추이 차트
   renderEquityChart(sim.equityHistory || [], cur);
 
@@ -539,7 +601,7 @@ function renderMarket(marketKey) {
         <tr>
           <td>${t.time}</td>
           <td>${t.name || t.symbol}</td>
-          <td><span class="badge ${t.side === "BUY" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : t.side === "AUTO_SL" ? "🛑 자동손절" : "매도"}</span></td>
+          <td><span class="badge ${t.side === "BUY" || t.side === "AUTO_TP" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : t.side === "AUTO_SL" ? "🛑 자동손절" : t.side === "AUTO_TP" ? "💰 자동익절(+20%)" : "매도"}</span></td>
           <td>${t.qty}주</td>
           <td>${formatMoney(t.price, cur)}</td>
           <td class="${pnlClass(r)}">${t.side === "BUY" ? "-" : `${r > 0 ? "+" : ""}${r.toFixed(2)}%`}</td>
@@ -919,7 +981,7 @@ if (privacyBtn) {
 const autoSlBtn = document.getElementById("btn-auto-sl");
 if (autoSlBtn) {
   const syncAutoSlLabel = () => {
-    autoSlBtn.textContent = autoStopLossEnabled ? `🛡️ 자동손절(-7%) ON` : `⚪ 자동손절 OFF`;
+    autoSlBtn.textContent = autoStopLossEnabled ? `🛡️ 자동손절(-7%)·익절(+20%) ON` : `⚪ 자동손절·익절 OFF`;
     autoSlBtn.style.borderColor = autoStopLossEnabled ? "#10b981" : "#64748b";
     autoSlBtn.style.color = autoStopLossEnabled ? "#6ee7b7" : "#94a3b8";
   };
