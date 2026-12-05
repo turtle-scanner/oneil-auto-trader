@@ -262,7 +262,7 @@ def run_kr_screener(
     for item in watchlist[:12]:
         df_sym = price_map.get(item["symbol"])
         if df_sym is not None:
-            item["chart"] = build_bollinger_chart_data(df_sym, days=120)
+            item["chart"] = build_bollinger_chart_data(df_sym, days=150)
         yf_sym = uni[item["symbol"]][1]
         ca = fetch_ca_fundamentals(
             yf_sym,

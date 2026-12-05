@@ -4,6 +4,8 @@ from __future__ import annotations
 from typing import Dict
 import pandas as pd
 
+from core.pattern_detector import detect_patterns
+
 
 def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120) -> Dict:
     """최근 N거래일의 종가, 볼린저 밴드(상단/중심/하단), 50일선, 거래량 & 50일 평균거래량을 반환합니다."""
@@ -46,6 +48,7 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120) -> Dict:
 
     return {
         "dates": [str(idx)[:10] for idx in chart_df.index],
+        "patterns": detect_patterns(data.tail(days)),
         "open": _to_list(chart_df["open"], 2),
         "high": _to_list(chart_df["high"], 2),
         "low": _to_list(chart_df["low"], 2),

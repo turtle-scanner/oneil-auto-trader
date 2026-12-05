@@ -5,6 +5,47 @@ let stockChart = null;
 let volumeChart = null;
 let selectedSymbol = null;
 let privacyMode = localStorage.getItem("oneil_privacy_mode") === "true";
+let patternOverlayEnabled = localStorage.getItem("oneil_pattern_overlay") !== "false";
+
+// === 윌리엄 오닐 차트 패턴 범례 & 관심종목 패턴 태그 ===
+const PATTERN_ICON = { cup_handle: "☕", double_bottom: "Ⓦ", flat_base: "▭", high_tight_flag: "🚩" };
+const PATTERN_SHORT = { cup_handle: "컵&핸들", double_bottom: "이중바닥", flat_base: "평평한베이스", high_tight_flag: "깃발형" };
+const PATTERN_TIP = {
+  cup_handle: "7~65주 U자 컵(조정 12~33%) + 오른쪽 짧은 손잡이(3~15% 눌림). 손잡이 고점 돌파가 매수 타점",
+  double_bottom: "W자 두 바닥(±6% 이내) + 중간 고점. 중간 고점 돌파가 매수 타점",
+  flat_base: "5주 이상, 조정 깊이 15% 이내로 옆으로 눕는 베이스. 박스 상단 돌파가 매수 타점",
+  high_tight_flag: "8주 내 +90% 이상 급등 후 3~5주 얕은 조정(25% 이내). 깃발 상단 돌파가 매수 타점",
+};
+
+function patternDetailText(p, currency) {
+  const pv = formatMoney(p.pivot, currency);
+  if (p.type === "cup_handle") return `깊이 ${p.depth_pct}% · ${p.weeks}주 · ${p.has_handle ? "손잡이 형성" : "손잡이 대기"} · 피벗 ${pv}`;
+  if (p.type === "double_bottom") return `깊이 ${p.depth_pct}% · 중간고점 피벗 ${pv}`;
+  if (p.type === "flat_base") return `깊이 ${p.depth_pct}% · ${p.weeks}주 · 박스상단 피벗 ${pv}`;
+  if (p.type === "high_tight_flag") return `급등 +${p.rise_pct}% · 깃발 조정 ${p.depth_pct}% · 피벗 ${pv}`;
+  return `피벗 ${pv}`;
+}
+
+function updatePatternLegend(patterns, currency) {
+  const el = document.getElementById("pattern-legend");
+  if (!el) return;
+  if (!patterns || patterns.length === 0) {
+    el.innerHTML = `<span class="pat-none">📐 감지된 오닐 패턴 없음 (컵&핸들 · 이중바닥 · 평평한 베이스 · 깃발형 기준 미충족)</span>`;
+    return;
+  }
+  el.innerHTML = patterns.map((p) =>
+    `<span class="pat-item" title="${PATTERN_TIP[p.type] || ""}">` +
+    `<span class="pat-chip" style="border-color:${p.color};color:${p.color};">${PATTERN_ICON[p.type] || "📐"} ${p.label}</span>` +
+    `<span class="pat-detail">${patternDetailText(p, currency)}</span></span>`
+  ).join("");
+}
+
+function patternTagsHtml(w) {
+  const pats = (w.chart && w.chart.patterns) || [];
+  return pats.map((p) =>
+    `<span class="pat-tag" style="border-color:${p.color};color:${p.color};" title="${PATTERN_TIP[p.type] || ""}">${PATTERN_ICON[p.type] || ""} ${PATTERN_SHORT[p.type] || p.label}</span>`
+  ).join("");
+}
 
 // === 1,000만원(국내) / $10,000(미국) 모의투자 시뮬레이터 & 세금 엔진 ===
 const SIM_STORE_KEY = "oneil_sim_portfolio_v2";
@@ -689,7 +730,7 @@ function renderMarket(marketKey) {
       }
       return `
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
-        <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span></td>
+        <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}</td>
         <td><strong>${w.rs_rating}</strong></td>
         <td style="color:${caColor};font-size:12px;">${caLabel}</td>
         <td style="white-space:nowrap;">${divHtml}</td>
@@ -820,12 +861,143 @@ function renderStockChart(item, currency, stopRate) {
     },
   };
 
+  // 📐 윌리엄 오닐 차트 패턴 오버레이 (컵&핸들 / 이중바닥 / 평평한 베이스 / 깃발형)
+  const patterns = Array.isArray(c.patterns) ? c.patterns : [];
+  updatePatternLegend(patterns, currency);
+  const patternOverlayPlugin = {
+    id: "patternOverlayPlugin",
+    afterDatasetsDraw(chart) {
+      if (!patternOverlayEnabled || patterns.length === 0) return;
+      const { ctx: g, scales: { x, y }, chartArea } = chart;
+      if (!x || !y) return;
+      const X = (i) => x.getPixelForValue(i);
+      const Y = (p) => y.getPixelForValue(p);
+
+      const dot = (px, py, color) => {
+        g.beginPath();
+        g.fillStyle = color;
+        g.arc(px, py, 3.8, 0, Math.PI * 2);
+        g.fill();
+        g.lineWidth = 1.2;
+        g.strokeStyle = "#0f172a";
+        g.stroke();
+      };
+      const drawLabel = (text, cx, cy, color) => {
+        g.save();
+        g.setLineDash([]);
+        g.font = "bold 11.5px sans-serif";
+        const w = g.measureText(text).width + 12;
+        const hgt = 18;
+        const bx = Math.max(chartArea.left + 2, Math.min(cx - w / 2, chartArea.right - w - 2));
+        const by = Math.max(chartArea.top + 2, Math.min(cy - hgt, chartArea.bottom - hgt - 2));
+        g.fillStyle = "rgba(15,23,42,0.94)";
+        g.fillRect(bx, by, w, hgt);
+        g.strokeStyle = color;
+        g.lineWidth = 1.4;
+        g.strokeRect(bx, by, w, hgt);
+        g.fillStyle = color;
+        g.textBaseline = "middle";
+        g.fillText(text, bx + 6, by + hgt / 2);
+        g.restore();
+      };
+      const drawPivot = (x0, price, color) => {
+        const py = Y(price);
+        g.save();
+        g.setLineDash([5, 4]);
+        g.lineWidth = 1.2;
+        g.strokeStyle = color;
+        g.beginPath();
+        g.moveTo(x0, py);
+        g.lineTo(chartArea.right, py);
+        g.stroke();
+        g.setLineDash([]);
+        g.font = "bold 10.5px sans-serif";
+        g.fillStyle = color;
+        g.textAlign = "right";
+        g.fillText(`패턴 피벗 ${formatMoney(price, currency)}`, chartArea.right - 4, py - 4);
+        g.restore();
+      };
+
+      patterns.forEach((pt, idx) => {
+        const color = pt.color || "#fbbf24";
+        const stagger = idx * 21;
+        g.save();
+        g.beginPath();
+        g.rect(chartArea.left, chartArea.top, chartArea.right - chartArea.left, chartArea.bottom - chartArea.top);
+        g.clip();
+        g.lineWidth = 2.4;
+        g.strokeStyle = color;
+        g.lineJoin = "round";
+        g.setLineDash([]);
+        let lx = 0, ly = 0;
+
+        if (pt.type === "cup_handle") {
+          const px = X(pt.p.i), py = Y(pt.p.price);
+          const mx = X(pt.m.i), my = Y(pt.m.price);
+          const rx = X(pt.r.i), ry = Y(pt.r.price);
+          const yb = (my - (py + ry) / 8) / 0.75; // 베지어 곡선 최저점이 컵 바닥에 닿도록 보정
+          g.beginPath();
+          g.moveTo(px, py);
+          g.bezierCurveTo(px, yb, rx, yb, rx, ry);
+          g.stroke();
+          const dots = [[px, py], [mx, my], [rx, ry]];
+          if (pt.h) {
+            const hx = X(pt.h.i), hy = Y(pt.h.price);
+            g.beginPath();
+            g.moveTo(rx, ry);
+            g.lineTo(hx, hy);
+            g.lineTo(X(pt.last.i), Y(pt.last.price));
+            g.stroke();
+            dots.push([hx, hy]);
+          }
+          dots.forEach(([qx, qy]) => dot(qx, qy, color));
+          drawPivot(rx, pt.pivot, color);
+          lx = (px + rx) / 2;
+          ly = Math.min(py, ry) - 6 - stagger;
+        } else if (pt.type === "double_bottom") {
+          const pts = pt.points;
+          g.beginPath();
+          pts.forEach((q, k) => (k === 0 ? g.moveTo(X(q.i), Y(q.price)) : g.lineTo(X(q.i), Y(q.price))));
+          g.stroke();
+          pts.slice(0, 4).forEach((q) => dot(X(q.i), Y(q.price), color));
+          drawPivot(X(pts[2].i), pt.pivot, color);
+          lx = X(pts[2].i);
+          ly = Y(pts[2].price) - 6 - stagger;
+        } else if (pt.type === "flat_base" || pt.type === "high_tight_flag") {
+          const x0 = X(pt.i0), x1 = X(pt.i1);
+          const yTop = Y(pt.high), yBot = Y(pt.low);
+          if (pt.type === "high_tight_flag" && Array.isArray(pt.pole)) {
+            g.lineWidth = 3.2;
+            g.beginPath();
+            g.moveTo(X(pt.pole[0].i), Y(pt.pole[0].price));
+            g.lineTo(X(pt.pole[1].i), Y(pt.pole[1].price));
+            g.stroke();
+            g.lineWidth = 2.4;
+            dot(X(pt.pole[0].i), Y(pt.pole[0].price), color);
+          }
+          g.globalAlpha = 0.12;
+          g.fillStyle = color;
+          g.fillRect(x0, yTop, x1 - x0, yBot - yTop);
+          g.globalAlpha = 1;
+          g.setLineDash([6, 4]);
+          g.strokeRect(x0, yTop, x1 - x0, yBot - yTop);
+          g.setLineDash([]);
+          drawPivot(x0, pt.pivot, color);
+          lx = (x0 + x1) / 2;
+          ly = yTop - 6 - stagger;
+        }
+        g.restore();
+        if (lx || ly) drawLabel(`${PATTERN_ICON[pt.type] || "📐"} ${pt.label}`, lx, ly, color);
+      });
+    },
+  };
+
   titleEl.textContent = `🕯️ ${item.name || item.symbol} (${item.symbol}) 일봉 캔들 & 볼린저 밴드 (20, 2)`;
   metaEl.textContent = `현재가 ${formatMoney(item.current_price, currency)} · 피벗 ${formatMoney(pivot, currency)} · 손절 ${formatMoney(stopPrice, currency)} · RS ${item.rs_rating}`;
 
   stockChart = new Chart(ctx, {
     type: "line",
-    plugins: [candlestickPlugin],
+    plugins: [candlestickPlugin, patternOverlayPlugin],
     data: {
       labels: c.dates,
       datasets: [
@@ -1098,6 +1270,23 @@ if (privacyBtn) {
     localStorage.setItem("oneil_privacy_mode", String(privacyMode));
     syncPrivacyLabel();
     renderMarket(activeMarket);
+  });
+}
+
+// 📐 차트 패턴 오버레이 ON/OFF 토글 버튼
+const patternBtn = document.getElementById("btn-pattern-toggle");
+if (patternBtn) {
+  const syncPatternLabel = () => {
+    patternBtn.textContent = patternOverlayEnabled ? "📐 패턴 표시 ON" : "📐 패턴 표시 OFF";
+    patternBtn.style.borderColor = patternOverlayEnabled ? "#fbbf24" : "#64748b";
+    patternBtn.style.color = patternOverlayEnabled ? "#fde68a" : "#94a3b8";
+  };
+  syncPatternLabel();
+  patternBtn.addEventListener("click", () => {
+    patternOverlayEnabled = !patternOverlayEnabled;
+    localStorage.setItem("oneil_pattern_overlay", String(patternOverlayEnabled));
+    syncPatternLabel();
+    if (stockChart) stockChart.update("none");
   });
 }
 

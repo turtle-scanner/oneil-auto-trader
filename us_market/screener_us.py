@@ -255,7 +255,7 @@ def run_us_screener(
     for item in watchlist[:12]:
         df_sym = price_map.get(item["symbol"])
         if df_sym is not None:
-            item["chart"] = build_bollinger_chart_data(df_sym, days=120)
+            item["chart"] = build_bollinger_chart_data(df_sym, days=150)
         ca = fetch_ca_fundamentals(
             item["symbol"],
             min_quarterly_growth=cs_cfg["min_quarterly_eps_growth"],

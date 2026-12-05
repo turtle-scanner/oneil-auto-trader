@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body class="kr-color-mode">
@@ -183,8 +183,12 @@
     <section class="card">
       <div class="card-header">
         <h2 id="stock-chart-title">📈 종목 주가 & 볼린저 밴드 (20일, ±2σ) · 피벗 / 손절선</h2>
-        <span id="stock-chart-meta" class="updated-at">아래 관심종목을 클릭하면 차트가 전환됩니다</span>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button id="btn-pattern-toggle" type="button" class="btn-sim-reset" style="border-color:#fbbf24;color:#fde68a;">📐 패턴 표시 ON</button>
+          <span id="stock-chart-meta" class="updated-at">아래 관심종목을 클릭하면 차트가 전환됩니다</span>
+        </div>
       </div>
+      <div id="pattern-legend" class="pattern-legend"></div>
       <div class="stock-chart-wrap">
         <canvas id="stockChart"></canvas>
       </div>
@@ -248,6 +252,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
