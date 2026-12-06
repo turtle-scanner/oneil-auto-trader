@@ -49,6 +49,15 @@ function patternTagsHtml(w) {
   ).join("");
 }
 
+function earningsBadgeHtml(w) {
+  const d = w.earnings_days_left;
+  if (d === null || d === undefined || d < 0 || d > 14) return "";
+  const label = d === 0 ? "⚠️ 오늘 실적" : (d <= 7 ? `⚠️ 실적 D-${d}` : `📅 실적 D-${d}`);
+  const color = d <= 7 ? "#f87171" : "#fbbf24";
+  const tip = `실적 발표 예정일: ${w.earnings_date || ""} (오닐 원칙: 수익 쿠션 없이 실적 발표 직전 매수 주의)`;
+  return `<span class="pat-tag" style="border-color:${color};color:${color};" title="${tip}">${label}</span>`;
+}
+
 // === 1,000만원(국내) / $10,000(미국) 모의투자 시뮬레이터 & 세금 엔진 ===
 const SIM_STORE_KEY = "oneil_sim_portfolio_v2";
 const SIM_CONFIG = {
@@ -359,6 +368,13 @@ function executeSimBuy() {
   if (price <= 0 || qty <= 0) {
     alert("주문 수량을 1주 이상 입력해 주세요.");
     return;
+  }
+
+  // ⚠️ 윌리엄 오닐 실적 발표 직전(D-7 이내) 경고 확인
+  if (item.earnings_days_left !== null && item.earnings_days_left !== undefined && item.earnings_days_left >= 0 && item.earnings_days_left <= 7) {
+    if (!confirm(`⚠️ 윌리엄 오닐 실적 발표 경고!\n${item.name || item.symbol} 실적 발표가 D-${item.earnings_days_left}일(${item.earnings_date || ""}) 남았습니다.\n오닐 원칙상 +20% 수익 쿠션 없이 실적 발표 직전 매수는 갭하락 위험이 큽니다. 그래도 모의 매수하시겠습니까?`)) {
+      return;
+    }
   }
 
   // ⚠️ 윌리엄 오닐 추격 매수(+5% 초과) 경고 확인
@@ -818,6 +834,33 @@ function renderMarket(marketKey) {
   const idxItems = idxKeys.map((k) => idxMap[k]).filter((it) => it && it.chart);
   const allSelectable = [...watchlist, ...idxItems.map(makeIndexChartItem)];
 
+  // 🏭 주도 섹터(업종) 랭킹 바 렌더링
+  const secBar = document.getElementById("sector-ranking-bar");
+  if (secBar) {
+    const secMap = {};
+    watchlist.forEach((w) => {
+      if (!w.sector) return;
+      if (!secMap[w.sector]) secMap[w.sector] = { name: w.sector, count: 0, rsSum: 0 };
+      secMap[w.sector].count += 1;
+      secMap[w.sector].rsSum += Number(w.rs_rating || 0);
+    });
+    const ranked = Object.values(secMap)
+      .map((s) => ({ ...s, avgRs: s.count ? s.rsSum / s.count : 0 }))
+      .sort((a, b) => b.count - a.count || b.avgRs - a.avgRs)
+      .slice(0, 4);
+    if (ranked.length > 0) {
+      secBar.style.display = "flex";
+      secBar.innerHTML =
+        `<span style="color:#94a3b8;font-weight:800;margin-right:2px;">🏭 주도 업종 TOP:</span>` +
+        ranked.map((s, idx) =>
+          `<span style="padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#e2e8f0;font-weight:700;">` +
+          `${idx + 1}. ${s.name} <span style="color:#38bdf8;">(${s.count}종목 · 평균 RS ${s.avgRs.toFixed(0)})</span></span>`
+        ).join("");
+    } else {
+      secBar.style.display = "none";
+    }
+  }
+
   if (watchlist.length === 0) {
     wlTbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
     renderStockChart(null, cur, stopRate);
@@ -854,7 +897,7 @@ function renderMarket(marketKey) {
       }
       return `
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
-        <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}</td>
+        <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}${earningsBadgeHtml(w)}</td>
         <td><strong>${w.rs_rating}</strong>${rsNewHighBadge}</td>
         <td style="color:${caColor};font-size:12px;white-space:nowrap;">${caLabel}</td>
         <td style="color:${instColor};font-size:12px;white-space:nowrap;">${instLabel}</td>
@@ -1680,6 +1723,48 @@ if (autoSlBtn) {
 // 모의투자 주문창 이벤트 바인딩
 const simBuyBtn = document.getElementById("btn-sim-buy");
 if (simBuyBtn) simBuyBtn.addEventListener("click", executeSimBuy);
+
+const simExportBtn = document.getElementById("btn-sim-export");
+if (simExportBtn) {
+  simExportBtn.addEventListener("click", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const blob = new Blob([JSON.stringify(simState, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `oneil_paper_backup_${today}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+}
+
+const simImportBtn = document.getElementById("btn-sim-import");
+const simImportFile = document.getElementById("sim-import-file");
+if (simImportBtn && simImportFile) {
+  simImportBtn.addEventListener("click", () => simImportFile.click());
+  simImportFile.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!parsed || !parsed.kr || !parsed.us) {
+          alert("올바른 오닐 모의투자 백업 파일(.json)이 아닙니다.");
+          return;
+        }
+        simState = parsed;
+        saveSimState();
+        renderMarket(activeMarket);
+        alert("✅ 모의투자 보유종목·거래내역·매매 메모가 성공적으로 복원되었습니다!");
+      } catch (err) {
+        alert("백업 파일을 읽는 중 오류가 발생했습니다.");
+      }
+      simImportFile.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  });
+}
 
 const simResetBtn = document.getElementById("btn-sim-reset");
 if (simResetBtn) {

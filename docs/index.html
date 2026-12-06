@@ -116,6 +116,9 @@
           <button id="btn-cash-lock" type="button" class="btn-sim-reset" style="border-color:#38bdf8;color:#7dd3fc;">🔒 비상현금 30% 보호 ON</button>
           <button id="btn-auto-sl" type="button" class="btn-sim-reset" style="border-color:#10b981;color:#6ee7b7;">🛡️ 자동손절(-7%)·익절(+20%) ON</button>
           <span id="sim-tax-summary" style="font-size:12px; color:#fbbf24; font-weight:700;">누적 수수료·세금: 0원</span>
+          <button id="btn-sim-export" class="btn-sim-reset" type="button" style="border-color:#94a3b8;color:#e2e8f0;" title="모의투자 내역과 메모를 JSON 파일로 백업">💾 백업</button>
+          <button id="btn-sim-import" class="btn-sim-reset" type="button" style="border-color:#94a3b8;color:#e2e8f0;" title="백업한 JSON 파일에서 모의투자 기록 복원">📂 복원</button>
+          <input id="sim-import-file" type="file" accept=".json" style="display:none;" />
           <button id="btn-sim-reset" class="btn-sim-reset" type="button">🔄 1,000만원 초기화</button>
         </div>
       </div>
@@ -210,6 +213,7 @@
         <div class="card-header">
           <h2>🎯 CAN SLIM 관심종목 (RS & 피벗 돌파)</h2>
         </div>
+        <div id="sector-ranking-bar" style="display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.75);border:1px solid #1e293b;font-size:12px;"></div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -260,6 +264,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

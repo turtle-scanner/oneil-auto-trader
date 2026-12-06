@@ -4,9 +4,24 @@ yfinance 펀더멘털 정보를 안전하게 조회하여 EPS 성장률, 매출 
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from typing import Dict, Optional
 import pandas as pd
 import yfinance as yf
+
+SECTOR_KR = {
+    "Technology": "테크/반도체",
+    "Healthcare": "헬스케어/바이오",
+    "Financial Services": "금융",
+    "Consumer Cyclical": "경기소비재",
+    "Consumer Defensive": "필수소비재",
+    "Industrials": "산업재",
+    "Communication Services": "통신/미디어",
+    "Energy": "에너지",
+    "Basic Materials": "소재",
+    "Real Estate": "부동산",
+    "Utilities": "유틸리티",
+}
 
 
 def fetch_ca_fundamentals(
@@ -24,6 +39,9 @@ def fetch_ca_fundamentals(
         "dividend_rate": None,
         "dividend_yield_pct": None,
         "inst_own_pct": None,
+        "sector": None,
+        "earnings_date": None,
+        "earnings_days_left": None,
     }
     try:
         info = yf.Ticker(yf_ticker).info or {}
@@ -70,6 +88,23 @@ def fetch_ca_fundamentals(
         if isinstance(raw_inst, (int, float)) and raw_inst > 0:
             inst_own_pct = round(float(raw_inst) * 100.0 if raw_inst <= 1.5 else float(raw_inst), 1)
 
+        raw_sector = info.get("sector")
+        sector_kr = SECTOR_KR.get(str(raw_sector), str(raw_sector)) if raw_sector else None
+
+        earnings_date = None
+        earnings_days_left = None
+        raw_earn_ts = info.get("earningsTimestamp") or info.get("earningsTimestampStart")
+        if isinstance(raw_earn_ts, (int, float)) and raw_earn_ts > 0:
+            try:
+                e_dt = datetime.fromtimestamp(float(raw_earn_ts), tz=timezone.utc).date()
+                today_d = datetime.now(timezone.utc).date()
+                diff_d = (e_dt - today_d).days
+                if 0 <= diff_d <= 90:
+                    earnings_date = e_dt.isoformat()
+                    earnings_days_left = int(diff_d)
+            except Exception:
+                pass
+
         return {
             "q_eps_growth_pct": q_eps_pct,
             "rev_growth_pct": rev_pct,
@@ -79,6 +114,9 @@ def fetch_ca_fundamentals(
             "dividend_rate": div_rate,
             "dividend_yield_pct": div_yield_pct,
             "inst_own_pct": inst_own_pct,
+            "sector": sector_kr,
+            "earnings_date": earnings_date,
+            "earnings_days_left": earnings_days_left,
         }
     except Exception:
         return default

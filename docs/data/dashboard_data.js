@@ -2183,7 +2183,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 39.5,
         "acc_dis_grade": "D",
         "inst_pass": false,
-        "inst_label": "기관 40% · 매집 D"
+        "inst_label": "기관 40% · 매집 D",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "192820",
@@ -4400,7 +4403,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 44.2,
         "acc_dis_grade": "C",
         "inst_pass": true,
-        "inst_label": "기관 44% · 매집 C"
+        "inst_label": "기관 44% · 매집 C",
+        "sector": "필수소비재",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "034730",
@@ -6588,7 +6594,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 22.6,
         "acc_dis_grade": "D",
         "inst_pass": false,
-        "inst_label": "기관 23% · 매집 D"
+        "inst_label": "기관 23% · 매집 D",
+        "sector": "산업재",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "003490",
@@ -8805,7 +8814,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 25.9,
         "acc_dis_grade": "B",
         "inst_pass": true,
-        "inst_label": "기관 26% · 매집 B"
+        "inst_label": "기관 26% · 매집 B",
+        "sector": "산업재",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "011200",
@@ -11019,7 +11031,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 47.3,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 47% · 매집 A"
+        "inst_label": "기관 47% · 매집 A",
+        "sector": "산업재",
+        "earnings_date": "2027-02-10",
+        "earnings_days_left": 66
       },
       {
         "symbol": "000660",
@@ -13177,7 +13192,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 39.8,
         "acc_dis_grade": "C",
         "inst_pass": true,
-        "inst_label": "기관 40% · 매집 C"
+        "inst_label": "기관 40% · 매집 C",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "068270",
@@ -15362,7 +15380,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 21.5,
         "acc_dis_grade": "B",
         "inst_pass": true,
-        "inst_label": "기관 22% · 매집 B"
+        "inst_label": "기관 22% · 매집 B",
+        "sector": "헬스케어/바이오",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "138040",
@@ -17550,7 +17571,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 19.4,
         "acc_dis_grade": "B",
         "inst_pass": true,
-        "inst_label": "기관 19% · 매집 B"
+        "inst_label": "기관 19% · 매집 B",
+        "sector": "금융",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "032830",
@@ -19738,7 +19762,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 24.8,
         "acc_dis_grade": "B",
         "inst_pass": true,
-        "inst_label": "기관 25% · 매집 B"
+        "inst_label": "기관 25% · 매집 B",
+        "sector": "금융",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "018260",
@@ -21926,7 +21953,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 23.5,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 24% · 매집 A"
+        "inst_label": "기관 24% · 매집 A",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "005930",
@@ -24114,7 +24144,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 46.7,
         "acc_dis_grade": "D",
         "inst_pass": false,
-        "inst_label": "기관 47% · 매집 D"
+        "inst_label": "기관 47% · 매집 D",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "041510",
@@ -26328,7 +26361,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 22.5,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 22% · 매집 A"
+        "inst_label": "기관 22% · 매집 A",
+        "sector": "통신/미디어",
+        "earnings_date": null,
+        "earnings_days_left": null
       }
     ],
     "equity_history": [],
@@ -28517,7 +28553,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 78.3,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 78% · 매집 A"
+        "inst_label": "기관 78% · 매집 A",
+        "sector": "헬스케어/바이오",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "KNSA",
@@ -30676,7 +30715,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 101.2,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 101% · 매집 A"
+        "inst_label": "기관 101% · 매집 A",
+        "sector": "헬스케어/바이오",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "OKTA",
@@ -32891,7 +32933,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 97.0,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 97% · 매집 A"
+        "inst_label": "기관 97% · 매집 A",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "TENB",
@@ -35050,7 +35095,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 124.8,
         "acc_dis_grade": "B",
         "inst_pass": true,
-        "inst_label": "기관 125% · 매집 B"
+        "inst_label": "기관 125% · 매집 B",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "SN",
@@ -37209,7 +37257,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 69.5,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 70% · 매집 A"
+        "inst_label": "기관 70% · 매집 A",
+        "sector": "경기소비재",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "PANW",
@@ -39395,7 +39446,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 84.4,
         "acc_dis_grade": "B",
         "inst_pass": true,
-        "inst_label": "기관 84% · 매집 B"
+        "inst_label": "기관 84% · 매집 B",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "ANF",
@@ -41554,7 +41608,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 112.9,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 113% · 매집 A"
+        "inst_label": "기관 113% · 매집 A",
+        "sector": "경기소비재",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "ZS",
@@ -43713,7 +43770,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 54.7,
         "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 55% · 매집 A"
+        "inst_label": "기관 55% · 매집 A",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "STGW",
@@ -45872,7 +45932,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 43.1,
         "acc_dis_grade": "C",
         "inst_pass": true,
-        "inst_label": "기관 43% · 매집 C"
+        "inst_label": "기관 43% · 매집 C",
+        "sector": "통신/미디어",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "CRWD",
@@ -48031,7 +48094,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 77.9,
         "acc_dis_grade": "C",
         "inst_pass": true,
-        "inst_label": "기관 78% · 매집 C"
+        "inst_label": "기관 78% · 매집 C",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       },
       {
         "symbol": "AVGO",
@@ -50190,7 +50256,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 79.7,
         "acc_dis_grade": "C",
         "inst_pass": true,
-        "inst_label": "기관 80% · 매집 C"
+        "inst_label": "기관 80% · 매집 C",
+        "sector": "테크/반도체",
+        "earnings_date": "2026-12-09",
+        "earnings_days_left": 3
       },
       {
         "symbol": "NVDA",
@@ -52349,7 +52418,10 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 71.6,
         "acc_dis_grade": "E",
         "inst_pass": false,
-        "inst_label": "기관 72% · 매집 E"
+        "inst_label": "기관 72% · 매집 E",
+        "sector": "테크/반도체",
+        "earnings_date": null,
+        "earnings_days_left": null
       }
     ],
     "equity_history": [],
