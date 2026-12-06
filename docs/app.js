@@ -622,9 +622,28 @@ function renderMajorIndices() {
     if (vp !== null && vp !== undefined && Number.isFinite(Number(vp))) {
       const vNum = Number(vp);
       const vSign = vNum > 0 ? "+" : "";
-      const vCol = pct < 0 && vNum > 0 ? "#f87171" : pct > 0 && vNum > 0 ? "#4ade80" : "#94a3b8";
-      const vTag = pct < 0 && vNum > 0 ? " ⚠️분배" : "";
-      volHtml = `<div style="font-size:11px;font-weight:700;color:${vCol};margin-top:2px;">거래량 ${vSign}${vNum.toFixed(1)}%${vTag}</div>`;
+      let vCol = "#94a3b8", vBadge = "", vBg = "rgba(148,163,184,0.14)", vTip = "";
+      if (pct > 0 && vNum > 0) {
+        vCol = "#4ade80"; vBg = "rgba(34,197,94,0.16)"; vBadge = "🟢 기관매집";
+        vTip = "주가 상승 + 거래량 증가: 최상(기관 매집)";
+      } else if (pct < 0 && vNum > 0) {
+        vCol = "#f87171"; vBg = "rgba(239,68,68,0.18)"; vBadge = "🔴 분배경고";
+        vTip = "주가 하락 + 거래량 증가: 위험(기관 매도·분배)";
+      } else if (pct > 0 && vNum <= 0) {
+        vCol = "#fde047"; vBg = "rgba(250,204,21,0.16)"; vBadge = "🟡 약한반등";
+        vTip = "주가 상승 + 거래량 감소: 주의(힘 없는 반등)";
+      } else if (pct <= -3.0) {
+        vCol = "#fde047"; vBg = "rgba(250,204,21,0.16)"; vBadge = "🟡 급락주의";
+        vTip = "거래량은 줄었으나 -3% 이상 큰 낙폭: 추세 확인 필요";
+      } else {
+        vCol = "#34d399"; vBg = "rgba(16,185,129,0.15)"; vBadge = "🟢 건전눌림";
+        vTip = "주가 하락 + 거래량 감소: 양호(매도 압력 약한 건전한 눌림)";
+      }
+      volHtml =
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:11px;font-weight:700;" title="${vTip}">` +
+        `<span style="color:#94a3b8;">거래량 ${vSign}${vNum.toFixed(1)}%</span>` +
+        `<span style="padding:1px 7px;border-radius:99px;background:${vBg};color:${vCol};border:1px solid ${vCol}55;font-size:10.5px;font-weight:900;white-space:nowrap;">${vBadge}</span>` +
+        `</div>`;
     }
     return `
       <div class="idx-card" data-idx-key="${it.key}" style="cursor:pointer;${isSel ? "border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf8;" : ""}" title="클릭하면 아래 캔들차트에 지수 그래프가 표시됩니다">
