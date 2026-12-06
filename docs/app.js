@@ -2324,7 +2324,8 @@ async function applyLoggedInUser(user, remember) {
   if (gate) gate.classList.add("hidden");
   const badge = document.getElementById("auth-user-badge");
   if (badge) {
-    badge.textContent = `👤 ${user.name || user.id} (${user.id})`;
+    const label = user.name && !String(user.name).includes(user.id) ? `${user.name} (${user.id})` : (user.name || user.id);
+    badge.textContent = `👤 ${label}`;
     badge.style.display = "inline-block";
   }
   const logoutBtn = document.getElementById("btn-logout");
