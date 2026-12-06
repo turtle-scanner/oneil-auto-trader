@@ -639,6 +639,37 @@ function renderMajorIndices() {
   });
 }
 
+function scoreOneilCandidate(w, mp) {
+  const cOk = (w.q_eps_growth_pct != null && Number(w.q_eps_growth_pct) >= 25) || (w.rev_growth_pct != null && Number(w.rev_growth_pct) >= 25);
+  const aOk = w.roe_pct != null && Number(w.roe_pct) >= 17;
+  const nOk = w.grade === "BREAKOUT" || w.grade === "PRICE_BREAKOUT" || w.grade === "PIVOT_READY" || w.is_breakout;
+  const sOk = Number(w.volume_ratio || 0) >= 1.2;
+  const lOk = Number(w.rs_rating || 0) >= 80;
+  const iOk = Boolean(w.inst_pass);
+  const mOk = Boolean(mp && mp.allow_new_buys);
+  const score = [cOk, aOk, nOk, sOk, lOk, iOk, mOk].filter(Boolean).length;
+
+  let rankScore = score * 10;
+  if (w.stage2_trend) rankScore += 5;
+  const pats = (w.chart && w.chart.patterns) || [];
+  if (pats.length > 0) rankScore += 3;
+  if (w.acc_dis_grade === "A") rankScore += 3;
+  else if (w.acc_dis_grade === "B") rankScore += 1.5;
+  else if (w.acc_dis_grade === "D" || w.acc_dis_grade === "E") rankScore -= 4;
+
+  const gap = Number(w.gap_to_pivot_pct ?? -99);
+  if (gap >= 0 && gap <= 5) rankScore += 4;        // 피벗 적정 매수권 (0 ~ +5%)
+  else if (gap >= -7 && gap < 0) rankScore += 2.5; // 피벗 돌파 임박 (-7 ~ 0%)
+  else if (gap > 5) rankScore -= 2;                // 추격 매수 위험 (+5% 초과)
+  else rankScore -= 3;                             // 피벗 멀리 아래
+
+  if (w.earnings_days_left != null && w.earnings_days_left >= 0 && w.earnings_days_left <= 7) {
+    rankScore -= 8; // 실적 발표 D-7 이내 감점
+  }
+  rankScore += Number(w.rs_rating || 0) * 0.05;
+  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk };
+}
+
 function renderMarket(marketKey) {
   if (!dashboardData || !dashboardData[marketKey]) return;
   renderMajorIndices();
@@ -852,6 +883,48 @@ function renderMarket(marketKey) {
   const idxItems = idxKeys.map((k) => idxMap[k]).filter((it) => it && it.chart);
   const allSelectable = [...watchlist, ...idxItems.map(makeIndexChartItem)];
 
+  // 🏆 오닐 정량 점수 기준 매수 후보 TOP 1 · 2 · 3 자동 산출
+  const rankedTop3 = watchlist
+    .map((w) => ({ w, st: scoreOneilCandidate(w, mp) }))
+    .sort((a, b) => b.st.rankScore - a.st.rankScore)
+    .slice(0, 3);
+  const rankMap = {};
+  rankedTop3.forEach((entry, idx) => { rankMap[entry.w.symbol] = idx + 1; });
+
+  const top3Bar = document.getElementById("top3-pick-bar");
+  if (top3Bar) {
+    if (rankedTop3.length > 0) {
+      const medals = [
+        { icon: "🥇", label: "1위 후보", border: "#fbbf24", bg: "rgba(251,191,36,0.12)", titleCol: "#fde68a" },
+        { icon: "🥈", label: "2위 후보", border: "#cbd5e1", bg: "rgba(203,213,225,0.10)", titleCol: "#e2e8f0" },
+        { icon: "🥉", label: "3위 후보", border: "#fb923c", bg: "rgba(251,146,60,0.10)", titleCol: "#fed7aa" },
+      ];
+      top3Bar.style.display = "grid";
+      top3Bar.innerHTML = rankedTop3.map(({ w, st }, idx) => {
+        const md = medals[idx];
+        const gap = Number(w.gap_to_pivot_pct ?? 0);
+        const gapTxt = gap >= 0 && gap <= 5 ? "🔥 적정 매수권" : gap < 0 && gap >= -7 ? `피벗 ${gap.toFixed(1)}%` : gap > 5 ? `추격주의 +${gap.toFixed(1)}%` : `관망 ${gap.toFixed(1)}%`;
+        return `
+          <div class="top3-card" data-symbol="${w.symbol}" style="cursor:pointer;padding:8px 10px;border-radius:10px;background:${md.bg};border:1.5px solid ${md.border};">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;color:${md.titleCol};">
+              <span>${md.icon} 오닐 ${md.label}</span>
+              <span>${st.score}/7점</span>
+            </div>
+            <div style="font-size:13.5px;font-weight:900;color:#f8fafc;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${w.name || w.symbol}</div>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">RS ${w.rs_rating} · ${w.inst_label || "-"} · ${gapTxt}</div>
+          </div>`;
+      }).join("");
+      top3Bar.querySelectorAll(".top3-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          selectedSymbol = card.dataset.symbol;
+          renderMarket(activeMarket);
+        });
+      });
+    } else {
+      top3Bar.style.display = "none";
+    }
+  }
+
   // 🏭 주도 섹터(업종) 랭킹 바 렌더링
   const secBar = document.getElementById("sector-ranking-bar");
   if (secBar) {
@@ -913,9 +986,17 @@ function renderMarket(marketKey) {
       } else if (w.grade === "STAGE2_LEADER") {
         statusBadge = '<span class="badge badge-paper">📈 Stage2 주도주</span>';
       }
+      const rk = rankMap[w.symbol];
+      const rankBadge = rk === 1
+        ? `<span class="pat-tag" style="margin-left:0;margin-right:6px;border-color:#fbbf24;background:rgba(251,191,36,0.22);color:#fde68a;">🥇 1위</span>`
+        : rk === 2
+          ? `<span class="pat-tag" style="margin-left:0;margin-right:6px;border-color:#cbd5e1;background:rgba(203,213,225,0.18);color:#f1f5f9;">🥈 2위</span>`
+          : rk === 3
+            ? `<span class="pat-tag" style="margin-left:0;margin-right:6px;border-color:#fb923c;background:rgba(251,146,60,0.18);color:#fed7aa;">🥉 3위</span>`
+            : "";
       return `
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
-        <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}${earningsBadgeHtml(w)}</td>
+        <td>${rankBadge}<strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}${earningsBadgeHtml(w)}</td>
         <td><strong>${w.rs_rating}</strong>${rsNewHighBadge}</td>
         <td style="color:${caColor};font-size:12px;white-space:nowrap;">${caLabel}</td>
         <td style="color:${instColor};font-size:12px;white-space:nowrap;">${instLabel}</td>
