@@ -6,6 +6,7 @@ let volumeChart = null;
 let selectedSymbol = null;
 let privacyMode = localStorage.getItem("oneil_privacy_mode") === "true";
 let patternOverlayEnabled = localStorage.getItem("oneil_pattern_overlay") !== "false";
+let logScaleEnabled = localStorage.getItem("oneil_log_scale") !== "false";
 
 // === 윌리엄 오닐 차트 패턴 범례 & 관심종목 패턴 태그 ===
 const PATTERN_ICON = { cup_handle: "☕", double_bottom: "Ⓦ", flat_base: "▭", high_tight_flag: "🚩" };
@@ -853,13 +854,14 @@ function renderStockChart(item, currency, stopRate) {
   const candleUp = isUSColor ? "#10b981" : "#ef4444";
   const candleDown = isUSColor ? "#ef4444" : "#3b82f6";
 
-  // Y축 고가·저가 잘림 방지 범위 계산
+  // Y축 고가·저가 잘림 방지 범위 계산 (로그 스케일일 때는 0 이하 값 제외)
   let minY = Infinity, maxY = -Infinity;
   const checkArr = (arr) => {
     if (!Array.isArray(arr)) return;
     arr.forEach((v) => {
       if (v !== null && v !== undefined && Number.isFinite(Number(v))) {
         const num = Number(v);
+        if (logScaleEnabled && num <= 0) return;
         if (num < minY) minY = num;
         if (num > maxY) maxY = num;
       }
@@ -872,6 +874,7 @@ function renderStockChart(item, currency, stopRate) {
   if (pivot > 0) { if (pivot > maxY) maxY = pivot; if (pivot < minY) minY = pivot; }
   if (stopPrice > 0) { if (stopPrice < minY) minY = stopPrice; }
   const padY = Number.isFinite(maxY - minY) ? (maxY - minY) * 0.04 : 0;
+  const safeSeries = (arr) => !Array.isArray(arr) ? arr : arr.map((v) => (logScaleEnabled && v !== null && Number(v) <= 0 ? null : v));
 
   // Chart.js 일봉 캔들스틱 커스텀 플러그인
   const candlestickPlugin = {
@@ -1058,7 +1061,7 @@ function renderStockChart(item, currency, stopRate) {
       datasets: [
         {
           label: "볼린저 상단 (+2σ)",
-          data: c.bb_upper,
+          data: safeSeries(c.bb_upper),
           borderColor: "rgba(96, 165, 250, 0.5)",
           borderWidth: 1,
           pointRadius: 0,
@@ -1066,7 +1069,7 @@ function renderStockChart(item, currency, stopRate) {
         },
         {
           label: "볼린저 하단 (-2σ)",
-          data: c.bb_lower,
+          data: safeSeries(c.bb_lower),
           borderColor: "rgba(96, 165, 250, 0.5)",
           backgroundColor: "rgba(96, 165, 250, 0.08)",
           borderWidth: 1,
@@ -1075,7 +1078,7 @@ function renderStockChart(item, currency, stopRate) {
         },
         {
           label: "볼린저 중심선 (20일)",
-          data: c.bb_mid,
+          data: safeSeries(c.bb_mid),
           borderColor: "rgba(251, 191, 36, 0.75)",
           borderWidth: 1.2,
           borderDash: [4, 4],
@@ -1084,7 +1087,7 @@ function renderStockChart(item, currency, stopRate) {
         },
         {
           label: "50일 이동평균선",
-          data: c.ma50,
+          data: safeSeries(c.ma50),
           borderColor: "#a78bfa",
           borderWidth: 1.6,
           pointRadius: 0,
@@ -1092,7 +1095,7 @@ function renderStockChart(item, currency, stopRate) {
         },
         {
           label: hasOHLC ? "일봉 캔들 (종가)" : "종가",
-          data: c.close,
+          data: safeSeries(c.close),
           borderColor: hasOHLC ? "rgba(0,0,0,0)" : "#f8fafc",
           backgroundColor: candleUp,
           borderWidth: hasOHLC ? 0 : 2.2,
@@ -1150,9 +1153,22 @@ function renderStockChart(item, currency, stopRate) {
           grid: { color: "#1f2937" },
         },
         y: {
-          suggestedMin: Number.isFinite(minY) ? minY - padY : undefined,
-          suggestedMax: Number.isFinite(maxY) ? maxY + padY : undefined,
-          ticks: { color: "#9ca3af" },
+          type: logScaleEnabled ? "logarithmic" : "linear",
+          min: logScaleEnabled && Number.isFinite(minY) && minY > 0 ? minY * 0.94 : undefined,
+          max: logScaleEnabled && Number.isFinite(maxY) && maxY > 0 ? maxY * 1.06 : undefined,
+          suggestedMin: !logScaleEnabled && Number.isFinite(minY) ? minY - padY : undefined,
+          suggestedMax: !logScaleEnabled && Number.isFinite(maxY) ? maxY + padY : undefined,
+          ticks: {
+            color: "#9ca3af",
+            maxTicksLimit: 8,
+            callback(value) {
+              const v = Number(value);
+              if (!Number.isFinite(v)) return "";
+              return currency === "KRW"
+                ? Math.round(v).toLocaleString("ko-KR")
+                : `$${v.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+            },
+          },
           grid: { color: "#1f2937" },
         },
       },
@@ -1324,6 +1340,23 @@ if (privacyBtn) {
     privacyMode = !privacyMode;
     localStorage.setItem("oneil_privacy_mode", String(privacyMode));
     syncPrivacyLabel();
+    renderMarket(activeMarket);
+  });
+}
+
+// 📈 로그 스케일 ON/OFF 토글 버튼 (오닐 정석: 기본 ON)
+const logScaleBtn = document.getElementById("btn-log-scale");
+if (logScaleBtn) {
+  const syncLogLabel = () => {
+    logScaleBtn.textContent = logScaleEnabled ? "📈 로그 스케일 ON" : "📏 선형 스케일";
+    logScaleBtn.style.borderColor = logScaleEnabled ? "#38bdf8" : "#64748b";
+    logScaleBtn.style.color = logScaleEnabled ? "#7dd3fc" : "#94a3b8";
+  };
+  syncLogLabel();
+  logScaleBtn.addEventListener("click", () => {
+    logScaleEnabled = !logScaleEnabled;
+    localStorage.setItem("oneil_log_scale", String(logScaleEnabled));
+    syncLogLabel();
     renderMarket(activeMarket);
   });
 }
