@@ -866,7 +866,7 @@ function renderMarket(marketKey) {
       const sign = pct > 0 ? "+" : "";
       return `
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${it.symbol}" style="background:rgba(56,189,248,0.06);">
-        <td><strong>📊 ${it.label} 지수</strong> <span style="color:#9ca3af;">(${it.symbol})</span></td>
+        <td><strong>📊 ${it.label} 지수</strong> <span style="color:#9ca3af;">(${it.symbol})</span>${patternTagsHtml(it)}</td>
         <td><span style="color:#38bdf8;font-weight:800;">지수</span></td>
         <td class="${pnlClass(pct)}" style="font-size:12px;font-weight:800;">전일 대비 ${sign}${pct.toFixed(2)}%</td>
         <td style="color:#6b7280;">-</td>
@@ -1248,6 +1248,9 @@ function renderStockChart(item, currency, stopRate) {
             callback(value) {
               const v = Number(value);
               if (!Number.isFinite(v)) return "";
+              if (currency === "PT") {
+                return `${v.toLocaleString("en-US", { maximumFractionDigits: 1 })}p`;
+              }
               return currency === "KRW"
                 ? Math.round(v).toLocaleString("ko-KR")
                 : `$${v.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;

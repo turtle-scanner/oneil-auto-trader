@@ -7,7 +7,7 @@ import pandas as pd
 from core.pattern_detector import detect_patterns
 
 
-def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120) -> Dict:
+def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120, is_index: bool = False) -> Dict:
     """최근 N거래일의 종가, 볼린저 밴드(상단/중심/하단), 50일선, 거래량 & 50일 평균거래량을 반환합니다."""
     if df is None or df.empty:
         return {}
@@ -48,7 +48,7 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120) -> Dict:
 
     return {
         "dates": [str(idx)[:10] for idx in chart_df.index],
-        "patterns": detect_patterns(data.tail(days)),
+        "patterns": detect_patterns(data.tail(days), is_index=is_index),
         "open": _to_list(chart_df["open"], 2),
         "high": _to_list(chart_df["high"], 2),
         "low": _to_list(chart_df["low"], 2),

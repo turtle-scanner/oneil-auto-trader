@@ -35,8 +35,10 @@ def _extrema(arr: np.ndarray, order: int, mode: str) -> List[int]:
     return out
 
 
-def _detect_flat_base(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> Optional[Dict]:
+def _detect_flat_base(h: np.ndarray, l: np.ndarray, c: np.ndarray, is_index: bool = False) -> Optional[Dict]:
     n = len(c)
+    min_close_ratio = 0.90 if is_index else 0.92
+    min_pre_rise = 0.05 if is_index else 0.10
     for length in range(65, 24, -1):  # 5주(25일) ~ 13주(65일), 가장 긴 구간 우선
         if length > n - 1:
             continue
@@ -46,12 +48,12 @@ def _detect_flat_base(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> Optional[D
         if top <= 0:
             continue
         depth = (top - bot) / top
-        if depth > 0.15 or c[-1] < top * 0.92:
+        if depth > 0.15 or c[-1] < top * min_close_ratio:
             continue
         pre_start = max(0, n - length - 40)
         if n - length > pre_start:  # 베이스 직전 상승(선행 추세) 확인
             pre_low = float(l[pre_start : n - length].min())
-            if pre_low > 0 and (float(c[n - length]) / pre_low - 1.0) < 0.10:
+            if pre_low > 0 and (float(c[n - length]) / pre_low - 1.0) < min_pre_rise:
                 continue
         return {
             "type": "flat_base",
@@ -68,23 +70,26 @@ def _detect_flat_base(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> Optional[D
     return None
 
 
-def _detect_double_bottom(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> Optional[Dict]:
+def _detect_double_bottom(h: np.ndarray, l: np.ndarray, c: np.ndarray, is_index: bool = False) -> Optional[Dict]:
     n = len(c)
     mins = _extrema(l, 4, "min")
+    min_gap = 10 if is_index else 15
+    max_diff = 0.08 if is_index else 0.06
+    min_depth = 0.06 if is_index else 0.10
     best = None
     for ai in range(len(mins)):
         for bi in range(ai + 1, len(mins)):
             a, b = mins[ai], mins[bi]
             gap = b - a
-            if gap < 15 or gap > 80 or n - 1 - b < 3:
+            if gap < min_gap or gap > 80 or n - 1 - b < 3:
                 continue
             la, lb = float(l[a]), float(l[b])
-            if abs(lb - la) / la > 0.06:
+            if abs(lb - la) / la > max_diff:
                 continue
-            peak_i = a + int(np.argmax(h[a : b + 1]))
+            peak_i = a + 1 + int(np.argmax(h[a + 1 : b]))
             peak = float(h[peak_i])
             depth = (peak - min(la, lb)) / peak
-            if not (0.10 <= depth <= 0.40):
+            if not (min_depth <= depth <= 0.40):
                 continue
             left_start = max(0, a - 30)
             left_i = left_start + int(np.argmax(h[left_start : a + 1]))
@@ -115,8 +120,10 @@ def _detect_double_bottom(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> Option
     }
 
 
-def _detect_cup_handle(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> Optional[Dict]:
+def _detect_cup_handle(h: np.ndarray, l: np.ndarray, c: np.ndarray, is_index: bool = False) -> Optional[Dict]:
     n = len(c)
+    min_depth = 0.07 if is_index else 0.12
+    min_cup_len = 25 if is_index else 30
     best = None
     for p in _extrema(h, 6, "max"):
         if p > n - 30:
@@ -125,11 +132,11 @@ def _detect_cup_handle(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> Optional[
         m = p + int(np.argmin(l[p : n - 3]))
         lm = float(l[m])
         depth = (hp - lm) / hp
-        if not (0.12 <= depth <= 0.40) or m - p < 12:
+        if not (min_depth <= depth <= 0.40) or m - p < 12:
             continue
         r = m + 1 + int(np.argmax(h[m + 1 :]))
         hr = float(h[r])
-        if r - m < 10 or r - p < 30 or hr < hp * 0.88 or hr > hp * 1.25:
+        if r - m < 10 or r - p < min_cup_len or hr < hp * 0.88 or hr > hp * 1.25:
             continue
         half_level = lm + 0.5 * (hp - lm)
         if float(np.mean(c[p : r + 1] <= half_level)) < 0.25:  # V자 컵 제외 (U자만 인정)
@@ -208,7 +215,7 @@ def _detect_high_tight_flag(h: np.ndarray, l: np.ndarray, c: np.ndarray) -> Opti
     }
 
 
-def detect_patterns(df: pd.DataFrame) -> List[Dict]:
+def detect_patterns(df: pd.DataFrame, is_index: bool = False) -> List[Dict]:
     """High/Low/Close 일봉에서 오닐 4대 패턴 후보를 탐지합니다."""
     if df is None or len(df) < 40:
         return []
@@ -220,9 +227,15 @@ def detect_patterns(df: pd.DataFrame) -> List[Dict]:
         return []
 
     found: List[Dict] = []
-    for fn in (_detect_high_tight_flag, _detect_cup_handle, _detect_double_bottom, _detect_flat_base):
+    detectors = [
+        lambda: _detect_high_tight_flag(h, l, c),
+        lambda: _detect_cup_handle(h, l, c, is_index=is_index),
+        lambda: _detect_double_bottom(h, l, c, is_index=is_index),
+        lambda: _detect_flat_base(h, l, c, is_index=is_index),
+    ]
+    for fn in detectors:
         try:
-            res = fn(h, l, c)
+            res = fn()
         except Exception:
             res = None
         if res:

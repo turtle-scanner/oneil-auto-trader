@@ -45100,7 +45100,37 @@ window.ONEIL_DASHBOARD_DATA = {
           "2026-12-03",
           "2026-12-04"
         ],
-        "patterns": [],
+        "patterns": [
+          {
+            "type": "double_bottom",
+            "label": "이중바닥(W)",
+            "color": "#a78bfa",
+            "points": [
+              {
+                "i": 100,
+                "price": 7171.44
+              },
+              {
+                "i": 129,
+                "price": 4911.28
+              },
+              {
+                "i": 134,
+                "price": 5504.44
+              },
+              {
+                "i": 140,
+                "price": 4586.8
+              },
+              {
+                "i": 149,
+                "price": 5241.55
+              }
+            ],
+            "pivot": 5504.44,
+            "depth_pct": 16.7
+          }
+        ],
         "open": [
           6533.6,
           6646.8,
@@ -46935,7 +46965,37 @@ window.ONEIL_DASHBOARD_DATA = {
           "2026-12-03",
           "2026-12-04"
         ],
-        "patterns": [],
+        "patterns": [
+          {
+            "type": "double_bottom",
+            "label": "이중바닥(W)",
+            "color": "#a78bfa",
+            "points": [
+              {
+                "i": 108,
+                "price": 921.73
+              },
+              {
+                "i": 129,
+                "price": 629.17
+              },
+              {
+                "i": 134,
+                "price": 725.81
+              },
+              {
+                "i": 140,
+                "price": 618.74
+              },
+              {
+                "i": 149,
+                "price": 711.39
+              }
+            ],
+            "pivot": 725.81,
+            "depth_pct": 14.8
+          }
+        ],
         "open": [
           1213.13,
           1226.76,
@@ -48770,7 +48830,37 @@ window.ONEIL_DASHBOARD_DATA = {
           "2026-12-03",
           "2026-12-04"
         ],
-        "patterns": [],
+        "patterns": [
+          {
+            "type": "double_bottom",
+            "label": "이중바닥(W)",
+            "color": "#a78bfa",
+            "points": [
+              {
+                "i": 107,
+                "price": 27722.75
+              },
+              {
+                "i": 129,
+                "price": 24262.14
+              },
+              {
+                "i": 133,
+                "price": 25649.85
+              },
+              {
+                "i": 140,
+                "price": 22513.01
+              },
+              {
+                "i": 149,
+                "price": 24186.78
+              }
+            ],
+            "pivot": 25649.85,
+            "depth_pct": 12.2
+          }
+        ],
         "open": [
           25112.18,
           25258.88,
@@ -50605,7 +50695,49 @@ window.ONEIL_DASHBOARD_DATA = {
           "2026-12-03",
           "2026-12-04"
         ],
-        "patterns": [],
+        "patterns": [
+          {
+            "type": "double_bottom",
+            "label": "이중바닥(W)",
+            "color": "#a78bfa",
+            "points": [
+              {
+                "i": 107,
+                "price": 7844.52
+              },
+              {
+                "i": 129,
+                "price": 7350.35
+              },
+              {
+                "i": 134,
+                "price": 7652.76
+              },
+              {
+                "i": 140,
+                "price": 6882.66
+              },
+              {
+                "i": 149,
+                "price": 7297.07
+              }
+            ],
+            "pivot": 7652.76,
+            "depth_pct": 10.1
+          },
+          {
+            "type": "flat_base",
+            "label": "평평한 베이스",
+            "color": "#38bdf8",
+            "i0": 85,
+            "i1": 149,
+            "low": 6882.66,
+            "high": 7844.52,
+            "pivot": 7844.52,
+            "depth_pct": 12.3,
+            "weeks": 13.0
+          }
+        ],
         "open": [
           7228.38,
           7233.62,

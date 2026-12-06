@@ -77,7 +77,7 @@ def _fetch_major_indices() -> Dict[str, Any]:
                         "change": round(diff, 2),
                         "pct": round(pct, 2),
                         "date": str(df.index[-1])[:10],
-                        "chart": build_bollinger_chart_data(df, days=150),
+                        "chart": build_bollinger_chart_data(df, days=150, is_index=True),
                     }
             except Exception:
                 continue
