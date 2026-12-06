@@ -199,6 +199,8 @@ async function savePortfolioToCloud() {
     await fbDb.collection("oneil_portfolios").doc(currentUser.id).set({
       id: currentUser.id,
       name: currentUser.name || currentUser.id,
+      kr_equity: Math.round(krSum.totalEquity),
+      us_equity: Math.round(usSum.totalEquity * 100) / 100,
       kr_pnl_pct: krPct,
       us_pnl_pct: usPct,
       avg_pnl_pct: avgPct,
@@ -255,10 +257,15 @@ async function renderLeaderboard() {
         const n = Number(v || 0);
         return `<span class="${pnlClass(n)}" style="font-weight:800;">${n > 0 ? "+" : ""}${n.toFixed(2)}%</span>`;
       };
+      const krEq = d.kr_equity != null ? Number(d.kr_equity) : Math.round(10000000 * (1 + Number(d.kr_pnl_pct || 0) / 100));
+      const usEq = d.us_equity != null ? Number(d.us_equity) : Math.round(10000 * (1 + Number(d.us_pnl_pct || 0) / 100) * 100) / 100;
+      const dispName = d.name && !String(d.name).includes(d.id) ? `${d.name} <span style="color:#9ca3af;">(${d.id})</span>` : `${d.name || d.id}`;
       rows.push(`
         <tr style="${isMe ? "background:rgba(56,189,248,0.14);" : ""}">
           <td><strong>${medal}</strong></td>
-          <td><strong>${d.name || d.id}</strong> <span style="color:#9ca3af;">(${d.id})</span>${isMe ? ` <span class="badge badge-paper" style="font-size:10px;">나</span>` : ""}</td>
+          <td><strong>${dispName}</strong>${isMe ? ` <span class="badge badge-paper" style="font-size:10px;">나</span>` : ""}</td>
+          <td><strong>${formatAccountMoney(krEq, "KRW")}</strong></td>
+          <td><strong>${formatAccountMoney(usEq, "USD")}</strong></td>
           <td>${fmtP(d.kr_pnl_pct)}</td>
           <td>${fmtP(d.us_pnl_pct)}</td>
           <td>${fmtP(d.avg_pnl_pct)}</td>
