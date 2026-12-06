@@ -1004,19 +1004,20 @@ function renderMarket(marketKey) {
     }).join("");
   }
 
-  // 5. CAN SLIM 관심종목 (+ 하단에 시장 대표 지수 그래프 행 추가)
+  // 5. CAN SLIM 관심종목 — 오닐 매수 순위순(1위 ➔ 2위 ➔ 3위 ...) 정렬 (+ 하단에 지수 차트 행)
   const wlTbody = document.getElementById("watchlist-tbody");
-  const watchlist = m.watchlist || [];
+  const rawWatchlist = m.watchlist || [];
+  const scoredList = rawWatchlist
+    .map((w) => ({ w, st: scoreOneilCandidate(w, mp) }))
+    .sort((a, b) => b.st.rankScore - a.st.rankScore);
+  const watchlist = scoredList.map((e) => e.w);
   const idxMap = (dashboardData && dashboardData.indices) || {};
   const idxKeys = marketKey === "kr" ? ["kospi", "kosdaq"] : ["nasdaq", "sp500"];
   const idxItems = idxKeys.map((k) => idxMap[k]).filter((it) => it && it.chart);
   const allSelectable = [...watchlist, ...idxItems.map(makeIndexChartItem)];
 
   // 🏆 오닐 정량 점수 기준 매수 후보 TOP 1 · 2 · 3 자동 산출
-  const rankedTop3 = watchlist
-    .map((w) => ({ w, st: scoreOneilCandidate(w, mp) }))
-    .sort((a, b) => b.st.rankScore - a.st.rankScore)
-    .slice(0, 3);
+  const rankedTop3 = scoredList.slice(0, 3);
   const rankMap = {};
   rankedTop3.forEach((entry, idx) => { rankMap[entry.w.symbol] = idx + 1; });
 
