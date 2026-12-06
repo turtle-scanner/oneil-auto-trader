@@ -181,6 +181,7 @@ def run_us_screener(
     cs_cfg = cfg["canslim"]
     risk_cfg = cfg["risk"]
     watchlist: List[Dict] = []
+    all_catalog: List[Dict] = []
     pinned_us: Dict[str, Dict] = {}
 
     for sym, df in price_map.items():
@@ -228,6 +229,16 @@ def run_us_screener(
             "grade": grade,
             "reason": sig.reason,
         }
+        all_catalog.append({
+            "symbol": sym,
+            "name": name,
+            "current_price": sig.current_price,
+            "pivot_price": sig.pivot_price,
+            "stop_loss_price": stop_loss_price,
+            "rs_rating": rs,
+            "volume_ratio": sig.volume_ratio,
+            "grade": grade,
+        })
         if sym in ("NVDA", "AVGO"):
             pinned_us[sym] = item_dict
         if grade != "WATCH" or rs >= cs_cfg["min_rs_rating"]:
@@ -267,6 +278,10 @@ def run_us_screener(
 
     out_path = Path(cfg["universe"]["watchlist_file"])
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    all_catalog.sort(key=lambda x: x["rs_rating"], reverse=True)
+    (out_path.parent / "catalog_us.json").write_text(
+        json.dumps(all_catalog, ensure_ascii=False), encoding="utf-8"
+    )
     out_path.write_text(
         json.dumps(
             {

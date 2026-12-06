@@ -4,6 +4,7 @@ let equityChart = null;
 let stockChart = null;
 let volumeChart = null;
 let selectedSymbol = null;
+let customOrderItem = null; // 🔍 직접 검색/입력한 종목 (관심종목 외 매수·매도용)
 let privacyMode = localStorage.getItem("oneil_privacy_mode") === "true";
 let patternOverlayEnabled = localStorage.getItem("oneil_pattern_overlay") !== "false";
 let logScaleEnabled = localStorage.getItem("oneil_log_scale") !== "false";
@@ -503,9 +504,134 @@ function runAutoStopLoss(marketKey) {
 }
 
 function getLatestPriceForSymbol(marketKey, sym, fallback) {
-  const wl = (dashboardData && dashboardData[marketKey] && dashboardData[marketKey].watchlist) || [];
-  const found = wl.find((w) => w.symbol === sym);
-  return found ? Number(found.current_price || fallback || 0) : Number(fallback || 0);
+  const m = dashboardData && dashboardData[marketKey];
+  const wl = (m && m.watchlist) || [];
+  const foundWl = wl.find((w) => w.symbol === sym);
+  if (foundWl && Number(foundWl.current_price || 0) > 0) return Number(foundWl.current_price);
+  const cat = (m && m.catalog) || [];
+  const foundCat = cat.find((w) => w.symbol === sym);
+  if (foundCat && Number(foundCat.current_price || 0) > 0) return Number(foundCat.current_price);
+  return Number(fallback || 0);
+}
+
+function getActiveOrderItem(marketKey) {
+  const m = dashboardData && dashboardData[marketKey];
+  if (!m) return null;
+  if (customOrderItem && customOrderItem.market === marketKey) return customOrderItem;
+  const wl = m.watchlist || [];
+  return wl.find((w) => w.symbol === selectedSymbol) || wl[0] || null;
+}
+
+function populateCatalogDatalist(marketKey) {
+  const dl = document.getElementById("sim-catalog-datalist");
+  if (!dl || !dashboardData || !dashboardData[marketKey]) return;
+  const m = dashboardData[marketKey];
+  const seen = new Set();
+  const merged = [...(m.watchlist || []), ...(m.catalog || [])];
+  const opts = [];
+  merged.forEach((it) => {
+    if (!it || !it.symbol || seen.has(it.symbol)) return;
+    seen.add(it.symbol);
+    opts.push(`<option value="${it.symbol}">${it.name || it.symbol} (${it.symbol})</option>`);
+    if (it.name && it.name !== it.symbol) {
+      opts.push(`<option value="${it.name}">${it.name} (${it.symbol})</option>`);
+    }
+  });
+  dl.innerHTML = opts.join("");
+}
+
+function renderSavedMemos(marketKey) {
+  const box = document.getElementById("sim-memo-list");
+  if (!box) return;
+  const st = simState[marketKey];
+  const memos = (st && Array.isArray(st.memos)) ? st.memos : [];
+  if (memos.length === 0) {
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = memos.map((mm, idx) =>
+    `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(30,41,59,0.9);border:1px solid #334155;font-size:11.5px;color:#e2e8f0;">` +
+    `<span style="color:#38bdf8;font-weight:800;">${mm.date}</span><span>${mm.text}</span>` +
+    `<button type="button" onclick="deleteSavedMemo(${idx})" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-weight:900;padding:0 2px;" title="메모 삭제">×</button></span>`
+  ).join("");
+}
+
+function saveStandaloneMemo() {
+  const inp = document.getElementById("sim-memo-input");
+  const text = inp ? inp.value.trim() : "";
+  if (!text) {
+    alert("저장할 메모 내용을 입력해 주세요.");
+    return;
+  }
+  const st = simState[activeMarket];
+  if (!Array.isArray(st.memos)) st.memos = [];
+  const today = new Date().toISOString().slice(0, 10);
+  st.memos.unshift({ date: today, text });
+  if (st.memos.length > 30) st.memos = st.memos.slice(0, 30);
+  if (inp) inp.value = "";
+  saveSimState();
+  renderSavedMemos(activeMarket);
+}
+
+function deleteSavedMemo(idx) {
+  const st = simState[activeMarket];
+  if (!st || !Array.isArray(st.memos)) return;
+  st.memos.splice(idx, 1);
+  saveSimState();
+  renderSavedMemos(activeMarket);
+}
+
+function applyCustomStockSearch() {
+  const m = dashboardData && dashboardData[activeMarket];
+  if (!m) return;
+  const rawQ = String(document.getElementById("sim-search-input")?.value || "").trim();
+  const manualPrice = Number(document.getElementById("sim-custom-price")?.value || 0);
+  if (!rawQ) {
+    alert("종목명 또는 티커(한국 6자리 숫자 / 미국 영문 티커)를 입력해 주세요.");
+    return;
+  }
+  const qLower = rawQ.toLowerCase();
+  const qUpper = rawQ.toUpperCase();
+  const pool = [...(m.watchlist || []), ...(m.catalog || [])];
+  const found =
+    pool.find((x) => String(x.symbol).toUpperCase() === qUpper) ||
+    pool.find((x) => String(x.name || "").toLowerCase() === qLower) ||
+    pool.find((x) => String(x.name || "").toLowerCase().includes(qLower) || String(x.symbol).toUpperCase().includes(qUpper));
+
+  if (found) {
+    const price = manualPrice > 0 ? manualPrice : Number(found.current_price || 0);
+    customOrderItem = { ...found, current_price: price, market: activeMarket };
+    const priceEl = document.getElementById("sim-custom-price");
+    if (priceEl) priceEl.value = price;
+    // 관심종목에 있는 종목이면 차트도 함께 전환
+    if ((m.watchlist || []).some((w) => w.symbol === found.symbol)) {
+      selectedSymbol = found.symbol;
+      renderMarket(activeMarket);
+    } else {
+      updateSimOrderBox(customOrderItem, m.currency || (activeMarket === "kr" ? "KRW" : "USD"));
+    }
+    return;
+  }
+
+  // 621개 카탈로그에 없는 임의 종목/ETF 직접 매매 지원
+  if (manualPrice <= 0) {
+    alert(`'${rawQ}' 종목은 자동 시세 목록(621종목) 외 종목입니다.\n오른쪽 [단가] 칸에 현재가를 입력하신 뒤 다시 [✅ 종목 적용]을 눌러 주세요!`);
+    document.getElementById("sim-custom-price")?.focus();
+    return;
+  }
+  const sym = activeMarket === "kr" ? qUpper.replace(/[^0-9A-Z]/g, "") || rawQ : qUpper.replace(/[^A-Z0-9.-]/g, "") || rawQ;
+  customOrderItem = {
+    symbol: sym,
+    name: rawQ,
+    current_price: manualPrice,
+    pivot_price: 0,
+    stop_loss_price: manualPrice * 0.93,
+    rs_rating: "-",
+    volume_ratio: 0,
+    grade: "CUSTOM",
+    market: activeMarket,
+  };
+  updateSimOrderBox(customOrderItem, m.currency || (activeMarket === "kr" ? "KRW" : "USD"));
 }
 
 function computeSimSummary(marketKey) {
@@ -575,8 +701,7 @@ function pushEquitySnapshot(marketKey) {
 function executeSimBuy() {
   const m = dashboardData && dashboardData[activeMarket];
   if (!m) return;
-  const wl = m.watchlist || [];
-  const item = wl.find((w) => w.symbol === selectedSymbol) || wl[0];
+  const item = getActiveOrderItem(activeMarket);
   if (!item) return;
 
   const cfg = SIM_CONFIG[activeMarket];
@@ -1297,13 +1422,20 @@ function renderMarket(marketKey) {
     wlTbody.querySelectorAll("tr.clickable-row").forEach((row) => {
       row.addEventListener("click", () => {
         selectedSymbol = row.dataset.symbol;
+        customOrderItem = null;
         renderMarket(activeMarket);
       });
     });
 
     const selectedItem = allSelectable.find((w) => w.symbol === selectedSymbol) || watchlist[0];
     renderStockChart(selectedItem, selectedItem.is_index ? "PT" : cur, stopRate);
-    if (!selectedItem.is_index) updateSimOrderBox(selectedItem, cur);
+    populateCatalogDatalist(marketKey);
+    renderSavedMemos(marketKey);
+    if (customOrderItem && customOrderItem.market === marketKey) {
+      updateSimOrderBox(customOrderItem, cur);
+    } else if (!selectedItem.is_index) {
+      updateSimOrderBox(selectedItem, cur);
+    }
   }
 
   // 6. 최근 매매 내역 (모의투자 거래 기록 연동)
@@ -2277,9 +2409,26 @@ if (simQtyInput) {
   simQtyInput.addEventListener("input", () => {
     const m = dashboardData && dashboardData[activeMarket];
     if (!m) return;
-    const wl = m.watchlist || [];
-    const item = wl.find((w) => w.symbol === selectedSymbol) || wl[0];
+    const item = getActiveOrderItem(activeMarket);
     updateSimOrderBox(item, m.currency || (activeMarket === "kr" ? "KRW" : "USD"));
+  });
+}
+
+const simSearchApplyBtn = document.getElementById("btn-sim-search-apply");
+if (simSearchApplyBtn) simSearchApplyBtn.addEventListener("click", applyCustomStockSearch);
+const simSearchInput = document.getElementById("sim-search-input");
+if (simSearchInput) {
+  simSearchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); applyCustomStockSearch(); }
+  });
+}
+
+const simMemoSaveBtn = document.getElementById("btn-sim-memo-save");
+if (simMemoSaveBtn) simMemoSaveBtn.addEventListener("click", saveStandaloneMemo);
+const simMemoInputEl = document.getElementById("sim-memo-input");
+if (simMemoInputEl) {
+  simMemoInputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); saveStandaloneMemo(); }
   });
 }
 
@@ -2288,8 +2437,7 @@ document.querySelectorAll(".sim-pct-btn").forEach((btn) => {
     const pct = Number(btn.dataset.pct || 0);
     const m = dashboardData && dashboardData[activeMarket];
     if (!m) return;
-    const wl = m.watchlist || [];
-    const item = wl.find((w) => w.symbol === selectedSymbol) || wl[0];
+    const item = getActiveOrderItem(activeMarket);
     if (!item) return;
     const price = Number(item.current_price || 0);
     if (price <= 0) return;

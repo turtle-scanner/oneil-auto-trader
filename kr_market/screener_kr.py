@@ -187,6 +187,7 @@ def run_kr_screener(
     cs_cfg = cfg["canslim"]
     risk_cfg = cfg["risk"]
     watchlist: List[Dict] = []
+    all_catalog: List[Dict] = []
     pinned_codes = ("005930", "000660")  # 삼성전자, SK하이닉스 하단 고정 표시
     pinned_map: Dict[str, Dict] = {}
 
@@ -235,6 +236,16 @@ def run_kr_screener(
             "grade": grade,
             "reason": sig.reason,
         }
+        all_catalog.append({
+            "symbol": code,
+            "name": name,
+            "current_price": sig.current_price,
+            "pivot_price": sig.pivot_price,
+            "stop_loss_price": stop_loss_price,
+            "rs_rating": rs,
+            "volume_ratio": sig.volume_ratio,
+            "grade": grade,
+        })
         if code in pinned_codes:
             pinned_map[code] = item_dict
         if grade != "WATCH" or rs >= cs_cfg["min_rs_rating"]:
@@ -275,6 +286,10 @@ def run_kr_screener(
 
     out_path = Path(cfg["universe"]["watchlist_file"])
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    all_catalog.sort(key=lambda x: x["rs_rating"], reverse=True)
+    (out_path.parent / "catalog_kr.json").write_text(
+        json.dumps(all_catalog, ensure_ascii=False), encoding="utf-8"
+    )
     out_path.write_text(
         json.dumps(
             {

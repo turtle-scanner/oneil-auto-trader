@@ -101,7 +101,14 @@ def update_market_dashboard(
     data = load_dashboard_data(path)
     data["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S KST")
     data["mode"] = mode
-    data[market_key.lower()] = payload
+    mk = market_key.lower()
+    cat_path = Path("kr_market/data/catalog_kr.json" if mk == "kr" else "us_market/data/catalog_us.json")
+    if cat_path.exists():
+        try:
+            payload["catalog"] = json.loads(cat_path.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    data[mk] = payload
     indices = _fetch_major_indices()
     if indices:
         data["indices"] = indices
