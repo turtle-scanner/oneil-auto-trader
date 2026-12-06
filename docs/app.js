@@ -1615,14 +1615,22 @@ function renderMarket(marketKey) {
     }
   }
 
-  // 6. 최근 매매 내역 (모의투자 거래 기록 연동)
+  // 6. 최근 매매 내역 (모의투자 거래 기록 연동 + 건별 총 금액 & 총 매수액 합계)
   const trTbody = document.getElementById("trades-tbody");
+  const trTotalBuyEl = document.getElementById("trades-total-buy");
   const trades = sim.trades || [];
+  const totalBuyAmt = trades
+    .filter((t) => t.side === "BUY")
+    .reduce((acc, t) => acc + Number(t.price || 0) * Number(t.qty || 0), 0);
+  if (trTotalBuyEl) {
+    trTotalBuyEl.textContent = `총 매수 금액: ${formatAccountMoney(totalBuyAmt, cur)}`;
+  }
   if (trades.length === 0) {
-    trTbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">최근 모의매매 내역이 없습니다.</td></tr>`;
+    trTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#9ca3af;">최근 모의매매 내역이 없습니다.</td></tr>`;
   } else {
     trTbody.innerHTML = trades.map((t) => {
       const r = Number(t.pnl_pct || 0);
+      const rowTotal = Number(t.price || 0) * Number(t.qty || 0);
       return `
         <tr>
           <td>${t.time}</td>
@@ -1630,6 +1638,7 @@ function renderMarket(marketKey) {
           <td><span class="badge ${t.side === "BUY" || t.side === "AUTO_TP" || t.side === "AUTO_MA50" ? "badge-green" : "badge-red"}">${t.side === "BUY" ? "매수" : t.side === "AUTO_SL" ? "🛑 자동손절" : t.side === "AUTO_TP" ? "💰 자동익절(+20%)" : t.side === "AUTO_MA50" ? "📏 50일선 청산" : "매도"}</span></td>
           <td>${t.qty}주</td>
           <td>${formatMoney(t.price, cur)}</td>
+          <td><strong>${formatAccountMoney(rowTotal, cur)}</strong></td>
           <td class="${pnlClass(r)}">${t.side === "BUY" ? "-" : `${r > 0 ? "+" : ""}${r.toFixed(2)}%`}</td>
         </tr>`;
     }).join("");
