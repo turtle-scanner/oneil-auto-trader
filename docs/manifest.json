@@ -1,0 +1,17 @@
+{
+  "name": "윌리엄 오닐 CAN SLIM 트레이더",
+  "short_name": "오닐 트레이더",
+  "description": "한국·미국 윌리엄 오닐 CAN SLIM 자동매매 & 50명 클라우드 모의투자 대시보드",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%230f172a'/><text x='96' y='128' font-size='108' text-anchor='middle'>📈</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

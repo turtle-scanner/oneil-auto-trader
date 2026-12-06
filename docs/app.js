@@ -1949,7 +1949,7 @@ function renderStockChart(item, currency, stopRate) {
     afterEvent(chart, args) {
       const ev = args.event;
       if (!ev) return;
-      if (ev.type === "mouseout") {
+      if (ev.type === "mouseout" || ev.type === "touchend") {
         if (chart._xhair) {
           chart._xhair = null;
           args.changed = true;

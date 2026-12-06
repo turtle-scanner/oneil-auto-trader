@@ -4,8 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="오닐 트레이더" />
+  <link rel="manifest" href="manifest.json" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
@@ -271,7 +275,7 @@
         <div class="card-header">
           <h2>🎯 CAN SLIM 관심종목 (RS & 피벗 돌파)</h2>
         </div>
-        <div id="top3-pick-bar" style="display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;"></div>
+        <div id="top3-pick-bar" class="top3-pick-bar" style="display:none;"></div>
         <div id="sector-ranking-bar" style="display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;padding:8px 10px;border-radius:10px;background:rgba(15,23,42,0.75);border:1px solid #1e293b;font-size:12px;"></div>
         <div class="table-wrap">
           <table>
@@ -350,6 +354,6 @@
   <script src="auth_hashes.js?v=1"></script>
   <script src="data/kr_all_stocks.js?v=1"></script>
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=37"></script>
+  <script src="app.js?v=38"></script>
 </body>
 </html>
