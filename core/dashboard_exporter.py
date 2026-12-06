@@ -70,12 +70,16 @@ def _fetch_major_indices() -> Dict[str, Any]:
                     prev = float(df["Close"].iloc[-2])
                     diff = cur - prev
                     pct = (diff / prev * 100.0) if prev > 0 else 0.0
+                    cur_vol = float(df["Volume"].iloc[-1])
+                    prev_vol = float(df["Volume"].iloc[-2])
+                    vol_pct = round((cur_vol - prev_vol) / prev_vol * 100.0, 1) if prev_vol > 0 else None
                     out[key] = {
                         "label": label,
                         "symbol": sym,
                         "close": round(cur, 2),
                         "change": round(diff, 2),
                         "pct": round(pct, 2),
+                        "vol_pct": vol_pct,
                         "date": str(df.index[-1])[:10],
                         "chart": build_bollinger_chart_data(df, days=150, is_index=True),
                     }

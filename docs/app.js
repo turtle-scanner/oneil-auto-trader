@@ -617,11 +617,21 @@ function renderMajorIndices() {
     const arrow = pct > 0 ? "▲" : pct < 0 ? "▼" : "■";
     const sign = pct > 0 ? "+" : "";
     const isSel = selectedSymbol === it.symbol;
+    const vp = it.vol_pct;
+    let volHtml = "";
+    if (vp !== null && vp !== undefined && Number.isFinite(Number(vp))) {
+      const vNum = Number(vp);
+      const vSign = vNum > 0 ? "+" : "";
+      const vCol = pct < 0 && vNum > 0 ? "#f87171" : pct > 0 && vNum > 0 ? "#4ade80" : "#94a3b8";
+      const vTag = pct < 0 && vNum > 0 ? " ⚠️분배" : "";
+      volHtml = `<div style="font-size:11px;font-weight:700;color:${vCol};margin-top:2px;">거래량 ${vSign}${vNum.toFixed(1)}%${vTag}</div>`;
+    }
     return `
       <div class="idx-card" data-idx-key="${it.key}" style="cursor:pointer;${isSel ? "border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf8;" : ""}" title="클릭하면 아래 캔들차트에 지수 그래프가 표시됩니다">
         <div class="idx-head"><span>${it.label}</span><span style="font-size:10px;color:#64748b;">📈 차트보기</span></div>
         <div class="idx-val">${Number(it.close || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
         <div class="idx-chg ${pnlClass(pct)}">${arrow} ${sign}${chg.toFixed(2)} (${sign}${pct.toFixed(2)}%)</div>
+        ${volHtml}
       </div>
     `;
   }).join("");

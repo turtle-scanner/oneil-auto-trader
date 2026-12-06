@@ -137,8 +137,14 @@ def evaluate_market_pulse(
     else:
         dist_days = int(recent["is_dist_day"].sum())
 
+    latest_pct = float(df["pct_chg"].iloc[-1]) if not pd.isna(df["pct_chg"].iloc[-1]) else 0.0
+
     if ftd_detected:
-        if dist_days <= 2:
+        if dist_days <= 2 and latest_pct <= -0.03:
+            status = "UPTREND_UNDER_PRESSURE"
+            allow_new_buys = True
+            summary = f"⚠️ 당일 지수 {latest_pct*100:.2f}% 급락 충격 (FTD {ftd_date} 이후 분배일 {dist_days}일) -> 경고(2단계) 격상, 추세 확인 대기"
+        elif dist_days <= 2:
             status = "CONFIRMED_UPTREND"
             allow_new_buys = True
             summary = f"FTD({ftd_date}) 상승 추세 전환 확인 (FTD 이후 분배일 {dist_days}일, 50일선 {'위' if above_ma50 else '아래'}) -> 피벗 돌파 분할 매수 허용"

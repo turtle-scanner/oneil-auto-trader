@@ -11,7 +11,7 @@ window.ONEIL_DASHBOARD_DATA = {
     "total_pnl": 0,
     "total_pnl_pct": 0.0,
     "market_pulse": {
-      "status": "CONFIRMED_UPTREND",
+      "status": "UPTREND_UNDER_PRESSURE",
       "allow_new_buys": true,
       "distribution_days": 1,
       "above_ma50": false,
@@ -23,7 +23,7 @@ window.ONEIL_DASHBOARD_DATA = {
       "ftd_date": "2026-11-27",
       "rally_day_count": 9,
       "ftd_summary": "🟢 FTD 발생 (2026-11-27, 반등 9일차) — 상승장 전환 신호!",
-      "summary": "FTD(2026-11-27) 상승 추세 전환 확인 (FTD 이후 분배일 1일, 50일선 아래) -> 피벗 돌파 분할 매수 허용"
+      "summary": "⚠️ 당일 지수 -5.01% 급락 충격 (FTD 2026-11-27 이후 분배일 1일) -> 경고(2단계) 격상, 추세 확인 대기"
     },
     "holdings": [],
     "watchlist": [
@@ -52434,6 +52434,7 @@ window.ONEIL_DASHBOARD_DATA = {
       "close": 5241.55,
       "change": -276.72,
       "pct": -5.01,
+      "vol_pct": -6.7,
       "date": "2026-12-04",
       "chart": {
         "dates": [
@@ -54453,6 +54454,7 @@ window.ONEIL_DASHBOARD_DATA = {
       "close": 711.39,
       "change": -44.74,
       "pct": -5.92,
+      "vol_pct": 6.5,
       "date": "2026-12-04",
       "chart": {
         "dates": [
@@ -56472,6 +56474,7 @@ window.ONEIL_DASHBOARD_DATA = {
       "close": 24186.78,
       "change": -586.24,
       "pct": -2.37,
+      "vol_pct": -21.1,
       "date": "2026-12-04",
       "chart": {
         "dates": [
@@ -58491,6 +58494,7 @@ window.ONEIL_DASHBOARD_DATA = {
       "close": 7297.07,
       "change": -108.91,
       "pct": -1.47,
+      "vol_pct": -9.1,
       "date": "2026-12-04",
       "chart": {
         "dates": [
