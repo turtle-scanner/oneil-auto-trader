@@ -196,6 +196,11 @@ async function savePortfolioToCloud() {
     const krPct = Math.round(krSum.totalPnlPct * 100) / 100;
     const usPct = Math.round(usSum.totalPnlPct * 100) / 100;
     const avgPct = Math.round(((krPct + usPct) / 2) * 100) / 100;
+    const kstParts = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "Asia/Seoul",
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false,
+    }).format(new Date());
     await fbDb.collection("oneil_portfolios").doc(currentUser.id).set({
       id: currentUser.id,
       name: currentUser.name || currentUser.id,
@@ -205,7 +210,7 @@ async function savePortfolioToCloud() {
       us_pnl_pct: usPct,
       avg_pnl_pct: avgPct,
       state: simState,
-      updated_at: new Date().toISOString().slice(0, 16).replace("T", " "),
+      updated_at: `${kstParts} KST`,
     }, { merge: true });
     const sb = document.getElementById("cloud-sync-badge");
     if (sb) sb.textContent = "☁️ 클라우드 동기화 완료";
