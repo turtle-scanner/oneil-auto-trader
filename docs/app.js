@@ -1850,6 +1850,10 @@ function renderEquityChart(history, currency) {
   const labels = history.map((h) => h.date);
   const rawValues = history.map((h) => Number(h.equity || 0));
   const values = isKRW ? rawValues.map((v) => Math.round((v / 10000) * 10) / 10) : rawValues;
+  const minVal = values.length ? Math.min(...values) : (isKRW ? 1000 : 10000);
+  const maxVal = values.length ? Math.max(...values) : (isKRW ? 1000 : 10000);
+  const yMinKRW = Math.floor((minVal - 20) / 10) * 10;
+  const yMaxKRW = Math.ceil((maxVal + 20) / 10) * 10;
 
   equityChart = new Chart(ctx, {
     type: "line",
@@ -1886,13 +1890,16 @@ function renderEquityChart(history, currency) {
       scales: {
         x: { ticks: { color: "#9ca3af" }, grid: { color: "#1f2937" } },
         y: {
+          min: isKRW ? yMinKRW : undefined,
+          max: isKRW ? yMaxKRW : undefined,
           ticks: {
             color: "#9ca3af",
+            stepSize: isKRW ? 10 : undefined,
             callback(v) {
               const n = Number(v);
               if (!Number.isFinite(n)) return "";
               return isKRW
-                ? `${n.toLocaleString("ko-KR", { maximumFractionDigits: 1 })}만원`
+                ? `${Math.round(n).toLocaleString("ko-KR")}만원`
                 : `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
             },
           },
