@@ -170,11 +170,13 @@
       </div>
       <!-- 🚦 선택 종목 CAN SLIM 7대 자동 신호등 -->
       <div id="sim-canslim-lights" class="canslim-lights"></div>
-      <!-- 🔍 종목명 / 티커(숫자·알파벳) 직접 검색 주문 바 -->
-      <div class="sim-memo-row" style="margin-bottom:10px;flex-wrap:wrap;">
+      <!-- 🔍 종목명 / 티커(숫자·알파벳) 직접 검색 주문 바 (코스피·코스닥 전종목 + 미국 530+종목) -->
+      <div class="sim-memo-row" style="margin-bottom:10px;flex-wrap:wrap;position:relative;">
         <span style="font-size:12px;color:#38bdf8;font-weight:800;white-space:nowrap;">🔍 종목 직접 검색:</span>
-        <input id="sim-search-input" list="sim-catalog-datalist" type="text" class="sim-memo-input" style="max-width:260px;" placeholder="종목명 또는 티커 (예: 현대차, 005380 / AAPL)" />
-        <datalist id="sim-catalog-datalist"></datalist>
+        <div style="position:relative;flex:1;min-width:210px;max-width:290px;">
+          <input id="sim-search-input" type="text" class="sim-memo-input" style="width:100%;" placeholder="종목명 또는 티커 (코스피·코스닥 전종목 / 미국 티커)" autocomplete="off" />
+          <div id="sim-search-suggest" style="display:none;position:absolute;left:0;right:0;top:100%;margin-top:3px;z-index:50;background:#0f172a;border:1px solid #38bdf8;border-radius:8px;max-height:240px;overflow-y:auto;box-shadow:0 12px 30px rgba(0,0,0,0.65);"></div>
+        </div>
         <input id="sim-custom-price" type="number" step="any" min="0" class="sim-memo-input" style="max-width:130px;" placeholder="단가 (자동/직접)" title="목록에 없는 종목은 현재가를 직접 입력하세요" />
         <button id="btn-sim-search-apply" type="button" class="btn-sim-reset" style="border-color:#38bdf8;color:#7dd3fc;padding:7px 12px;">✅ 종목 적용</button>
       </div>
@@ -346,7 +348,8 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="auth_hashes.js?v=1"></script>
+  <script src="data/kr_all_stocks.js?v=1"></script>
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=36"></script>
+  <script src="app.js?v=37"></script>
 </body>
 </html>

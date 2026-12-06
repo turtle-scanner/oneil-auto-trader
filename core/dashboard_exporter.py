@@ -90,6 +90,45 @@ def _fetch_major_indices() -> Dict[str, Any]:
     return out
 
 
+def _fetch_all_kr_stocks_naver() -> list:
+    """네이버 금융 API에서 코스피 + 코스닥 전 종목(주식·ETF) 코드·종목명·현재가를 고속 수집합니다."""
+    import urllib.request
+    rows = []
+    seen = set()
+    headers = {"User-Agent": "Mozilla/5.0"}
+    for market in ("KOSPI", "KOSDAQ"):
+        page = 1
+        while page <= 40:
+            try:
+                url = f"https://m.stock.naver.com/api/stocks/marketValue/{market}?page={page}&pageSize=100"
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=8) as r:
+                    obj = json.loads(r.read().decode("utf-8"))
+                stocks = obj.get("stocks") or []
+                if not stocks:
+                    break
+                for s in stocks:
+                    code = str(s.get("itemCode") or "").strip()
+                    name = str(s.get("stockName") or "").strip()
+                    raw_p = str(s.get("closePrice") or "0").replace(",", "").strip()
+                    if not code or not name or code in seen:
+                        continue
+                    try:
+                        price = int(float(raw_p))
+                    except Exception:
+                        price = 0
+                    if price > 0:
+                        seen.add(code)
+                        rows.append([code, name, price, market])
+                total = int(obj.get("totalCount") or 0)
+                if page * 100 >= total:
+                    break
+                page += 1
+            except Exception:
+                break
+    return rows
+
+
 def update_market_dashboard(
     market_key: str,
     payload: Dict[str, Any],
@@ -119,4 +158,12 @@ def update_market_dashboard(
         f"window.ONEIL_DASHBOARD_DATA = {json.dumps(data, ensure_ascii=False, indent=2)};\n",
         encoding="utf-8",
     )
+    if mk == "kr":
+        kr_all = _fetch_all_kr_stocks_naver()
+        if kr_all:
+            kr_all_js = path.parent / "kr_all_stocks.js"
+            kr_all_js.write_text(
+                f"window.ONEIL_KR_ALL_STOCKS = {json.dumps(kr_all, ensure_ascii=False)};\n",
+                encoding="utf-8",
+            )
     return path

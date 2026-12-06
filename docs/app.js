@@ -503,6 +503,34 @@ function runAutoStopLoss(marketKey) {
   }
 }
 
+let krAllMapCache = null;
+function getKrAllStocks() {
+  const raw = window.ONEIL_KR_ALL_STOCKS;
+  if (!Array.isArray(raw)) return [];
+  if (!krAllMapCache) {
+    krAllMapCache = raw.map((r) => ({
+      symbol: String(r[0]),
+      name: String(r[1]),
+      current_price: Number(r[2] || 0),
+      pivot_price: 0,
+      stop_loss_price: Math.round(Number(r[2] || 0) * 0.93),
+      rs_rating: "-",
+      volume_ratio: 0,
+      grade: String(r[3] || "KRX"),
+    }));
+  }
+  return krAllMapCache;
+}
+
+function getFullMarketPool(marketKey) {
+  const m = dashboardData && dashboardData[marketKey];
+  const base = [...((m && m.watchlist) || []), ...((m && m.catalog) || [])];
+  if (marketKey !== "kr") return base;
+  const seen = new Set(base.map((x) => x.symbol));
+  const extra = getKrAllStocks().filter((x) => !seen.has(x.symbol));
+  return [...base, ...extra];
+}
+
 function getLatestPriceForSymbol(marketKey, sym, fallback) {
   const m = dashboardData && dashboardData[marketKey];
   const wl = (m && m.watchlist) || [];
@@ -511,6 +539,10 @@ function getLatestPriceForSymbol(marketKey, sym, fallback) {
   const cat = (m && m.catalog) || [];
   const foundCat = cat.find((w) => w.symbol === sym);
   if (foundCat && Number(foundCat.current_price || 0) > 0) return Number(foundCat.current_price);
+  if (marketKey === "kr") {
+    const foundKr = getKrAllStocks().find((w) => w.symbol === sym);
+    if (foundKr && foundKr.current_price > 0) return foundKr.current_price;
+  }
   return Number(fallback || 0);
 }
 
@@ -523,21 +555,51 @@ function getActiveOrderItem(marketKey) {
 }
 
 function populateCatalogDatalist(marketKey) {
-  const dl = document.getElementById("sim-catalog-datalist");
-  if (!dl || !dashboardData || !dashboardData[marketKey]) return;
-  const m = dashboardData[marketKey];
-  const seen = new Set();
-  const merged = [...(m.watchlist || []), ...(m.catalog || [])];
-  const opts = [];
-  merged.forEach((it) => {
-    if (!it || !it.symbol || seen.has(it.symbol)) return;
-    seen.add(it.symbol);
-    opts.push(`<option value="${it.symbol}">${it.name || it.symbol} (${it.symbol})</option>`);
-    if (it.name && it.name !== it.symbol) {
-      opts.push(`<option value="${it.name}">${it.name} (${it.symbol})</option>`);
+  const box = document.getElementById("sim-search-suggest");
+  if (box) box.style.display = "none";
+}
+
+function renderSearchSuggestions(query) {
+  const box = document.getElementById("sim-search-suggest");
+  if (!box) return;
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  const pool = getFullMarketPool(activeMarket);
+  const cur = (dashboardData && dashboardData[activeMarket] && dashboardData[activeMarket].currency) || (activeMarket === "kr" ? "KRW" : "USD");
+  const hits = [];
+  for (let i = 0; i < pool.length && hits.length < 12; i++) {
+    const x = pool[i];
+    if (String(x.symbol).toLowerCase().includes(q) || String(x.name || "").toLowerCase().includes(q)) {
+      hits.push(x);
     }
+  }
+  if (hits.length === 0) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    return;
+  }
+  box.style.display = "block";
+  box.innerHTML = hits.map((it) =>
+    `<div class="sim-sug-item" data-sym="${it.symbol}" style="padding:7px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;font-size:12px;">` +
+    `<span><strong style="color:#f8fafc;">${it.name}</strong> <span style="color:#94a3b8;">(${it.symbol})</span></span>` +
+    `<span style="color:#38bdf8;font-weight:800;">${formatMoney(it.current_price, cur)}</span></div>`
+  ).join("");
+  box.querySelectorAll(".sim-sug-item").forEach((el) => {
+    el.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      const sym = el.dataset.sym;
+      const inp = document.getElementById("sim-search-input");
+      if (inp) inp.value = sym;
+      const priceEl = document.getElementById("sim-custom-price");
+      if (priceEl) priceEl.value = "";
+      box.style.display = "none";
+      applyCustomStockSearch();
+    });
   });
-  dl.innerHTML = opts.join("");
 }
 
 function renderSavedMemos(marketKey) {
@@ -592,7 +654,7 @@ function applyCustomStockSearch() {
   }
   const qLower = rawQ.toLowerCase();
   const qUpper = rawQ.toUpperCase();
-  const pool = [...(m.watchlist || []), ...(m.catalog || [])];
+  const pool = getFullMarketPool(activeMarket);
   const found =
     pool.find((x) => String(x.symbol).toUpperCase() === qUpper) ||
     pool.find((x) => String(x.name || "").toLowerCase() === qLower) ||
@@ -2418,8 +2480,20 @@ const simSearchApplyBtn = document.getElementById("btn-sim-search-apply");
 if (simSearchApplyBtn) simSearchApplyBtn.addEventListener("click", applyCustomStockSearch);
 const simSearchInput = document.getElementById("sim-search-input");
 if (simSearchInput) {
+  simSearchInput.addEventListener("input", () => renderSearchSuggestions(simSearchInput.value));
+  simSearchInput.addEventListener("blur", () => {
+    setTimeout(() => {
+      const box = document.getElementById("sim-search-suggest");
+      if (box) box.style.display = "none";
+    }, 150);
+  });
   simSearchInput.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { e.preventDefault(); applyCustomStockSearch(); }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const box = document.getElementById("sim-search-suggest");
+      if (box) box.style.display = "none";
+      applyCustomStockSearch();
+    }
   });
 }
 
