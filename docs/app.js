@@ -406,6 +406,87 @@ function getSpendableCash(marketKey) {
   return Math.max(0, sim.cash - reserve);
 }
 
+// === 🔊 매수 · 매도 체결 효과음 (Web Audio API · PC/스마트폰 무료 내장) ===
+function playTradeSound(kind) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const notes =
+      kind === "BUY" ? [523.25, 659.25, 783.99] :          // 경쾌한 상승 체결음 (도-미-솔)
+      kind === "SELL_WIN" ? [659.25, 783.99, 1046.5] :     // 밝은 익절음 (미-솔-높은도)
+      kind === "SELL_LOSS" ? [440.0, 329.63] :             // 차분한 손절 알림음 (라-미)
+      [587.33, 493.88];                                     // 일반 매도 체결음 (레-시)
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = kind === "SELL_LOSS" ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.085 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.085 + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.085);
+      osc.stop(now + idx * 0.085 + 0.24);
+    });
+  } catch (e) {}
+}
+
+// === 🕒 실제 주식시장 운영시간 & 주말·공휴일 매매 제한 ===
+const KR_HOLIDAYS = new Set([
+  "2026-01-01","2026-02-16","2026-02-17","2026-02-18","2026-03-02","2026-05-01","2026-05-05","2026-05-25",
+  "2026-06-06","2026-08-17","2026-09-24","2026-09-25","2026-10-05","2026-10-09","2026-12-25","2026-12-31",
+  "2027-01-01","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-03-01","2027-05-05","2027-05-13",
+  "2027-06-06","2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-04","2027-10-11","2027-12-25","2027-12-31",
+]);
+const US_HOLIDAYS = new Set([
+  "2026-01-01","2026-01-19","2026-02-16","2026-04-03","2026-05-25","2026-06-19","2026-07-03","2026-09-07","2026-11-26","2026-12-25",
+  "2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-11-25","2027-12-24",
+]);
+
+function getTimeInZone(timeZone) {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric", month: "2-digit", day: "2-digit",
+    weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false,
+  }).formatToParts(now);
+  const map = {};
+  parts.forEach((p) => { map[p.type] = p.value; });
+  const dateStr = `${map.year}-${map.month}-${map.day}`;
+  const mins = Number(map.hour) * 60 + Number(map.minute);
+  return { dateStr, weekday: map.weekday, mins };
+}
+
+function isMarketOpenNow(marketKey) {
+  if (marketKey === "kr") {
+    const t = getTimeInZone("Asia/Seoul");
+    if (t.weekday === "Sat" || t.weekday === "Sun") {
+      return { open: false, reason: "주말 휴장 (한국장 운영: 평일 08:00 ~ 20:00 KST)" };
+    }
+    if (KR_HOLIDAYS.has(t.dateStr)) {
+      return { open: false, reason: `한국 증시 공휴일 휴장 (${t.dateStr})` };
+    }
+    if (t.mins < 8 * 60 || t.mins >= 20 * 60) {
+      return { open: false, reason: "한국장 장 마감 (운영시간: 평일 08:00 ~ 20:00 KST)" };
+    }
+    return { open: true, reason: "한국장 개장 중" };
+  }
+  const t = getTimeInZone("America/New_York");
+  if (t.weekday === "Sat" || t.weekday === "Sun") {
+    return { open: false, reason: "주말 휴장 (미국 정규장: 평일 09:30 ~ 16:00 미 동부시간)" };
+  }
+  if (US_HOLIDAYS.has(t.dateStr)) {
+    return { open: false, reason: `미국 증시 공휴일 휴장 (${t.dateStr})` };
+  }
+  if (t.mins < 9 * 60 + 30 || t.mins >= 16 * 60) {
+    return { open: false, reason: "미국 정규장 장 마감 (한국시간 23:30 ~ 06:00 / 서머타임 22:30 ~ 05:00)" };
+  }
+  return { open: true, reason: "미국 정규장 개장 중" };
+}
+
 function saveSimState() {
   try { localStorage.setItem(getSimStoreKey(), JSON.stringify(simState)); } catch (e) {}
   savePortfolioToCloud().then(() => renderLeaderboard());
@@ -477,6 +558,7 @@ function runAutoStopLoss(marketKey) {
         pnl_pct: realPct,
       });
       if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
+      playTradeSound(sideCode === "AUTO_SL" ? "SELL_LOSS" : "SELL_WIN");
       triggered = true;
     };
 
@@ -761,6 +843,12 @@ function pushEquitySnapshot(marketKey) {
 }
 
 function executeSimBuy() {
+  const mkt = isMarketOpenNow(activeMarket);
+  if (!mkt.open) {
+    playTradeSound("SELL_LOSS");
+    alert(`⏸️ 현재는 매수할 수 없는 시간입니다!\n\n사유: ${mkt.reason}\n\n실제 주식시장 개장 시간에만 매수·매도가 가능합니다.`);
+    return;
+  }
   const m = dashboardData && dashboardData[activeMarket];
   if (!m) return;
   const item = getActiveOrderItem(activeMarket);
@@ -813,6 +901,18 @@ function executeSimBuy() {
     return;
   }
 
+  // 🛒 최종 매수 확인 팝업 (오주문·스마트폰 오터치 방지)
+  const stopPreview = formatMoney(price * 0.93, cur);
+  if (!confirm(
+    `🛒 정말 매수할까요?\n\n` +
+    `• 종목: ${item.name || item.symbol} (${item.symbol})\n` +
+    `• 수량: ${qty}주 × 단가 ${formatMoney(price, cur)}\n` +
+    `• 총 체결금액 (수수료 포함): ${formatMoney(totalCost, cur)}\n` +
+    `• 자동 손절 기준 (-7%): ${stopPreview}`
+  )) {
+    return;
+  }
+
   st.cash -= totalCost;
   st.totalFeeTax += fee;
   const prev = st.holdings[item.symbol];
@@ -852,10 +952,17 @@ function executeSimBuy() {
 
   pushEquitySnapshot(activeMarket);
   saveSimState();
+  playTradeSound("BUY");
   renderMarket(activeMarket);
 }
 
 function executeSimSell(sym, ratio) {
+  const mkt = isMarketOpenNow(activeMarket);
+  if (!mkt.open) {
+    playTradeSound("SELL_LOSS");
+    alert(`⏸️ 현재는 매도할 수 없는 시간입니다!\n\n사유: ${mkt.reason}\n\n실제 주식시장 개장 시간에만 매수·매도가 가능합니다.`);
+    return;
+  }
   const st = simState[activeMarket];
   const cfg = SIM_CONFIG[activeMarket];
   const h = st.holdings[sym];
@@ -891,6 +998,7 @@ function executeSimSell(sym, ratio) {
 
   pushEquitySnapshot(activeMarket);
   saveSimState();
+  playTradeSound(pnlPct > 0 ? "SELL_WIN" : pnlPct < 0 ? "SELL_LOSS" : "SELL");
   renderMarket(activeMarket);
 }
 
@@ -901,6 +1009,13 @@ function updateSimOrderBox(item, cur) {
   const badgeEl = document.getElementById("sim-tax-badge");
   const sumEl = document.getElementById("sim-tax-summary");
   const resetBtn = document.getElementById("btn-sim-reset");
+  const buyBtn = document.getElementById("btn-sim-buy");
+  if (buyBtn) {
+    const mkt = isMarketOpenNow(activeMarket);
+    buyBtn.textContent = mkt.open ? "🟢 모의 매수" : "⏸️ 장 마감 (매수 불가)";
+    buyBtn.style.opacity = mkt.open ? "1" : "0.65";
+    buyBtn.title = mkt.reason;
+  }
   if (!stockEl || !estEl || !qtyEl) return;
 
   const cfg = SIM_CONFIG[activeMarket];
