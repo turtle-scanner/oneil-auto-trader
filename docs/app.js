@@ -265,6 +265,14 @@ async function renderLeaderboard() {
       const krEq = d.kr_equity != null ? Number(d.kr_equity) : Math.round(10000000 * (1 + Number(d.kr_pnl_pct || 0) / 100));
       const usEq = d.us_equity != null ? Number(d.us_equity) : Math.round(10000 * (1 + Number(d.us_pnl_pct || 0) / 100) * 100) / 100;
       const dispName = d.name && !String(d.name).includes(d.id) ? `${d.name} <span style="color:#9ca3af;">(${d.id})</span>` : `${d.name || d.id}`;
+      const rawUpd = String(d.updated_at || "");
+      let dispUpd = rawUpd || "-";
+      if (rawUpd && !rawUpd.includes("KST") && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(rawUpd)) {
+        try {
+          const dt = new Date(rawUpd.replace(" ", "T") + ":00Z");
+          dispUpd = `${new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(dt)} KST`;
+        } catch (e) {}
+      }
       rows.push(`
         <tr style="${isMe ? "background:rgba(56,189,248,0.14);" : ""}">
           <td><strong>${medal}</strong></td>
@@ -274,7 +282,7 @@ async function renderLeaderboard() {
           <td>${fmtP(d.kr_pnl_pct)}</td>
           <td>${fmtP(d.us_pnl_pct)}</td>
           <td>${fmtP(d.avg_pnl_pct)}</td>
-          <td style="color:#94a3b8;font-size:11.5px;">${d.updated_at || "-"}</td>
+          <td style="color:#94a3b8;font-size:11.5px;white-space:nowrap;">${dispUpd}</td>
         </tr>`);
       rank += 1;
     });
