@@ -622,6 +622,61 @@ function renderMarket(marketKey) {
   }
   document.getElementById("pulse-summary").textContent = mp.summary || "-";
 
+  // IBD 스타일 5단계 강세/약세장 & 권장 투자비중 게이지 렌더링
+  const expEl = document.getElementById("exposure-meter");
+  if (expEl) {
+    const dDays = Number(mp.distribution_days || 0);
+    const above50 = Boolean(mp.above_ma50);
+    const above200 = Boolean(mp.above_ma200);
+    let level = 1; // 1:약세(0~20%), 2:압박(20~40%), 3:초기강세(40~60%), 4:강세(60~80%), 5:초강세(80~100%)
+    if (mp.status === "MARKET_IN_CORRECTION" || dDays >= 5) {
+      level = 1;
+    } else if (mp.status === "UPTREND_UNDER_PRESSURE" || dDays >= 3) {
+      level = 2;
+    } else if (mp.status === "CONFIRMED_UPTREND") {
+      if (!above50) level = 3;
+      else if (dDays === 0 && above200) level = 5;
+      else level = 4;
+    }
+    const meta = [
+      null,
+      { title: "🔴 1단계 · 약세/조정장", ratio: "권장 주식 비중: 0 ~ 20%", sub: "신규 매수 중단 · 현금 80~100% 방어", color: "#f87171" },
+      { title: "🟡 2단계 · 추세 압박 (경계)", ratio: "권장 주식 비중: 20 ~ 40%", sub: "약한 종목 정리 · 소액 선별 대응", color: "#fbbf24" },
+      { title: "🟢 3단계 · FTD 초기 강세장", ratio: "권장 주식 비중: 40 ~ 60%", sub: "50일선 회복 과정 · 분할 진입 구간", color: "#a3e635" },
+      { title: "🟢 4단계 · 확인된 강세장", ratio: "권장 주식 비중: 60 ~ 80%", sub: "주도주 피벗 돌파 적극 운용", color: "#4ade80" },
+      { title: "🚀 5단계 · 강력 강세장", ratio: "권장 주식 비중: 80 ~ 100%", sub: "분배일 0 · 50/200일선 위 최강 상승장", color: "#22c55e" },
+    ][level];
+
+    // 5칸 사선 계단형 SVG (이미지 그대로 재현)
+    const bars = [
+      { pts: "2,42 35,42 35,34 2,38", fill: "#d9534f", cx: 18, ty: 31 },
+      { pts: "40,42 73,42 73,29 40,33", fill: "#f2cf3d", cx: 56, ty: 26 },
+      { pts: "78,42 111,42 111,23 78,28", fill: "#b8d474", cx: 94, ty: 20 },
+      { pts: "116,42 149,42 149,17 116,22", fill: "#6ab04c", cx: 132, ty: 14 },
+      { pts: "154,42 187,42 187,11 154,16", fill: "#229944", cx: 170, ty: 8 },
+    ];
+    const ptr = bars[level - 1];
+    const svgBars = bars.map((b, idx) =>
+      `<polygon points="${b.pts}" fill="${b.fill}" opacity="${idx + 1 === level ? "1" : "0.42"}" />`
+    ).join("");
+    const pointer = `<polygon points="${ptr.cx - 6},${ptr.ty - 9} ${ptr.cx + 6},${ptr.ty - 9} ${ptr.cx},${ptr.ty}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2" />`;
+
+    expEl.innerHTML = `
+      <div class="exp-gauge-wrap">
+        <svg width="190" height="44" viewBox="0 0 190 44" aria-label="강세/약세 5단계 게이지">
+          ${svgBars}
+          ${pointer}
+        </svg>
+        <div class="exp-scale-labels"><span>약세 (0%)</span><span>중립</span><span>강세 (100%)</span></div>
+      </div>
+      <div class="exp-info">
+        <div class="exp-stage-title" style="color:${meta.color};">${meta.title}</div>
+        <div class="exp-ratio">${meta.ratio}</div>
+        <div class="exp-sub">${meta.sub}</div>
+      </div>
+    `;
+  }
+
   // 분배일 5일+ 조정장 자동 경고 배너 표시
   const alertBanner = document.getElementById("dist-alert-banner");
   if (alertBanner) {

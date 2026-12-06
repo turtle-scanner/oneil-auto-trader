@@ -542,3 +542,30 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
   vertical-align: middle;
   white-space: nowrap;
 }
+
+/* === IBD 5단계 강세/약세장 & 권장 투자비중 사선 계단형 게이지 === */
+.exposure-meter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+.exp-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.exp-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 190px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #94a3b8;
+}
+.exp-info { flex: 1; min-width: 150px; }
+.exp-stage-title { font-size: 14px; font-weight: 900; margin-bottom: 2px; }
+.exp-ratio { font-size: 12px; color: #cbd5e1; font-weight: 700; }
+.exp-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body class="kr-color-mode">
@@ -77,6 +77,8 @@
           <span id="pulse-badge" class="badge">-</span>
         </div>
         <div class="pulse-body">
+          <!-- IBD 스타일 5단계 강세/약세장 & 권장 투자비중 게이지 -->
+          <div id="exposure-meter" class="exposure-meter"></div>
           <div class="pulse-metric">
             <span>최근 25일 분배일(Distribution Day)</span>
             <strong id="pulse-dist-days">0일</strong>
@@ -252,6 +254,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
