@@ -44938,5 +44938,39 @@ window.ONEIL_DASHBOARD_DATA = {
     ],
     "equity_history": [],
     "recent_trades": []
+  },
+  "indices": {
+    "kospi": {
+      "label": "🇰🇷 코스피",
+      "symbol": "^KS11",
+      "close": 5241.55,
+      "change": -276.72,
+      "pct": -5.01,
+      "date": "2026-12-04"
+    },
+    "kosdaq": {
+      "label": "🇰🇷 코스닥",
+      "symbol": "^KQ11",
+      "close": 711.39,
+      "change": -44.74,
+      "pct": -5.92,
+      "date": "2026-12-04"
+    },
+    "nasdaq": {
+      "label": "🇺🇸 나스닥",
+      "symbol": "^IXIC",
+      "close": 24186.78,
+      "change": -586.24,
+      "pct": -2.37,
+      "date": "2026-12-04"
+    },
+    "sp500": {
+      "label": "🇺🇸 S&P 500",
+      "symbol": "^GSPC",
+      "close": 7297.07,
+      "change": -108.91,
+      "pct": -1.47,
+      "date": "2026-12-04"
+    }
   }
 };

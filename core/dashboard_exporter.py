@@ -49,6 +49,41 @@ def _empty_market_payload(market: str, currency: str) -> Dict[str, Any]:
     }
 
 
+def _fetch_major_indices() -> Dict[str, Any]:
+    """코스피 · 코스닥 · 나스닥 · S&P 500 4대 지수의 최신 종가 및 전일대비 등락률을 수집합니다."""
+    import yfinance as yf
+    specs = [
+        ("kospi", "🇰🇷 코스피", "^KS11"),
+        ("kosdaq", "🇰🇷 코스닥", "^KQ11"),
+        ("nasdaq", "🇺🇸 나스닥", "^IXIC"),
+        ("sp500", "🇺🇸 S&P 500", "^GSPC"),
+    ]
+    out: Dict[str, Any] = {}
+    try:
+        raw = yf.download([s[2] for s in specs], period="7d", group_by="ticker", progress=False, auto_adjust=True)
+        for key, label, sym in specs:
+            try:
+                df = raw[sym]["Close"].dropna()
+                if len(df) >= 2:
+                    cur = float(df.iloc[-1])
+                    prev = float(df.iloc[-2])
+                    diff = cur - prev
+                    pct = (diff / prev * 100.0) if prev > 0 else 0.0
+                    out[key] = {
+                        "label": label,
+                        "symbol": sym,
+                        "close": round(cur, 2),
+                        "change": round(diff, 2),
+                        "pct": round(pct, 2),
+                        "date": str(df.index[-1])[:10],
+                    }
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return out
+
+
 def update_market_dashboard(
     market_key: str,
     payload: Dict[str, Any],
@@ -61,6 +96,9 @@ def update_market_dashboard(
     data["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S KST")
     data["mode"] = mode
     data[market_key.lower()] = payload
+    indices = _fetch_major_indices()
+    if indices:
+        data["indices"] = indices
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     # 로컬에서 docs/index.html을 더블클릭(file://)으로 열 때도 CORS 없이 바로 보이도록 JS 파일 동시 생성
     js_path = path.with_suffix(".js")

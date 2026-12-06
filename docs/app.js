@@ -564,8 +564,35 @@ function pnlClass(pct) {
   return "";
 }
 
+function renderMajorIndices() {
+  const bar = document.getElementById("major-indices-bar");
+  if (!bar) return;
+  const idxMap = (dashboardData && dashboardData.indices) || {};
+  const order = ["kospi", "kosdaq", "nasdaq", "sp500"];
+  const items = order.map((k) => idxMap[k]).filter(Boolean);
+  if (items.length === 0) {
+    bar.style.display = "none";
+    return;
+  }
+  bar.style.display = "grid";
+  bar.innerHTML = items.map((it) => {
+    const pct = Number(it.pct || 0);
+    const chg = Number(it.change || 0);
+    const arrow = pct > 0 ? "▲" : pct < 0 ? "▼" : "■";
+    const sign = pct > 0 ? "+" : "";
+    return `
+      <div class="idx-card">
+        <div class="idx-head"><span>${it.label}</span><span style="font-size:10px;color:#64748b;">${it.date || ""}</span></div>
+        <div class="idx-val">${Number(it.close || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+        <div class="idx-chg ${pnlClass(pct)}">${arrow} ${sign}${chg.toFixed(2)} (${sign}${pct.toFixed(2)}%)</div>
+      </div>
+    `;
+  }).join("");
+}
+
 function renderMarket(marketKey) {
   if (!dashboardData || !dashboardData[marketKey]) return;
+  renderMajorIndices();
   const m = dashboardData[marketKey];
   const cur = m.currency || (marketKey === "kr" ? "KRW" : "USD");
 

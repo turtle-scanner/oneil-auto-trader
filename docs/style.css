@@ -569,3 +569,26 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
 .exp-stage-title { font-size: 14px; font-weight: 900; margin-bottom: 2px; }
 .exp-ratio { font-size: 12px; color: #cbd5e1; font-weight: 700; }
 .exp-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+/* === 주요 4대 지수 현황 바 (코스피 · 코스닥 · 나스닥 · S&P 500) === */
+.indices-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .indices-bar { grid-template-columns: repeat(2, 1fr); }
+}
+.idx-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.idx-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #94a3b8; font-weight: 800; }
+.idx-val { font-size: 16px; font-weight: 900; color: #f8fafc; font-variant-numeric: tabular-nums; }
+.idx-chg { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
