@@ -1500,16 +1500,23 @@ function renderStockChart(item, currency, stopRate) {
           labels: { color: "#d1d5db", boxWidth: 14, font: { size: 11 } },
         },
         tooltip: {
+          displayColors: false,
+          padding: 8,
+          filter: () => false,
           callbacks: {
             beforeBody(items) {
-              if (!hasOHLC || !items.length) return [];
+              if (!items.length) return [];
               const idx = items[0].dataIndex;
+              if (!hasOHLC) {
+                const cl = c.close[idx];
+                return cl != null ? [`종가: ${formatMoney(cl, currency)}`] : [];
+              }
               const o = c.open[idx], h = c.high[idx], l = c.low[idx], cl = c.close[idx];
               if (o == null || h == null || l == null || cl == null) return [];
               const chg = o > 0 ? ((cl - o) / o * 100).toFixed(2) : "0.00";
               return [
-                `시가: ${formatMoney(o, currency)} | 고가: ${formatMoney(h, currency)}`,
-                `저가: ${formatMoney(l, currency)} | 종가: ${formatMoney(cl, currency)} (${cl >= o ? "+" : ""}${chg}%)`,
+                `종가: ${formatMoney(cl, currency)} (${cl >= o ? "+" : ""}${chg}%)`,
+                `시 ${formatMoney(o, currency)} · 고 ${formatMoney(h, currency)} · 저 ${formatMoney(l, currency)}`,
               ];
             },
           },
