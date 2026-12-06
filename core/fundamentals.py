@@ -5,6 +5,7 @@ yfinance 펀더멘털 정보를 안전하게 조회하여 EPS 성장률, 매출 
 from __future__ import annotations
 
 from typing import Dict, Optional
+import pandas as pd
 import yfinance as yf
 
 
@@ -22,6 +23,7 @@ def fetch_ca_fundamentals(
         "ca_label": "-",
         "dividend_rate": None,
         "dividend_yield_pct": None,
+        "inst_own_pct": None,
     }
     try:
         info = yf.Ticker(yf_ticker).info or {}
@@ -63,6 +65,11 @@ def fetch_ca_fundamentals(
         if ca_pass:
             label = f"✅ {label}"
 
+        raw_inst = info.get("heldPercentInstitutions")
+        inst_own_pct = None
+        if isinstance(raw_inst, (int, float)) and raw_inst > 0:
+            inst_own_pct = round(float(raw_inst) * 100.0 if raw_inst <= 1.5 else float(raw_inst), 1)
+
         return {
             "q_eps_growth_pct": q_eps_pct,
             "rev_growth_pct": rev_pct,
@@ -71,6 +78,53 @@ def fetch_ca_fundamentals(
             "ca_label": label,
             "dividend_rate": div_rate,
             "dividend_yield_pct": div_yield_pct,
+            "inst_own_pct": inst_own_pct,
         }
     except Exception:
         return default
+
+
+def evaluate_institutional_sponsorship(
+    df: Optional[pd.DataFrame],
+    inst_own_pct: Optional[float] = None,
+) -> Dict:
+    """오닐 CAN SLIM 'I (기관 수급)' — 13주(65거래일) 매집/분배 등급(A~E) + 기관 보유비율 종합 판정."""
+    grade = "C"
+    try:
+        if df is not None and len(df) >= 20:
+            sub = df.sort_index().tail(65)
+            close = sub["Close"].astype(float)
+            prev_c = close.shift(1)
+            vol = sub["Volume"].astype(float).fillna(0.0)
+            tot_vol = float(vol.sum())
+            if tot_vol > 0:
+                # 가격 상승/하락일 거래량 가중 매집 점수 (-1.0 ~ +1.0)
+                up_vol = float(vol[close > prev_c].sum())
+                dn_vol = float(vol[close < prev_c].sum())
+                net_ratio = (up_vol - dn_vol) / tot_vol
+                if net_ratio >= 0.14:
+                    grade = "A"
+                elif net_ratio >= 0.04:
+                    grade = "B"
+                elif net_ratio >= -0.04:
+                    grade = "C"
+                elif net_ratio >= -0.14:
+                    grade = "D"
+                else:
+                    grade = "E"
+    except Exception:
+        pass
+
+    inst_pass = bool(
+        grade in ("A", "B")
+        or (inst_own_pct is not None and inst_own_pct >= 25.0 and grade in ("A", "B", "C"))
+    )
+    parts = []
+    if inst_own_pct is not None:
+        parts.append(f"기관 {inst_own_pct:.0f}%")
+    parts.append(f"매집 {grade}")
+    return {
+        "acc_dis_grade": grade,
+        "inst_pass": inst_pass,
+        "inst_label": " · ".join(parts),
+    }

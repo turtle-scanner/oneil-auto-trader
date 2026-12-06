@@ -11,7 +11,7 @@ import yfinance as yf
 
 from core.base_detector import analyze_pivot_breakout
 from core.chart_builder import build_bollinger_chart_data
-from core.fundamentals import fetch_ca_fundamentals
+from core.fundamentals import evaluate_institutional_sponsorship, fetch_ca_fundamentals
 from core.market_pulse import MarketPulseResult, evaluate_market_pulse
 from core.rs_rating import compute_rs_ratings
 
@@ -162,7 +162,7 @@ def run_kr_screener(
     uni = universe or DEFAULT_KR_UNIVERSE
 
     yf_list = ["^KS11"] + [v[1] for v in uni.values()]
-    fetched = _batch_fetch_yf(yf_list, period="1y")
+    fetched = _batch_fetch_yf(yf_list, period="2y")
 
     # 1) 시장 추세(M) - KOSPI (^KS11)
     kospi_df = fetched.get("^KS11", pd.DataFrame())
@@ -258,11 +258,12 @@ def run_kr_screener(
     top10.sort(key=lambda x: x["rs_rating"], reverse=True)
     watchlist = top10 + [x for x in watchlist[10:] if x["symbol"] not in pinned_codes]
 
-    # 상위 12개 종목에 웹 차트(볼린저+거래량) + 실적(C·A: 분기 이익성장률 & ROE) 첨부
+    # 상위 12개 종목에 웹 차트(볼린저+200일선+RS라인+거래량) + 실적(C·A) + 기관수급(I) 첨부
+    kospi_close = kospi_df["Close"] if not kospi_df.empty and "Close" in kospi_df.columns else None
     for item in watchlist[:12]:
         df_sym = price_map.get(item["symbol"])
         if df_sym is not None:
-            item["chart"] = build_bollinger_chart_data(df_sym, days=150)
+            item["chart"] = build_bollinger_chart_data(df_sym, days=150, benchmark_close=kospi_close)
         yf_sym = uni[item["symbol"]][1]
         ca = fetch_ca_fundamentals(
             yf_sym,
@@ -270,6 +271,7 @@ def run_kr_screener(
             min_roe=cs_cfg["min_roe"],
         )
         item.update(ca)
+        item.update(evaluate_institutional_sponsorship(df_sym, ca.get("inst_own_pct")))
 
     out_path = Path(cfg["universe"]["watchlist_file"])
     out_path.parent.mkdir(parents=True, exist_ok=True)

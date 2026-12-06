@@ -7,8 +7,13 @@ import pandas as pd
 from core.pattern_detector import detect_patterns
 
 
-def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120, is_index: bool = False) -> Dict:
-    """최근 N거래일의 종가, 볼린저 밴드(상단/중심/하단), 50일선, 거래량 & 50일 평균거래량을 반환합니다."""
+def build_bollinger_chart_data(
+    df: pd.DataFrame,
+    days: int = 120,
+    is_index: bool = False,
+    benchmark_close: pd.Series | None = None,
+) -> Dict:
+    """최근 N거래일의 종가, 볼린저 밴드(상단/중심/하단), 50/200일선, RS라인, 거래량을 반환합니다."""
     if df is None or df.empty:
         return {}
 
@@ -24,8 +29,18 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120, is_index: bool
     bb_upper = bb_mid + 2.0 * bb_std
     bb_lower = bb_mid - 2.0 * bb_std
     ma50 = close.rolling(50).mean()
+    ma200 = close.rolling(200).mean()
     vol_ma50 = volume.rolling(50).mean()
     up_day = close >= open_p
+
+    rs_series = pd.Series(index=data.index, dtype=float)
+    if benchmark_close is not None and not benchmark_close.empty and not is_index:
+        try:
+            bench = benchmark_close.sort_index().reindex(data.index, method="ffill")
+            valid_bench = bench.where(bench > 0)
+            rs_series = close / valid_bench
+        except Exception:
+            pass
 
     chart_df = pd.DataFrame(
         {
@@ -37,6 +52,8 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120, is_index: bool
             "bb_mid": bb_mid,
             "bb_lower": bb_lower,
             "ma50": ma50,
+            "ma200": ma200,
+            "rs_raw": rs_series,
             "volume": volume,
             "vol_ma50": vol_ma50,
             "up_day": up_day,
@@ -45,6 +62,17 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120, is_index: bool
 
     def _to_list(series: pd.Series, decimals: int = 2):
         return [None if pd.isna(v) else round(float(v), decimals) for v in series]
+
+    rs_line = []
+    rs_new_high = False
+    rs_valid = chart_df["rs_raw"].dropna()
+    if not rs_valid.empty and float(rs_valid.iloc[0]) > 0:
+        base_rs = float(rs_valid.iloc[0])
+        norm_rs = (chart_df["rs_raw"] / base_rs) * 100.0
+        rs_line = _to_list(norm_rs, 2)
+        non_null_rs = [v for v in rs_line if v is not None]
+        if non_null_rs:
+            rs_new_high = bool(non_null_rs[-1] >= max(non_null_rs) * 0.995)
 
     return {
         "dates": [str(idx)[:10] for idx in chart_df.index],
@@ -57,6 +85,9 @@ def build_bollinger_chart_data(df: pd.DataFrame, days: int = 120, is_index: bool
         "bb_mid": _to_list(chart_df["bb_mid"], 2),
         "bb_lower": _to_list(chart_df["bb_lower"], 2),
         "ma50": _to_list(chart_df["ma50"], 2),
+        "ma200": _to_list(chart_df["ma200"], 2),
+        "rs_line": rs_line,
+        "rs_new_high": rs_new_high,
         "volume": _to_list(chart_df["volume"], 0),
         "vol_ma50": _to_list(chart_df["vol_ma50"], 0),
         "up_day": [bool(v) if not pd.isna(v) else True for v in chart_df["up_day"]],

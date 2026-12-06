@@ -7,6 +7,7 @@ let selectedSymbol = null;
 let privacyMode = localStorage.getItem("oneil_privacy_mode") === "true";
 let patternOverlayEnabled = localStorage.getItem("oneil_pattern_overlay") !== "false";
 let logScaleEnabled = localStorage.getItem("oneil_log_scale") !== "false";
+let chartTimeframe = localStorage.getItem("oneil_chart_tf") === "W" ? "W" : "D"; // "D"=일봉, "W"=주봉
 
 // === 윌리엄 오닐 차트 패턴 범례 & 관심종목 패턴 태그 ===
 const PATTERN_ICON = { cup_handle: "☕", double_bottom: "Ⓦ", flat_base: "▭", high_tight_flag: "🚩" };
@@ -517,6 +518,7 @@ function updateSimOrderBox(item, cur) {
     const nOk = Boolean(item.is_breakout || item.grade === "PRICE_BREAKOUT" || Number(item.distance_52w_pct || -99) >= -15);
     const sOk = Number(item.volume_ratio || 0) >= 1.2;
     const lOk = Number(item.rs_rating || 0) >= 80;
+    const iOk = Boolean(item.inst_pass);
     const mOk = Boolean(mp.allow_new_buys);
     const checks = [
       { k: "C 분기실적(+25%)", ok: cOk },
@@ -524,13 +526,14 @@ function updateSimOrderBox(item, cur) {
       { k: "N 신고가·돌파", ok: nOk },
       { k: "S 거래량(1.2x+)", ok: sOk },
       { k: "L 주도주(RS 80+)", ok: lOk },
+      { k: "I 기관수급", ok: iOk },
       { k: "M 시장추세(상승)", ok: mOk },
     ];
     const score = checks.filter((x) => x.ok).length;
-    const verdict = score >= 5 ? "🏆 강력 매수 후보" : score >= 4 ? "👍 분할 진입 검토" : "⚠️ 기준 미달 (관망)";
+    const verdict = score >= 6 ? "🏆 강력 매수 후보" : score >= 4 ? "👍 분할 진입 검토" : "⚠️ 기준 미달 (관망)";
     lightsEl.innerHTML =
       checks.map((x) => `<span class="cs-pill ${x.ok ? "pass" : "fail"}">${x.ok ? "✅" : "⬜"} ${x.k}</span>`).join("") +
-      `<span class="cs-score">오닐 점수 ${score}/6점 · ${verdict}</span>`;
+      `<span class="cs-score">오닐 점수 ${score}/7점 · ${verdict}</span>`;
   }
 }
 
@@ -816,7 +819,7 @@ function renderMarket(marketKey) {
   const allSelectable = [...watchlist, ...idxItems.map(makeIndexChartItem)];
 
   if (watchlist.length === 0) {
-    wlTbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
+    wlTbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
     renderStockChart(null, cur, stopRate);
   } else {
     if (!selectedSymbol || !allSelectable.some((w) => w.symbol === selectedSymbol)) {
@@ -828,6 +831,9 @@ function renderMarket(marketKey) {
       const isSelected = w.symbol === selectedSymbol;
       const caLabel = w.ca_label || "-";
       const caColor = w.ca_pass ? "#34d399" : "#9ca3af";
+      const instLabel = w.inst_label || "-";
+      const instColor = w.inst_pass ? "#34d399" : (w.acc_dis_grade === "D" || w.acc_dis_grade === "E" ? "#f87171" : "#9ca3af");
+      const rsNewHighBadge = w.chart && w.chart.rs_new_high ? ` <span style="color:#38bdf8;font-size:10px;font-weight:800;" title="RS 라인 150일 신고가">★</span>` : "";
       const divRate = w.dividend_rate;
       const divYield = w.dividend_yield_pct;
       let divHtml = '<span style="color:#6b7280;">무배당</span>';
@@ -849,8 +855,9 @@ function renderMarket(marketKey) {
       return `
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
         <td><strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}</td>
-        <td><strong>${w.rs_rating}</strong></td>
-        <td style="color:${caColor};font-size:12px;">${caLabel}</td>
+        <td><strong>${w.rs_rating}</strong>${rsNewHighBadge}</td>
+        <td style="color:${caColor};font-size:12px;white-space:nowrap;">${caLabel}</td>
+        <td style="color:${instColor};font-size:12px;white-space:nowrap;">${instLabel}</td>
         <td style="white-space:nowrap;">${divHtml}</td>
         <td>${formatMoney(w.current_price, cur)}</td>
         <td>${formatMoney(w.pivot_price, cur)}</td>
@@ -869,6 +876,7 @@ function renderMarket(marketKey) {
         <td><strong>📊 ${it.label} 지수</strong> <span style="color:#9ca3af;">(${it.symbol})</span>${patternTagsHtml(it)}</td>
         <td><span style="color:#38bdf8;font-weight:800;">지수</span></td>
         <td class="${pnlClass(pct)}" style="font-size:12px;font-weight:800;">전일 대비 ${sign}${pct.toFixed(2)}%</td>
+        <td style="color:#6b7280;">-</td>
         <td style="color:#6b7280;">-</td>
         <td><strong>${formatMoney(it.close, "PT")}</strong></td>
         <td style="color:#6b7280;">-</td>
@@ -913,6 +921,105 @@ function renderMarket(marketKey) {
   }
 }
 
+function getIsoWeekKey(dateStr) {
+  const parts = String(dateStr || "").split("-").map(Number);
+  if (parts.length !== 3) return dateStr;
+  const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  const day = dt.getUTCDay() || 7;
+  dt.setUTCDate(dt.getUTCDate() + 1 - day); // 해당 주의 월요일
+  return dt.toISOString().slice(0, 10);
+}
+
+function aggregateToWeeklyChart(raw) {
+  if (!raw || !Array.isArray(raw.dates) || raw.dates.length === 0) return raw;
+  const n = raw.dates.length;
+  const buckets = [];
+  const dayToWeek = new Array(n);
+
+  for (let i = 0; i < n; i++) {
+    const wk = getIsoWeekKey(raw.dates[i]);
+    let b = buckets.length ? buckets[buckets.length - 1] : null;
+    if (!b || b.wk !== wk) {
+      b = {
+        wk,
+        date: raw.dates[i],
+        open: raw.open ? raw.open[i] : raw.close[i],
+        high: raw.high ? raw.high[i] : raw.close[i],
+        low: raw.low ? raw.low[i] : raw.close[i],
+        close: raw.close[i],
+        bb_upper: raw.bb_upper ? raw.bb_upper[i] : null,
+        bb_mid: raw.bb_mid ? raw.bb_mid[i] : null,
+        bb_lower: raw.bb_lower ? raw.bb_lower[i] : null,
+        ma50: raw.ma50 ? raw.ma50[i] : null,
+        ma200: raw.ma200 ? raw.ma200[i] : null,
+        rs_line: raw.rs_line ? raw.rs_line[i] : null,
+        volume: Number((raw.volume && raw.volume[i]) || 0),
+      };
+      buckets.push(b);
+    } else {
+      b.date = raw.dates[i];
+      const hi = raw.high ? raw.high[i] : raw.close[i];
+      const lo = raw.low ? raw.low[i] : raw.close[i];
+      if (hi != null && (b.high == null || hi > b.high)) b.high = hi;
+      if (lo != null && (b.low == null || lo < b.low)) b.low = lo;
+      if (raw.close[i] != null) b.close = raw.close[i];
+      if (raw.bb_upper) b.bb_upper = raw.bb_upper[i];
+      if (raw.bb_mid) b.bb_mid = raw.bb_mid[i];
+      if (raw.bb_lower) b.bb_lower = raw.bb_lower[i];
+      if (raw.ma50) b.ma50 = raw.ma50[i];
+      if (raw.ma200) b.ma200 = raw.ma200[i];
+      if (raw.rs_line) b.rs_line = raw.rs_line[i];
+      b.volume += Number((raw.volume && raw.volume[i]) || 0);
+    }
+    dayToWeek[i] = buckets.length - 1;
+  }
+
+  const mapIdx = (idx) => {
+    const k = Math.max(0, Math.min(n - 1, Number(idx || 0)));
+    return dayToWeek[k];
+  };
+  const mapPt = (pt) => (pt ? { ...pt, i: mapIdx(pt.i) } : pt);
+  const weeklyPatterns = (raw.patterns || []).map((p) => {
+    const np = { ...p };
+    if (np.p) np.p = mapPt(np.p);
+    if (np.m) np.m = mapPt(np.m);
+    if (np.r) np.r = mapPt(np.r);
+    if (np.h) np.h = mapPt(np.h);
+    if (np.last) np.last = mapPt(np.last);
+    if (Array.isArray(np.points)) np.points = np.points.map(mapPt);
+    if (Array.isArray(np.pole)) np.pole = np.pole.map(mapPt);
+    if (np.i0 !== undefined) np.i0 = mapIdx(np.i0);
+    if (np.i1 !== undefined) np.i1 = mapIdx(np.i1);
+    return np;
+  });
+
+  const vols = buckets.map((b) => b.volume);
+  const volMa10 = vols.map((_, idx) => {
+    const start = Math.max(0, idx - 9);
+    const slice = vols.slice(start, idx + 1);
+    return Math.round(slice.reduce((a, b) => a + b, 0) / slice.length);
+  });
+
+  return {
+    dates: buckets.map((b) => b.date),
+    patterns: weeklyPatterns,
+    open: buckets.map((b) => b.open),
+    high: buckets.map((b) => b.high),
+    low: buckets.map((b) => b.low),
+    close: buckets.map((b) => b.close),
+    bb_upper: buckets.map((b) => b.bb_upper),
+    bb_mid: buckets.map((b) => b.bb_mid),
+    bb_lower: buckets.map((b) => b.bb_lower),
+    ma50: buckets.map((b) => b.ma50),
+    ma200: buckets.map((b) => b.ma200),
+    rs_line: buckets.map((b) => b.rs_line),
+    rs_new_high: Boolean(raw.rs_new_high),
+    volume: vols,
+    vol_ma50: volMa10,
+    up_day: buckets.map((b) => Number(b.close || 0) >= Number(b.open || 0)),
+  };
+}
+
 function renderStockChart(item, currency, stopRate) {
   const titleEl = document.getElementById("stock-chart-title");
   const metaEl = document.getElementById("stock-chart-meta");
@@ -927,11 +1034,13 @@ function renderStockChart(item, currency, stopRate) {
     return;
   }
 
-  const c = item.chart;
+  const isWeekly = chartTimeframe === "W";
+  const c = isWeekly ? aggregateToWeeklyChart(item.chart) : item.chart;
   const n = c.dates.length;
   const pivot = Number(item.pivot_price || 0);
   const stopPrice = Number(item.stop_loss_price || (pivot * stopRate));
   const hasOHLC = Array.isArray(c.open) && Array.isArray(c.high) && Array.isArray(c.low) && c.open.length === n;
+  const hasRS = !item.is_index && Array.isArray(c.rs_line) && c.rs_line.some((v) => v !== null && v !== undefined);
   const isUSColor = document.body.classList.contains("us-color-mode");
   const candleUp = isUSColor ? "#10b981" : "#ef4444";
   const candleDown = isUSColor ? "#ef4444" : "#3b82f6";
@@ -953,6 +1062,7 @@ function renderStockChart(item, currency, stopRate) {
   checkArr(hasOHLC ? c.high : c.close);
   checkArr(c.bb_lower);
   checkArr(c.bb_upper);
+  checkArr(c.ma200);
   if (pivot > 0) { if (pivot > maxY) maxY = pivot; if (pivot < minY) minY = pivot; }
   if (stopPrice > 0) { if (stopPrice < minY) minY = stopPrice; }
   const padY = Number.isFinite(maxY - minY) ? (maxY - minY) * 0.04 : 0;
@@ -1132,80 +1242,104 @@ function renderStockChart(item, currency, stopRate) {
     },
   };
 
-  titleEl.textContent = `🕯️ ${item.name || item.symbol} (${item.symbol}) 일봉 캔들 & 볼린저 밴드 (20, 2)`;
+  const tfLabel = isWeekly ? "주봉" : "일봉";
+  const rsMeta = hasRS && c.rs_new_high ? " · ⭐ RS 신고가" : "";
+  titleEl.textContent = `🕯️ ${item.name || item.symbol} (${item.symbol}) ${tfLabel} 캔들 & 볼린저 밴드 · 50/200일선`;
   metaEl.textContent = item.is_index
-    ? `현재 지수 ${formatMoney(item.current_price, currency)} · 50일 이동평균선 & 로그 스케일 캔들`
-    : `현재가 ${formatMoney(item.current_price, currency)} · 피벗 ${formatMoney(pivot, currency)} · 손절 ${formatMoney(stopPrice, currency)} · RS ${item.rs_rating}`;
+    ? `현재 지수 ${formatMoney(item.current_price, currency)} · ${tfLabel} 50/200일선 & 로그 스케일`
+    : `현재가 ${formatMoney(item.current_price, currency)} · 피벗 ${formatMoney(pivot, currency)} · 손절 ${formatMoney(stopPrice, currency)} · RS ${item.rs_rating}${rsMeta}`;
+
+  const chartDatasets = [
+    {
+      label: "볼린저 상단 (+2σ)",
+      data: safeSeries(c.bb_upper),
+      borderColor: "rgba(96, 165, 250, 0.45)",
+      borderWidth: 1,
+      pointRadius: 0,
+      fill: false,
+    },
+    {
+      label: "볼린저 하단 (-2σ)",
+      data: safeSeries(c.bb_lower),
+      borderColor: "rgba(96, 165, 250, 0.45)",
+      backgroundColor: "rgba(96, 165, 250, 0.08)",
+      borderWidth: 1,
+      pointRadius: 0,
+      fill: "-1",
+    },
+    {
+      label: "볼린저 중심선 (20일)",
+      data: safeSeries(c.bb_mid),
+      borderColor: "rgba(251, 191, 36, 0.72)",
+      borderWidth: 1.2,
+      borderDash: [4, 4],
+      pointRadius: 0,
+      fill: false,
+    },
+    {
+      label: isWeekly ? "10주선 (50일선)" : "50일 이동평균선",
+      data: safeSeries(c.ma50),
+      borderColor: "#f97316",
+      borderWidth: 2.0,
+      pointRadius: 0,
+      fill: false,
+    },
+    {
+      label: isWeekly ? "40주선 (200일선)" : "200일 이동평균선",
+      data: safeSeries(c.ma200),
+      borderColor: "#a855f7",
+      borderWidth: 1.8,
+      pointRadius: 0,
+      fill: false,
+    },
+    {
+      label: hasOHLC ? `${tfLabel} 캔들 (종가)` : "종가",
+      data: safeSeries(c.close),
+      borderColor: hasOHLC ? "rgba(0,0,0,0)" : "#f8fafc",
+      backgroundColor: candleUp,
+      borderWidth: hasOHLC ? 0 : 2.2,
+      pointRadius: 0,
+      tension: 0.1,
+      fill: false,
+    },
+    {
+      label: "피벗가 (돌파선)",
+      data: pivot > 0 ? Array(n).fill(pivot) : Array(n).fill(null),
+      borderColor: "#34d399",
+      borderWidth: 1.3,
+      borderDash: [6, 4],
+      pointRadius: 0,
+      fill: false,
+    },
+    {
+      label: "손절가 (-7%)",
+      data: stopPrice > 0 ? Array(n).fill(stopPrice) : Array(n).fill(null),
+      borderColor: "#f87171",
+      borderWidth: 1.3,
+      borderDash: [6, 4],
+      pointRadius: 0,
+      fill: false,
+    },
+  ];
+  if (hasRS) {
+    chartDatasets.push({
+      label: c.rs_new_high ? "⭐ RS 라인 (신고가!)" : "RS 라인 (지수 대비)",
+      data: c.rs_line,
+      yAxisID: "yRS",
+      borderColor: "#38bdf8",
+      borderWidth: 1.8,
+      pointRadius: 0,
+      tension: 0.15,
+      fill: false,
+    });
+  }
 
   stockChart = new Chart(ctx, {
     type: "line",
     plugins: [candlestickPlugin, patternOverlayPlugin],
     data: {
       labels: c.dates,
-      datasets: [
-        {
-          label: "볼린저 상단 (+2σ)",
-          data: safeSeries(c.bb_upper),
-          borderColor: "rgba(96, 165, 250, 0.5)",
-          borderWidth: 1,
-          pointRadius: 0,
-          fill: false,
-        },
-        {
-          label: "볼린저 하단 (-2σ)",
-          data: safeSeries(c.bb_lower),
-          borderColor: "rgba(96, 165, 250, 0.5)",
-          backgroundColor: "rgba(96, 165, 250, 0.08)",
-          borderWidth: 1,
-          pointRadius: 0,
-          fill: "-1",
-        },
-        {
-          label: "볼린저 중심선 (20일)",
-          data: safeSeries(c.bb_mid),
-          borderColor: "rgba(251, 191, 36, 0.75)",
-          borderWidth: 1.2,
-          borderDash: [4, 4],
-          pointRadius: 0,
-          fill: false,
-        },
-        {
-          label: "50일 이동평균선",
-          data: safeSeries(c.ma50),
-          borderColor: "#a78bfa",
-          borderWidth: 1.6,
-          pointRadius: 0,
-          fill: false,
-        },
-        {
-          label: hasOHLC ? "일봉 캔들 (종가)" : "종가",
-          data: safeSeries(c.close),
-          borderColor: hasOHLC ? "rgba(0,0,0,0)" : "#f8fafc",
-          backgroundColor: candleUp,
-          borderWidth: hasOHLC ? 0 : 2.2,
-          pointRadius: 0,
-          tension: 0.1,
-          fill: false,
-        },
-        {
-          label: "피벗가 (돌파선)",
-          data: pivot > 0 ? Array(n).fill(pivot) : Array(n).fill(null),
-          borderColor: "#34d399",
-          borderWidth: 1.3,
-          borderDash: [6, 4],
-          pointRadius: 0,
-          fill: false,
-        },
-        {
-          label: "손절가 (-7%)",
-          data: stopPrice > 0 ? Array(n).fill(stopPrice) : Array(n).fill(null),
-          borderColor: "#f87171",
-          borderWidth: 1.3,
-          borderDash: [6, 4],
-          pointRadius: 0,
-          fill: false,
-        },
-      ],
+      datasets: chartDatasets,
     },
     options: {
       responsive: true,
@@ -1258,6 +1392,17 @@ function renderStockChart(item, currency, stopRate) {
           },
           grid: { color: "#1f2937" },
         },
+        yRS: {
+          type: "linear",
+          position: "right",
+          display: hasRS,
+          grid: { drawOnChartArea: false },
+          ticks: {
+            color: "#38bdf8",
+            maxTicksLimit: 5,
+            callback: (v) => `RS ${Math.round(Number(v))}`,
+          },
+        },
       },
     },
   });
@@ -1281,7 +1426,7 @@ function renderStockChart(item, currency, stopRate) {
       datasets: [
         {
           type: "bar",
-          label: "일별 거래량",
+          label: isWeekly ? "주간 거래량" : "일별 거래량",
           data: safeVol(c.volume),
           backgroundColor: barColors,
           borderRadius: 2,
@@ -1289,7 +1434,7 @@ function renderStockChart(item, currency, stopRate) {
         },
         {
           type: "line",
-          label: "50일 평균 거래량",
+          label: isWeekly ? "10주 평균 거래량" : "50일 평균 거래량",
           data: safeVol(c.vol_ma50),
           borderColor: "#fbbf24",
           borderWidth: 1.6,
@@ -1322,6 +1467,17 @@ function renderStockChart(item, currency, stopRate) {
             callback: (v) => (v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : Math.round(v)),
           },
           grid: { color: "#1f2937" },
+        },
+        yRS: {
+          type: "linear",
+          position: "right",
+          display: hasRS,
+          grid: { drawOnChartArea: false },
+          ticks: {
+            color: "#38bdf8",
+            maxTicksLimit: 5,
+            callback: (v) => `RS ${Math.round(Number(v))}`,
+          },
         },
       },
     },
@@ -1432,6 +1588,23 @@ if (privacyBtn) {
     privacyMode = !privacyMode;
     localStorage.setItem("oneil_privacy_mode", String(privacyMode));
     syncPrivacyLabel();
+    renderMarket(activeMarket);
+  });
+}
+
+// 📅 일봉 / 주봉(Weekly) 차트 전환 버튼
+const tfBtn = document.getElementById("btn-timeframe");
+if (tfBtn) {
+  const syncTfLabel = () => {
+    tfBtn.textContent = chartTimeframe === "W" ? "📆 주봉 보기" : "📅 일봉 보기";
+    tfBtn.style.borderColor = chartTimeframe === "W" ? "#a855f7" : "#64748b";
+    tfBtn.style.color = chartTimeframe === "W" ? "#e9d5ff" : "#cbd5e1";
+  };
+  syncTfLabel();
+  tfBtn.addEventListener("click", () => {
+    chartTimeframe = chartTimeframe === "W" ? "D" : "W";
+    localStorage.setItem("oneil_chart_tf", chartTimeframe);
+    syncTfLabel();
     renderMarket(activeMarket);
   });
 }

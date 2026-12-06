@@ -61,7 +61,7 @@ def _fetch_major_indices() -> Dict[str, Any]:
     ]
     out: Dict[str, Any] = {}
     try:
-        raw = yf.download([s[2] for s in specs], period="1y", group_by="ticker", progress=False, auto_adjust=True)
+        raw = yf.download([s[2] for s in specs], period="2y", group_by="ticker", progress=False, auto_adjust=True)
         for key, label, sym in specs:
             try:
                 df = raw[sym][["Open", "High", "Low", "Close", "Volume"]].dropna()

@@ -11,7 +11,7 @@ import yfinance as yf
 
 from core.base_detector import analyze_pivot_breakout
 from core.chart_builder import build_bollinger_chart_data
-from core.fundamentals import fetch_ca_fundamentals
+from core.fundamentals import evaluate_institutional_sponsorship, fetch_ca_fundamentals
 from core.market_pulse import MarketPulseResult, evaluate_market_pulse
 from core.rs_rating import compute_rs_ratings
 
@@ -157,7 +157,7 @@ def run_us_screener(
 
     bench_sym = cfg["market"]["benchmark_symbol"]
     yf_list = [bench_sym] + list(uni.keys())
-    fetched = _batch_fetch_yf(yf_list, period="1y")
+    fetched = _batch_fetch_yf(yf_list, period="2y")
 
     # 1) 시장 추세(M) - NASDAQ (^IXIC)
     nasdaq_df = fetched.get(bench_sym, pd.DataFrame())
@@ -251,17 +251,19 @@ def run_us_screener(
     top10.sort(key=lambda x: x["rs_rating"], reverse=True)
     watchlist = top10 + [x for x in watchlist[10:] if x["symbol"] not in ("NVDA", "AVGO")]
 
-    # 상위 12개 종목에 웹 차트(볼린저+거래량) + 실적(C·A: 분기 이익성장률 & ROE) 첨부
+    # 상위 12개 종목에 웹 차트(볼린저+200일선+RS라인+거래량) + 실적(C·A) + 기관수급(I) 첨부
+    nasdaq_close = nasdaq_df["Close"] if not nasdaq_df.empty and "Close" in nasdaq_df.columns else None
     for item in watchlist[:12]:
         df_sym = price_map.get(item["symbol"])
         if df_sym is not None:
-            item["chart"] = build_bollinger_chart_data(df_sym, days=150)
+            item["chart"] = build_bollinger_chart_data(df_sym, days=150, benchmark_close=nasdaq_close)
         ca = fetch_ca_fundamentals(
             item["symbol"],
             min_quarterly_growth=cs_cfg["min_quarterly_eps_growth"],
             min_roe=cs_cfg["min_roe"],
         )
         item.update(ca)
+        item.update(evaluate_institutional_sponsorship(df_sym, ca.get("inst_own_pct")))
 
     out_path = Path(cfg["universe"]["watchlist_file"])
     out_path.parent.mkdir(parents=True, exist_ok=True)

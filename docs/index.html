@@ -189,6 +189,7 @@
       <div class="card-header">
         <h2 id="stock-chart-title">📈 종목 주가 & 볼린저 밴드 (20일, ±2σ) · 피벗 / 손절선</h2>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button id="btn-timeframe" type="button" class="btn-sim-reset" style="border-color:#a855f7;color:#d8b4fe;">📅 일봉 보기</button>
           <button id="btn-log-scale" type="button" class="btn-sim-reset" style="border-color:#38bdf8;color:#7dd3fc;">📈 로그 스케일 ON</button>
           <button id="btn-pattern-toggle" type="button" class="btn-sim-reset" style="border-color:#fbbf24;color:#fde68a;">📐 패턴 표시 ON</button>
           <span id="stock-chart-meta" class="updated-at">아래 관심종목을 클릭하면 차트가 전환됩니다</span>
@@ -216,6 +217,7 @@
                 <th>종목</th>
                 <th>RS</th>
                 <th>실적 (C·A)</th>
+                <th>기관수급 (I)</th>
                 <th>연배당(배당률)</th>
                 <th>현재가</th>
                 <th>피벗가</th>
@@ -258,6 +260,6 @@
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>
