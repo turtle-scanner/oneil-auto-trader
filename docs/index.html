@@ -7,6 +7,8 @@
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
   <link rel="stylesheet" href="style.css?v=15" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 </head>
 <body class="kr-color-mode">
   <!-- 🔐 회원 로그인 / 회원가입 게이트 (최대 50명 개별 계좌) -->
@@ -301,6 +303,31 @@
         </div>
       </div>
     </section>
+
+    <!-- 6. 🏆 50명 회원 실시간 모의투자 수익률 리더보드 (Firebase 클라우드 동기화) -->
+    <section class="card" id="leaderboard-section" style="margin-top:16px;">
+      <div class="card-header">
+        <h2>🏆 실시간 회원 모의투자 수익률 랭킹 <span id="cloud-sync-badge" class="badge badge-paper" style="margin-left:6px;border-color:#10b981;color:#6ee7b7;">☁️ 클라우드 연결 중...</span></h2>
+        <button id="btn-refresh-lb" type="button" class="btn-sim-reset" style="border-color:#38bdf8;color:#7dd3fc;">🔄 랭킹 새로고침</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>순위</th>
+              <th>회원 (아이디)</th>
+              <th>🇰🇷 한국장 수익률</th>
+              <th>🇺🇸 미국장 수익률</th>
+              <th>📊 평균 수익률</th>
+              <th>최근 갱신</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody">
+            <tr><td colspan="6" style="text-align:center;color:#9ca3af;">클라우드 리더보드를 불러오는 중입니다...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -310,6 +337,6 @@
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
   <script src="auth_hashes.js?v=1"></script>
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=33"></script>
+  <script src="app.js?v=34"></script>
 </body>
 </html>

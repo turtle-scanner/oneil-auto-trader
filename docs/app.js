@@ -138,6 +138,139 @@ const AUTH_CUSTOM_USERS_KEY = "oneil_registered_users_v1";
 const AUTH_MAX_SIGNUPS = 50;
 let currentUser = null; // { id, name }
 
+// === Firebase Firestore 무료 클라우드 동기화 (kice-study-29a5c · 서울 리전) ===
+const FIREBASE_CFG = {
+  apiKey: "AIzaSyBsYj1m_y9IYpo42urauouSqDx38xv6XNE",
+  authDomain: "kice-study-29a5c.firebaseapp.com",
+  projectId: "kice-study-29a5c",
+  storageBucket: "kice-study-29a5c.firebasestorage.app",
+  messagingSenderId: "565045000792",
+  appId: "1:565045000792:web:840cde0297b7b6bc59a82d",
+};
+let fbDb = null;
+let cloudUsersMap = {};
+
+function initFirebaseCloud() {
+  try {
+    if (window.firebase && !fbDb) {
+      if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CFG);
+      fbDb = firebase.firestore();
+    }
+  } catch (e) {
+    fbDb = null;
+  }
+}
+
+async function syncCloudUsers() {
+  initFirebaseCloud();
+  if (!fbDb) return;
+  try {
+    const snap = await fbDb.collection("oneil_users").get();
+    const next = {};
+    snap.forEach((doc) => {
+      const d = doc.data();
+      if (d && d.hash) next[doc.id] = { hash: d.hash, name: d.name || doc.id };
+    });
+    cloudUsersMap = next;
+    updateMemberCountUI();
+  } catch (e) {}
+}
+
+function updateMemberCountUI() {
+  const total = Object.keys(getAllUsersMap()).length;
+  const mcEl = document.getElementById("member-count-badge");
+  if (mcEl) mcEl.textContent = `👥 회원 ${total}명`;
+  const quotaEl = document.getElementById("signup-quota");
+  if (quotaEl) {
+    const customCnt = Object.keys({ ...loadCustomUsers(), ...cloudUsersMap }).length;
+    quotaEl.textContent = `클라우드 가입 현황: ${customCnt} / ${AUTH_MAX_SIGNUPS}명 (어느 기기에서도 자동 동기화)`;
+  }
+}
+
+async function savePortfolioToCloud() {
+  if (!fbDb || !currentUser || !currentUser.id) return;
+  try {
+    const krSum = computeSimSummary("kr");
+    const usSum = computeSimSummary("us");
+    const krPct = Math.round(krSum.totalPnlPct * 100) / 100;
+    const usPct = Math.round(usSum.totalPnlPct * 100) / 100;
+    const avgPct = Math.round(((krPct + usPct) / 2) * 100) / 100;
+    await fbDb.collection("oneil_portfolios").doc(currentUser.id).set({
+      id: currentUser.id,
+      name: currentUser.name || currentUser.id,
+      kr_pnl_pct: krPct,
+      us_pnl_pct: usPct,
+      avg_pnl_pct: avgPct,
+      state: simState,
+      updated_at: new Date().toISOString().slice(0, 16).replace("T", " "),
+    }, { merge: true });
+    const sb = document.getElementById("cloud-sync-badge");
+    if (sb) sb.textContent = "☁️ 클라우드 동기화 완료";
+  } catch (e) {}
+}
+
+async function loadPortfolioFromCloud(uid) {
+  if (!fbDb || !uid) return false;
+  try {
+    const doc = await fbDb.collection("oneil_portfolios").doc(uid).get();
+    if (doc.exists) {
+      const d = doc.data();
+      if (d && d.state && d.state.kr && d.state.us) {
+        simState = d.state;
+        try { localStorage.setItem(getSimStoreKey(), JSON.stringify(simState)); } catch (e) {}
+        return true;
+      }
+    } else {
+      // 클라우드에 아직 없으면 현재 로컬 계좌를 즉시 클라우드에 초기 업로드
+      await savePortfolioToCloud();
+    }
+  } catch (e) {}
+  return false;
+}
+
+async function renderLeaderboard() {
+  const tbody = document.getElementById("leaderboard-tbody");
+  const sb = document.getElementById("cloud-sync-badge");
+  if (!tbody) return;
+  initFirebaseCloud();
+  if (!fbDb) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">오프라인 모드 (클라우드 연결 불가)</td></tr>`;
+    return;
+  }
+  try {
+    const snap = await fbDb.collection("oneil_portfolios").orderBy("avg_pnl_pct", "desc").limit(50).get();
+    if (sb) sb.textContent = `☁️ 클라우드 실시간 연동 (${snap.size}명 참여)`;
+    if (snap.empty) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">아직 클라우드에 등록된 모의매매 기록이 없습니다. 첫 매매를 시작해 보세요!</td></tr>`;
+      return;
+    }
+    const rows = [];
+    let rank = 1;
+    snap.forEach((doc) => {
+      const d = doc.data();
+      const isMe = currentUser && currentUser.id === d.id;
+      const medal = rank === 1 ? "🥇 1위" : rank === 2 ? "🥈 2위" : rank === 3 ? "🥉 3위" : `${rank}위`;
+      const fmtP = (v) => {
+        const n = Number(v || 0);
+        return `<span class="${pnlClass(n)}" style="font-weight:800;">${n > 0 ? "+" : ""}${n.toFixed(2)}%</span>`;
+      };
+      rows.push(`
+        <tr style="${isMe ? "background:rgba(56,189,248,0.14);" : ""}">
+          <td><strong>${medal}</strong></td>
+          <td><strong>${d.name || d.id}</strong> <span style="color:#9ca3af;">(${d.id})</span>${isMe ? ` <span class="badge badge-paper" style="font-size:10px;">나</span>` : ""}</td>
+          <td>${fmtP(d.kr_pnl_pct)}</td>
+          <td>${fmtP(d.us_pnl_pct)}</td>
+          <td>${fmtP(d.avg_pnl_pct)}</td>
+          <td style="color:#94a3b8;font-size:11.5px;">${d.updated_at || "-"}</td>
+        </tr>`);
+      rank += 1;
+    });
+    tbody.innerHTML = rows.join("");
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#9ca3af;">리더보드를 불러오는 중 오류가 발생했습니다.</td></tr>`;
+  }
+}
+
 function sha256Hex(ascii) {
   const bytes = new TextEncoder().encode(ascii);
   const K = [
@@ -198,7 +331,7 @@ function saveCustomUsers(map) {
 }
 
 function getAllUsersMap() {
-  return { ...(window.ONEIL_AUTH_USERS || {}), ...loadCustomUsers() };
+  return { ...(window.ONEIL_AUTH_USERS || {}), ...loadCustomUsers(), ...cloudUsersMap };
 }
 
 function getSimStoreKey() {
@@ -274,6 +407,7 @@ function getSpendableCash(marketKey) {
 
 function saveSimState() {
   try { localStorage.setItem(getSimStoreKey(), JSON.stringify(simState)); } catch (e) {}
+  savePortfolioToCloud().then(() => renderLeaderboard());
 }
 
 function getLatestMa50ForSymbol(marketKey, sym) {
@@ -1594,9 +1728,18 @@ function renderStockChart(item, currency, stopRate) {
     },
   ];
   if (hasRS) {
+    // 윌리엄 오닐 정석 RS 0 ~ 99 스케일로 정규화 (최신 값 = 실제 RS 점수)
+    const validRs = c.rs_line.filter((v) => v !== null && v !== undefined && Number(v) > 0).map(Number);
+    const lastRawRs = validRs.length ? validRs[validRs.length - 1] : 100;
+    const targetRs = Math.max(1, Math.min(99, Number(item.rs_rating || 50)));
+    const scaledRs = c.rs_line.map((v) => {
+      if (v === null || v === undefined || Number(v) <= 0) return null;
+      const ratio = Number(v) / lastRawRs;
+      return Math.round(Math.max(1, Math.min(99, targetRs * ratio)) * 10) / 10;
+    });
     chartDatasets.push({
-      label: c.rs_new_high ? "⭐ RS 라인 (신고가!)" : "RS 라인 (지수 대비)",
-      data: c.rs_line,
+      label: c.rs_new_high ? "⭐ RS 라인 (0~99 · 신고가!)" : "RS 라인 (0~99)",
+      data: scaledRs,
       yAxisID: "yRS",
       borderColor: "#38bdf8",
       borderWidth: 1.8,
@@ -1763,12 +1906,14 @@ function renderStockChart(item, currency, stopRate) {
         yRS: {
           type: "linear",
           position: "right",
+          min: 0,
+          max: 99,
           display: hasRS,
           grid: { drawOnChartArea: false },
           ticks: {
             color: "#38bdf8",
-            maxTicksLimit: 5,
-            callback: (v) => `RS ${Math.round(Number(v))}`,
+            stepSize: 20,
+            callback: (v) => `RS ${Math.min(99, Math.round(Number(v)))}`,
           },
         },
       },
@@ -2165,7 +2310,7 @@ if (nextQuoteBtn) {
 }
 renderDailyQuote();
 
-function applyLoggedInUser(user, remember) {
+async function applyLoggedInUser(user, remember) {
   currentUser = user;
   const payload = JSON.stringify(user);
   try {
@@ -2185,6 +2330,11 @@ function applyLoggedInUser(user, remember) {
   const logoutBtn = document.getElementById("btn-logout");
   if (logoutBtn) logoutBtn.style.display = "inline-block";
   if (dashboardData) renderMarket(activeMarket);
+
+  // 클라우드 동기화: 다른 기기에서 저장한 내 계좌 불러오기 + 리더보드 갱신
+  await loadPortfolioFromCloud(user.id);
+  if (dashboardData) renderMarket(activeMarket);
+  renderLeaderboard();
 }
 
 function initAuthGate() {
@@ -2226,8 +2376,9 @@ function initAuthGate() {
   if (tabSignup) tabSignup.addEventListener("click", () => switchTab("signup"));
 
   if (formLogin) {
-    formLogin.addEventListener("submit", (e) => {
+    formLogin.addEventListener("submit", async (e) => {
       e.preventDefault();
+      await syncCloudUsers();
       const uid = String(document.getElementById("login-id").value || "").trim().toLowerCase();
       const pw = String(document.getElementById("login-pw").value || "").trim();
       const remember = Boolean(document.getElementById("login-remember")?.checked);
@@ -2248,8 +2399,9 @@ function initAuthGate() {
   }
 
   if (formSignup) {
-    formSignup.addEventListener("submit", (e) => {
+    formSignup.addEventListener("submit", async (e) => {
       e.preventDefault();
+      await syncCloudUsers();
       const uid = String(document.getElementById("signup-id").value || "").trim().toLowerCase();
       const nick = String(document.getElementById("signup-name").value || "").trim() || uid;
       const pw = String(document.getElementById("signup-pw").value || "").trim();
@@ -2273,17 +2425,36 @@ function initAuthGate() {
         return;
       }
       const custom = loadCustomUsers();
-      if (Object.keys(custom).length >= AUTH_MAX_SIGNUPS) {
+      const totalCustom = Object.keys({ ...custom, ...cloudUsersMap }).length;
+      if (totalCustom >= AUTH_MAX_SIGNUPS) {
         if (signupErr) signupErr.textContent = `회원가입 정원(${AUTH_MAX_SIGNUPS}명)이 마감되었습니다.`;
         return;
       }
-      custom[uid] = { hash: sha256Hex(getAuthSalt() + uid + ":" + pw), name: nick };
+      const hash = sha256Hex(getAuthSalt() + uid + ":" + pw);
+      custom[uid] = { hash, name: nick };
       saveCustomUsers(custom);
+      cloudUsersMap[uid] = { hash, name: nick };
+      if (fbDb) {
+        try {
+          await fbDb.collection("oneil_users").doc(uid).set({
+            id: uid,
+            name: nick,
+            hash,
+            created_at: new Date().toISOString(),
+          });
+        } catch (err) {}
+      }
+      updateMemberCountUI();
       if (signupErr) signupErr.textContent = "";
-      alert(`🎉 '${nick}(${uid})'님 회원가입이 완료되었습니다!\n전용 모의계좌(국내 1,000만원 / 미국 $10,000)가 생성되었습니다.`);
+      alert(`🎉 '${nick}(${uid})'님 회원가입이 완료되었습니다!\n클라우드 전용 모의계좌(국내 1,000만원 / 미국 $10,000)가 생성되었습니다.`);
       applyLoggedInUser({ id: uid, name: nick }, true);
     });
   }
+
+  const lbRefreshBtn = document.getElementById("btn-refresh-lb");
+  if (lbRefreshBtn) lbRefreshBtn.addEventListener("click", () => renderLeaderboard());
+
+  syncCloudUsers();
 
   if (logoutBtn) {
     logoutBtn.addEventListener("click", () => {
