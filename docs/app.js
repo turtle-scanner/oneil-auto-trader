@@ -132,14 +132,91 @@ function seedInitialPortfolio() {
   return { kr, us };
 }
 
+// === 회원 인증 (운영자 cntfed + 50명 개별/회원가입 · SHA-256 해시 · 독립 모의계좌) ===
+const AUTH_SESSION_KEY = "oneil_auth_session_v1";
+const AUTH_CUSTOM_USERS_KEY = "oneil_registered_users_v1";
+const AUTH_MAX_SIGNUPS = 50;
+let currentUser = null; // { id, name }
+
+function sha256Hex(ascii) {
+  const bytes = new TextEncoder().encode(ascii);
+  const K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2,
+  ];
+  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bitLen = bytes.length * 8;
+  const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(padLen);
+  buf.set(bytes);
+  buf[bytes.length] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+  dv.setUint32(padLen - 4, bitLen >>> 0, false);
+  const w = new Uint32Array(64);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < padLen; o += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4, false);
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map((v) => v.toString(16).padStart(8, "0")).join("");
+}
+
+function getAuthSalt() {
+  return window.ONEIL_AUTH_SALT || "oneil_canslim_2027_";
+}
+
+function loadCustomUsers() {
+  try { return JSON.parse(localStorage.getItem(AUTH_CUSTOM_USERS_KEY) || "{}"); } catch (e) { return {}; }
+}
+
+function saveCustomUsers(map) {
+  try { localStorage.setItem(AUTH_CUSTOM_USERS_KEY, JSON.stringify(map)); } catch (e) {}
+}
+
+function getAllUsersMap() {
+  return { ...(window.ONEIL_AUTH_USERS || {}), ...loadCustomUsers() };
+}
+
+function getSimStoreKey() {
+  if (!currentUser || currentUser.id === "cntfed") return SIM_STORE_KEY;
+  return `${SIM_STORE_KEY}_${currentUser.id}`;
+}
+
 function loadSimState() {
+  const key = getSimStoreKey();
   try {
-    const raw = JSON.parse(localStorage.getItem(SIM_STORE_KEY) || "null");
+    const raw = JSON.parse(localStorage.getItem(key) || "null");
     if (raw && raw.kr && raw.us) return raw;
   } catch (e) {}
-  const seeded = seedInitialPortfolio();
-  try { localStorage.setItem(SIM_STORE_KEY, JSON.stringify(seeded)); } catch (e) {}
-  return seeded;
+  const fresh = (!currentUser || currentUser.id === "cntfed")
+    ? seedInitialPortfolio()
+    : { kr: defaultSimMarket("kr"), us: defaultSimMarket("us") };
+  try { localStorage.setItem(key, JSON.stringify(fresh)); } catch (e) {}
+  return fresh;
 }
 
 // === 매일 바뀌는 윌리엄 오닐 핵심 격언 31선 ===
@@ -196,7 +273,7 @@ function getSpendableCash(marketKey) {
 }
 
 function saveSimState() {
-  try { localStorage.setItem(SIM_STORE_KEY, JSON.stringify(simState)); } catch (e) {}
+  try { localStorage.setItem(getSimStoreKey(), JSON.stringify(simState)); } catch (e) {}
 }
 
 function getLatestMa50ForSymbol(marketKey, sym) {
@@ -333,6 +410,7 @@ function computeSimSummary(marketKey) {
 
   return {
     cash: st.cash,
+    stockValue,
     totalEquity,
     totalPnl,
     totalPnlPct,
@@ -347,9 +425,17 @@ function computeSimSummary(marketKey) {
 function pushEquitySnapshot(marketKey) {
   const st = simState[marketKey];
   const sum = computeSimSummary(marketKey);
-  const nowStr = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
-  st.equityHistory.push({ date: nowStr, equity: Math.round(sum.totalEquity * 100) / 100 });
-  if (st.equityHistory.length > 30) st.equityHistory = st.equityHistory.slice(-30);
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const eqVal = Math.round(sum.totalEquity * 100) / 100;
+  // 기존 HH:MM 시간 라벨 정리 및 같은 날짜(YYYY-MM-DD)는 최신 보유주식+현금 합산액으로 갱신
+  st.equityHistory = (st.equityHistory || []).filter((p) => /^\d{4}-\d{2}-\d{2}$/.test(String(p.date || "")));
+  const last = st.equityHistory.length ? st.equityHistory[st.equityHistory.length - 1] : null;
+  if (last && last.date === todayStr) {
+    last.equity = eqVal;
+  } else {
+    st.equityHistory.push({ date: todayStr, equity: eqVal });
+  }
+  if (st.equityHistory.length > 60) st.equityHistory = st.equityHistory.slice(-60);
 }
 
 function executeSimBuy() {
@@ -732,10 +818,15 @@ function renderMarket(marketKey) {
   }
 
   document.getElementById("kpi-equity").textContent = formatAccountMoney(sim.totalEquity, cur);
+  const stockEl = document.getElementById("kpi-stock");
+  if (stockEl) stockEl.textContent = formatAccountMoney(sim.stockValue, cur);
   const pnlEl = document.getElementById("kpi-pnl");
   pnlEl.textContent = formatSignedAccountMoney(sim.totalPnl, cur);
   pnlEl.className = pnlClass(pct);
   document.getElementById("kpi-cash").textContent = formatAccountMoney(sim.cash, cur);
+
+  const mcEl = document.getElementById("member-count-badge");
+  if (mcEl) mcEl.textContent = `👥 회원 ${Object.keys(getAllUsersMap()).length}명`;
 
   // 2. 시장 추세 (M)
   const mp = m.market_pulse || {};
@@ -864,8 +955,17 @@ function renderMarket(marketKey) {
     stRealEl.innerHTML = `누적 실현손익(세후): <span class="${pnlClass(netReal)}" style="font-weight:800;">${formatSignedAccountMoney(netReal, cur)}</span>`;
   }
 
-  // 3. 자산 추이 차트
-  renderEquityChart(sim.equityHistory || [], cur);
+  // 3. 자산 추이 차트 (날짜별 보유주식+현금 합산 총 평가자산)
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const cleanHist = (sim.equityHistory || []).filter((p) => /^\d{4}-\d{2}-\d{2}$/.test(String(p.date || "")));
+  const lastH = cleanHist.length ? cleanHist[cleanHist.length - 1] : null;
+  const curEq = Math.round(sim.totalEquity * 100) / 100;
+  if (lastH && lastH.date === todayStr) {
+    lastH.equity = curEq;
+  } else {
+    cleanHist.push({ date: todayStr, equity: curEq });
+  }
+  renderEquityChart(cleanHist, cur);
 
   // 4. 보유종목 테이블 (모의투자 보유 종목 + 분할/전량 매도 버튼)
   const holdTbody = document.getElementById("holdings-tbody");
@@ -1736,17 +1836,6 @@ function renderStockChart(item, currency, stopRate) {
           },
           grid: { color: "#1f2937" },
         },
-        yRS: {
-          type: "linear",
-          position: "right",
-          display: hasRS,
-          grid: { drawOnChartArea: false },
-          ticks: {
-            color: "#38bdf8",
-            maxTicksLimit: 5,
-            callback: (v) => `RS ${Math.round(Number(v))}`,
-          },
-        },
       },
     },
   });
@@ -1756,15 +1845,17 @@ function renderEquityChart(history, currency) {
   const ctx = document.getElementById("equityChart").getContext("2d");
   if (equityChart) equityChart.destroy();
 
+  const isKRW = currency === "KRW";
   const labels = history.map((h) => h.date);
-  const values = history.map((h) => h.equity);
+  const rawValues = history.map((h) => Number(h.equity || 0));
+  const values = isKRW ? rawValues.map((v) => Math.round((v / 10000) * 10) / 10) : rawValues;
 
   equityChart = new Chart(ctx, {
     type: "line",
     data: {
       labels,
       datasets: [{
-        label: `총 평가자산 (${currency})`,
+        label: isKRW ? "총 평가자산 (만원)" : `총 평가자산 (${currency})`,
         data: values,
         borderColor: "#60a5fa",
         backgroundColor: "rgba(96, 165, 250, 0.15)",
@@ -1776,10 +1867,36 @@ function renderEquityChart(history, currency) {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label(ctxItem) {
+              const idx = ctxItem.dataIndex;
+              if (isKRW) {
+                const man = Number(values[idx] || 0).toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+                return `총 평가자산: ${man}만원 (${Math.round(rawValues[idx] || 0).toLocaleString("ko-KR")}원)`;
+              }
+              return `총 평가자산: $${Number(rawValues[idx] || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            },
+          },
+        },
+      },
       scales: {
         x: { ticks: { color: "#9ca3af" }, grid: { color: "#1f2937" } },
-        y: { ticks: { color: "#9ca3af" }, grid: { color: "#1f2937" } },
+        y: {
+          ticks: {
+            color: "#9ca3af",
+            callback(v) {
+              const n = Number(v);
+              if (!Number.isFinite(n)) return "";
+              return isKRW
+                ? `${n.toLocaleString("ko-KR", { maximumFractionDigits: 1 })}만원`
+                : `$${n.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+            },
+          },
+          grid: { color: "#1f2937" },
+        },
       },
     },
   });
@@ -2040,4 +2157,152 @@ if (nextQuoteBtn) {
 }
 renderDailyQuote();
 
+function applyLoggedInUser(user, remember) {
+  currentUser = user;
+  const payload = JSON.stringify(user);
+  try {
+    sessionStorage.setItem(AUTH_SESSION_KEY, payload);
+    if (remember) localStorage.setItem(AUTH_SESSION_KEY, payload);
+    else localStorage.removeItem(AUTH_SESSION_KEY);
+  } catch (e) {}
+
+  simState = loadSimState();
+  const gate = document.getElementById("auth-gate");
+  if (gate) gate.classList.add("hidden");
+  const badge = document.getElementById("auth-user-badge");
+  if (badge) {
+    badge.textContent = `👤 ${user.name || user.id} (${user.id})`;
+    badge.style.display = "inline-block";
+  }
+  const logoutBtn = document.getElementById("btn-logout");
+  if (logoutBtn) logoutBtn.style.display = "inline-block";
+  if (dashboardData) renderMarket(activeMarket);
+}
+
+function initAuthGate() {
+  const gate = document.getElementById("auth-gate");
+  const tabLogin = document.getElementById("auth-tab-login");
+  const tabSignup = document.getElementById("auth-tab-signup");
+  const formLogin = document.getElementById("auth-login-form");
+  const formSignup = document.getElementById("auth-signup-form");
+  const loginErr = document.getElementById("login-err");
+  const signupErr = document.getElementById("signup-err");
+  const quotaEl = document.getElementById("signup-quota");
+  const logoutBtn = document.getElementById("btn-logout");
+
+  const updateQuota = () => {
+    const cnt = Object.keys(loadCustomUsers()).length;
+    if (quotaEl) {
+      quotaEl.textContent = `직접 가입 현황: ${cnt} / ${AUTH_MAX_SIGNUPS}명 (회원별 1,000만원 / $10,000 독립 계좌)`;
+    }
+  };
+  updateQuota();
+
+  const switchTab = (mode) => {
+    if (loginErr) loginErr.textContent = "";
+    if (signupErr) signupErr.textContent = "";
+    if (mode === "signup") {
+      tabLogin && tabLogin.classList.remove("active");
+      tabSignup && tabSignup.classList.add("active");
+      if (formLogin) formLogin.style.display = "none";
+      if (formSignup) formSignup.style.display = "flex";
+      updateQuota();
+    } else {
+      tabSignup && tabSignup.classList.remove("active");
+      tabLogin && tabLogin.classList.add("active");
+      if (formSignup) formSignup.style.display = "none";
+      if (formLogin) formLogin.style.display = "flex";
+    }
+  };
+  if (tabLogin) tabLogin.addEventListener("click", () => switchTab("login"));
+  if (tabSignup) tabSignup.addEventListener("click", () => switchTab("signup"));
+
+  if (formLogin) {
+    formLogin.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const uid = String(document.getElementById("login-id").value || "").trim().toLowerCase();
+      const pw = String(document.getElementById("login-pw").value || "").trim();
+      const remember = Boolean(document.getElementById("login-remember")?.checked);
+      const users = getAllUsersMap();
+      const rec = users[uid];
+      if (!rec) {
+        if (loginErr) loginErr.textContent = "존재하지 않는 아이디입니다. 회원가입 탭에서 가입해 주세요.";
+        return;
+      }
+      const h = sha256Hex(getAuthSalt() + uid + ":" + pw);
+      if (h !== rec.hash) {
+        if (loginErr) loginErr.textContent = "비밀번호가 올바르지 않습니다.";
+        return;
+      }
+      if (loginErr) loginErr.textContent = "";
+      applyLoggedInUser({ id: uid, name: rec.name || uid }, remember);
+    });
+  }
+
+  if (formSignup) {
+    formSignup.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const uid = String(document.getElementById("signup-id").value || "").trim().toLowerCase();
+      const nick = String(document.getElementById("signup-name").value || "").trim() || uid;
+      const pw = String(document.getElementById("signup-pw").value || "").trim();
+      const pw2 = String(document.getElementById("signup-pw2").value || "").trim();
+
+      if (!/^[a-z0-9_]{3,16}$/.test(uid)) {
+        if (signupErr) signupErr.textContent = "아이디는 영문 소문자·숫자·밑줄(_) 3~16자로 입력해 주세요.";
+        return;
+      }
+      if (pw.length < 4) {
+        if (signupErr) signupErr.textContent = "비밀번호는 4자 이상 입력해 주세요.";
+        return;
+      }
+      if (pw !== pw2) {
+        if (signupErr) signupErr.textContent = "비밀번호 확인이 일치하지 않습니다.";
+        return;
+      }
+      const allUsers = getAllUsersMap();
+      if (allUsers[uid]) {
+        if (signupErr) signupErr.textContent = "이미 사용 중인 아이디입니다. 다른 아이디를 입력해 주세요.";
+        return;
+      }
+      const custom = loadCustomUsers();
+      if (Object.keys(custom).length >= AUTH_MAX_SIGNUPS) {
+        if (signupErr) signupErr.textContent = `회원가입 정원(${AUTH_MAX_SIGNUPS}명)이 마감되었습니다.`;
+        return;
+      }
+      custom[uid] = { hash: sha256Hex(getAuthSalt() + uid + ":" + pw), name: nick };
+      saveCustomUsers(custom);
+      if (signupErr) signupErr.textContent = "";
+      alert(`🎉 '${nick}(${uid})'님 회원가입이 완료되었습니다!\n전용 모의계좌(국내 1,000만원 / 미국 $10,000)가 생성되었습니다.`);
+      applyLoggedInUser({ id: uid, name: nick }, true);
+    });
+  }
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      try {
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+        localStorage.removeItem(AUTH_SESSION_KEY);
+      } catch (e) {}
+      currentUser = null;
+      if (gate) gate.classList.remove("hidden");
+      const badge = document.getElementById("auth-user-badge");
+      if (badge) badge.style.display = "none";
+      logoutBtn.style.display = "none";
+      const pwEl = document.getElementById("login-pw");
+      if (pwEl) pwEl.value = "";
+    });
+  }
+
+  // 기존 로그인 세션 자동 복원
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || localStorage.getItem(AUTH_SESSION_KEY) || "null");
+    if (saved && saved.id && getAllUsersMap()[saved.id]) {
+      applyLoggedInUser(saved, Boolean(localStorage.getItem(AUTH_SESSION_KEY)));
+      return;
+    }
+  } catch (e) {}
+  if (gate) gate.classList.remove("hidden");
+}
+
+initAuthGate();
 initDashboard();

@@ -8,3 +8,4 @@ venv/
 *.log
 kr_market/data/*.json
 us_market/data/*.json
+회원_50명_아이디_암호_목록.csv

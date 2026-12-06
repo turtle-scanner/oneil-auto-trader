@@ -5,10 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f172a" />
   <title>윌리엄 오닐 CAN SLIM 자동매매 대시보드</title>
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body class="kr-color-mode">
+  <!-- 🔐 회원 로그인 / 회원가입 게이트 (최대 50명 개별 계좌) -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="auth-logo">📈</span>
+        <h2>O'NEIL CAN SLIM TRADER</h2>
+        <p>회원 전용 · 개별 1,000만 원 / $10,000 독립 모의매매</p>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" id="auth-tab-login" class="auth-tab active">🔐 로그인</button>
+        <button type="button" id="auth-tab-signup" class="auth-tab">📝 회원가입 (50명)</button>
+      </div>
+      <form id="auth-login-form" class="auth-form">
+        <label>아이디</label>
+        <input id="login-id" type="text" placeholder="아이디 입력 (예: cntfed)" autocomplete="username" required />
+        <label>비밀번호</label>
+        <input id="login-pw" type="password" placeholder="비밀번호 입력" autocomplete="current-password" required />
+        <label class="auth-remember"><input id="login-remember" type="checkbox" checked /> 자동 로그인 유지</label>
+        <div id="login-err" class="auth-err"></div>
+        <button type="submit" class="auth-submit">🚀 대시보드 입장</button>
+      </form>
+      <form id="auth-signup-form" class="auth-form" style="display:none;">
+        <div id="signup-quota" class="auth-quota">회원가입 가능 (최대 50명 · 개별 독립 계좌 부여)</div>
+        <label>새 아이디 (영문·숫자 3~16자)</label>
+        <input id="signup-id" type="text" placeholder="예: trader01" autocomplete="username" required />
+        <label>닉네임 (선택)</label>
+        <input id="signup-name" type="text" placeholder="예: 홍길동" />
+        <label>비밀번호 (4자 이상)</label>
+        <input id="signup-pw" type="password" placeholder="비밀번호 입력" autocomplete="new-password" required />
+        <label>비밀번호 확인</label>
+        <input id="signup-pw2" type="password" placeholder="비밀번호 다시 입력" autocomplete="new-password" required />
+        <div id="signup-err" class="auth-err"></div>
+        <button type="submit" class="auth-submit signup">✨ 회원가입 &amp; 바로 시작</button>
+      </form>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <span class="logo">📈</span>
@@ -25,6 +62,9 @@
       <button id="privacy-toggle" class="btn-ghost" title="실전 계좌용 금액 마스킹(수익률만 표시)">
         👁️ 금액 표시
       </button>
+      <span id="member-count-badge" class="badge badge-paper" style="border-color:#a855f7;color:#e9d5ff;">👥 회원 51명</span>
+      <span id="auth-user-badge" class="badge badge-paper" style="display:none;border-color:#38bdf8;color:#7dd3fc;">👤 -</span>
+      <button id="btn-logout" class="btn-ghost" style="display:none;border-color:#f43f5e;color:#fda4af;" title="로그아웃 후 다른 회원으로 전환">🚪 로그아웃</button>
       <span id="updated-at" class="updated-at">갱신: -</span>
     </div>
   </header>
@@ -55,16 +95,20 @@
       </div>
       <div class="banner-right">
         <div class="banner-stat">
-          <span>총 평가자산</span>
+          <span>총 평가자산 (주식+현금)</span>
           <strong id="kpi-equity">-</strong>
         </div>
         <div class="banner-stat">
-          <span>평가 손익</span>
-          <strong id="kpi-pnl">-</strong>
+          <span>보유주식 평가액</span>
+          <strong id="kpi-stock">-</strong>
         </div>
         <div class="banner-stat">
           <span>주문 가능 현금</span>
           <strong id="kpi-cash">-</strong>
+        </div>
+        <div class="banner-stat">
+          <span>평가 손익</span>
+          <strong id="kpi-pnl">-</strong>
         </div>
       </div>
     </section>
@@ -264,7 +308,8 @@
   </footer>
 
   <!-- 로컬 file:// 환경 호환용 데이터 스크립트 -->
+  <script src="auth_hashes.js?v=1"></script>
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=30"></script>
+  <script src="app.js?v=31"></script>
 </body>
 </html>
