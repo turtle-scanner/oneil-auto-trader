@@ -738,6 +738,10 @@ function renderMarket(marketKey) {
     ).join("");
     const pointer = `<polygon points="${ptr.cx - 6},${ptr.ty - 9} ${ptr.cx + 6},${ptr.ty - 9} ${ptr.cx},${ptr.ty}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.2" />`;
 
+    const isRed = level === 1;
+    const isYellow = level === 2;
+    const isGreen = level >= 3;
+
     expEl.innerHTML = `
       <div class="exp-gauge-wrap">
         <svg width="190" height="44" viewBox="0 0 190 44" aria-label="강세/약세 5단계 게이지">
@@ -745,6 +749,20 @@ function renderMarket(marketKey) {
           ${pointer}
         </svg>
         <div class="exp-scale-labels"><span>약세 (0%)</span><span>중립</span><span>강세 (100%)</span></div>
+      </div>
+      <div class="traffic-light-box" aria-label="오닐 매매 신호등">
+        <div class="tl-item ${isRed ? "active" : ""}" title="1단계 약세/조정장 (분배일 5일+): 신규 매수 중단 · 현금 대피">
+          <span class="tl-lamp red"></span>
+          <span class="tl-label red">매도</span>
+        </div>
+        <div class="tl-item ${isYellow ? "active" : ""}" title="2단계 추세 압박 (분배일 3~4일): 경고 · 약한 종목 비중 축소">
+          <span class="tl-lamp yellow"></span>
+          <span class="tl-label yellow">경고</span>
+        </div>
+        <div class="tl-item ${isGreen ? "active" : ""}" title="3~5단계 FTD 강세장: 피벗 돌파 주도주 매수 가능">
+          <span class="tl-lamp green"></span>
+          <span class="tl-label green">매수가능</span>
+        </div>
       </div>
       <div class="exp-info">
         <div class="exp-stage-title" style="color:${meta.color};">${meta.title}</div>

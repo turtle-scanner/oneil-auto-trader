@@ -570,6 +570,50 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
 .exp-ratio { font-size: 12px; color: #cbd5e1; font-weight: 700; }
 .exp-sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
 
+/* === 오닐 매수/경고/매도 3색 신호등 === */
+.traffic-light-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #020617;
+  border: 1.5px solid #334155;
+  border-radius: 12px;
+  padding: 7px 12px;
+}
+.tl-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.25;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.tl-item.active {
+  opacity: 1;
+  transform: scale(1.06);
+}
+.tl-lamp {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+}
+.tl-lamp.red { background: #ef4444; }
+.tl-lamp.yellow { background: #facc15; }
+.tl-lamp.green { background: #22c55e; }
+.tl-item.active .tl-lamp.red { box-shadow: 0 0 12px #ef4444, 0 0 4px #fca5a5; border-color: #fecaca; }
+.tl-item.active .tl-lamp.yellow { box-shadow: 0 0 12px #facc15, 0 0 4px #fef08a; border-color: #fef9c3; }
+.tl-item.active .tl-lamp.green { box-shadow: 0 0 12px #22c55e, 0 0 4px #86efac; border-color: #bbf7d0; }
+.tl-label {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+.tl-item.active .tl-label.red { color: #f87171; }
+.tl-item.active .tl-label.yellow { color: #fde047; }
+.tl-item.active .tl-label.green { color: #4ade80; }
+
 /* === 주요 4대 지수 현황 바 (코스피 · 코스닥 · 나스닥 · S&P 500) === */
 .indices-bar {
   display: grid;
