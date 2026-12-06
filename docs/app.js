@@ -1395,9 +1395,98 @@ function renderStockChart(item, currency, stopRate) {
     });
   }
 
+  // ✚ HTS/TradingView 스타일 마우스 십자선(가격 + 거래날짜 태그) 플러그인
+  const makeCrosshairPlugin = (datesArr, formatYFn) => ({
+    id: "crosshairPlugin",
+    afterEvent(chart, args) {
+      const ev = args.event;
+      if (!ev) return;
+      if (ev.type === "mouseout") {
+        if (chart._xhair) {
+          chart._xhair = null;
+          args.changed = true;
+        }
+        return;
+      }
+      const { chartArea } = chart;
+      if (!chartArea) return;
+      if (ev.x >= chartArea.left && ev.x <= chartArea.right && ev.y >= chartArea.top && ev.y <= chartArea.bottom) {
+        chart._xhair = { x: ev.x, y: ev.y };
+        args.changed = true;
+      } else if (chart._xhair) {
+        chart._xhair = null;
+        args.changed = true;
+      }
+    },
+    afterDatasetsDraw(chart) {
+      const pos = chart._xhair;
+      if (!pos) return;
+      const { ctx: g, chartArea, scales: { x, y } } = chart;
+      if (!x || !y) return;
+
+      // 가장 가까운 캔들 인덱스에 수직선 스냅 -> 정확한 거래날짜 표시
+      const rawIdx = Math.round(x.getValueForPixel(pos.x));
+      const idx = Math.max(0, Math.min(datesArr.length - 1, Number.isFinite(rawIdx) ? rawIdx : 0));
+      const cx = x.getPixelForValue(idx);
+      const cy = Math.max(chartArea.top, Math.min(chartArea.bottom, pos.y));
+      const dateText = datesArr[idx] || "";
+      const yVal = y.getValueForPixel(cy);
+      const priceText = Number.isFinite(yVal) ? formatYFn(yVal) : "";
+
+      g.save();
+      g.strokeStyle = "rgba(148, 163, 184, 0.78)";
+      g.lineWidth = 1;
+      g.setLineDash([4, 4]);
+      // 수직 점선
+      g.beginPath();
+      g.moveTo(cx, chartArea.top);
+      g.lineTo(cx, chartArea.bottom);
+      g.stroke();
+      // 수평 점선
+      g.beginPath();
+      g.moveTo(chartArea.left, cy);
+      g.lineTo(chartArea.right, cy);
+      g.stroke();
+      g.setLineDash([]);
+
+      g.font = "bold 11px sans-serif";
+      g.textBaseline = "middle";
+
+      // 좌측 Y축 가격 라벨 박스
+      if (priceText) {
+        const pw = g.measureText(priceText).width + 12;
+        const ph = 19;
+        const px = Math.max(2, chartArea.left - pw - 4);
+        const py = Math.max(chartArea.top, Math.min(chartArea.bottom - ph, cy - ph / 2));
+        g.fillStyle = "#0ea5e9";
+        g.fillRect(px, py, pw, ph);
+        g.fillStyle = "#020617";
+        g.fillText(priceText, px + 6, py + ph / 2);
+      }
+
+      // 하단 X축 거래날짜 라벨 박스
+      if (dateText) {
+        const dw = g.measureText(dateText).width + 14;
+        const dh = 19;
+        const dx = Math.max(chartArea.left, Math.min(chartArea.right - dw, cx - dw / 2));
+        const dy = chartArea.bottom + 3;
+        g.fillStyle = "#0ea5e9";
+        g.fillRect(dx, dy, dw, dh);
+        g.fillStyle = "#020617";
+        g.fillText(dateText, dx + 7, dy + dh / 2);
+      }
+      g.restore();
+    },
+  });
+
+  const priceCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) => formatMoney(v, currency));
+  const volCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) =>
+    v >= 1_000_000 ? `${(v / 1_000_000).toFixed(2)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : `${Math.round(v)}`
+  );
+
   stockChart = new Chart(ctx, {
     type: "line",
-    plugins: [candlestickPlugin, patternOverlayPlugin],
+    plugins: [candlestickPlugin, patternOverlayPlugin, priceCrosshairPlugin],
     data: {
       labels: c.dates,
       datasets: chartDatasets,
@@ -1482,6 +1571,7 @@ function renderStockChart(item, currency, stopRate) {
   const minVol = posVols.length ? Math.min(...posVols) : 1;
 
   volumeChart = new Chart(vCtx, {
+    plugins: [volCrosshairPlugin],
     data: {
       labels: c.dates,
       datasets: [
