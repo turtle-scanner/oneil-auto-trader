@@ -1184,6 +1184,9 @@ function renderStockChart(item, currency, stopRate) {
   const upCol = isUSColor ? "rgba(16, 185, 129, 0.72)" : "rgba(239, 68, 68, 0.72)";
   const downCol = isUSColor ? "rgba(239, 68, 68, 0.65)" : "rgba(59, 130, 246, 0.65)";
   const barColors = (c.up_day || []).map((isUp) => (isUp ? upCol : downCol));
+  const safeVol = (arr) => (arr || []).map((v) => (logScaleEnabled && (v === null || Number(v) <= 0) ? null : v));
+  const posVols = (c.volume || []).filter((v) => v !== null && Number(v) > 0).map(Number);
+  const minVol = posVols.length ? Math.min(...posVols) : 1;
 
   volumeChart = new Chart(vCtx, {
     data: {
@@ -1192,7 +1195,7 @@ function renderStockChart(item, currency, stopRate) {
         {
           type: "bar",
           label: "일별 거래량",
-          data: c.volume || [],
+          data: safeVol(c.volume),
           backgroundColor: barColors,
           borderRadius: 2,
           order: 2,
@@ -1200,7 +1203,7 @@ function renderStockChart(item, currency, stopRate) {
         {
           type: "line",
           label: "50일 평균 거래량",
-          data: c.vol_ma50 || [],
+          data: safeVol(c.vol_ma50),
           borderColor: "#fbbf24",
           borderWidth: 1.6,
           pointRadius: 0,
@@ -1224,10 +1227,12 @@ function renderStockChart(item, currency, stopRate) {
           grid: { display: false },
         },
         y: {
+          type: logScaleEnabled ? "logarithmic" : "linear",
+          min: logScaleEnabled ? Math.max(1, minVol * 0.65) : undefined,
           ticks: {
             color: "#9ca3af",
-            maxTicksLimit: 3,
-            callback: (v) => (v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : v),
+            maxTicksLimit: 4,
+            callback: (v) => (v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : Math.round(v)),
           },
           grid: { color: "#1f2937" },
         },
