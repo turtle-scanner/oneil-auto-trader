@@ -8,11 +8,11 @@ on:
         required: false
         default: "both"
   schedule:
-    # 🇰🇷 한국 정규장 자동매매 (월~금 KST 09:15, 11:30, 14:30, 15:15 -> UTC 00:15, 02:30, 05:30, 06:15)
+    # 🇰🇷 한국장 매 1시간 자동 갱신 (정규장 09:15~15:35 + 애프터마켓 17:00~20:05 KST -> UTC 00:15~11:05)
     - cron: "15 0 * * 1-5"
-    - cron: "30 2 * * 1-5"
-    - cron: "30 5 * * 1-5"
-    - cron: "15 6 * * 1-5"
+    - cron: "0 1,2,3,4,5,6,8,9,10 * * 1-5"
+    - cron: "35 6 * * 1-5"
+    - cron: "5 11 * * 1-5"
     # 🇺🇸 미국 정규장 자동매매 (KST 23:45, 02:00, 05:30 -> UTC 14:45, 17:00, 20:30)
     - cron: "45 14 * * 1-5"
     - cron: "0 17 * * 1-5"
@@ -51,7 +51,7 @@ jobs:
           TARGET="${{ github.event.inputs.market }}"
           if [ -z "$TARGET" ]; then
             HOUR_UTC=$(date -u +%H)
-            if [ "$HOUR_UTC" -lt 10 ]; then
+            if [ "$HOUR_UTC" -lt 13 ]; then
               TARGET="kr"
             else
               TARGET="us"
@@ -64,6 +64,6 @@ jobs:
         run: |
           git config user.name "oneil-bot"
           git config user.email "oneil-bot@users.noreply.github.com"
-          git add docs/data/dashboard_data.json docs/data/dashboard_data.js
+          git add docs/data/dashboard_data.json docs/data/dashboard_data.js docs/data/kr_all_stocks.js
           git diff --staged --quiet || git commit -m "chore: paper auto-trade & dashboard sync"
           git push
