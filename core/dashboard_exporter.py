@@ -50,8 +50,9 @@ def _empty_market_payload(market: str, currency: str) -> Dict[str, Any]:
 
 
 def _fetch_major_indices() -> Dict[str, Any]:
-    """코스피 · 코스닥 · 나스닥 · S&P 500 4대 지수의 최신 종가 및 전일대비 등락률을 수집합니다."""
+    """코스피 · 코스닥 · 나스닥 · S&P 500 4대 지수의 종가·등락률 및 150일 캔들차트를 수집합니다."""
     import yfinance as yf
+    from core.chart_builder import build_bollinger_chart_data
     specs = [
         ("kospi", "🇰🇷 코스피", "^KS11"),
         ("kosdaq", "🇰🇷 코스닥", "^KQ11"),
@@ -60,13 +61,13 @@ def _fetch_major_indices() -> Dict[str, Any]:
     ]
     out: Dict[str, Any] = {}
     try:
-        raw = yf.download([s[2] for s in specs], period="7d", group_by="ticker", progress=False, auto_adjust=True)
+        raw = yf.download([s[2] for s in specs], period="1y", group_by="ticker", progress=False, auto_adjust=True)
         for key, label, sym in specs:
             try:
-                df = raw[sym]["Close"].dropna()
+                df = raw[sym][["Open", "High", "Low", "Close", "Volume"]].dropna()
                 if len(df) >= 2:
-                    cur = float(df.iloc[-1])
-                    prev = float(df.iloc[-2])
+                    cur = float(df["Close"].iloc[-1])
+                    prev = float(df["Close"].iloc[-2])
                     diff = cur - prev
                     pct = (diff / prev * 100.0) if prev > 0 else 0.0
                     out[key] = {
@@ -76,6 +77,7 @@ def _fetch_major_indices() -> Dict[str, Any]:
                         "change": round(diff, 2),
                         "pct": round(pct, 2),
                         "date": str(df.index[-1])[:10],
+                        "chart": build_bollinger_chart_data(df, days=150),
                     }
             except Exception:
                 continue

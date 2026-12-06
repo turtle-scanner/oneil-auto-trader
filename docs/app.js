@@ -546,6 +546,9 @@ function formatSignedAccountMoney(val, currency) {
 
 function formatMoney(val, currency) {
   const num = Number(val || 0);
+  if (currency === "PT") {
+    return `${num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}p`;
+  }
   if (currency === "KRW") {
     return `${Math.round(num).toLocaleString("ko-KR")}원`;
   }
@@ -564,12 +567,26 @@ function pnlClass(pct) {
   return "";
 }
 
+function makeIndexChartItem(it) {
+  return {
+    symbol: it.symbol,
+    name: `${it.label} 지수`,
+    is_index: true,
+    rs_rating: "-",
+    current_price: it.close,
+    pivot_price: 0,
+    stop_loss_price: 0,
+    volume_ratio: 0,
+    chart: it.chart || {},
+  };
+}
+
 function renderMajorIndices() {
   const bar = document.getElementById("major-indices-bar");
   if (!bar) return;
   const idxMap = (dashboardData && dashboardData.indices) || {};
   const order = ["kospi", "kosdaq", "nasdaq", "sp500"];
-  const items = order.map((k) => idxMap[k]).filter(Boolean);
+  const items = order.map((k) => ({ key: k, ...idxMap[k] })).filter((x) => x.label);
   if (items.length === 0) {
     bar.style.display = "none";
     return;
@@ -580,14 +597,27 @@ function renderMajorIndices() {
     const chg = Number(it.change || 0);
     const arrow = pct > 0 ? "▲" : pct < 0 ? "▼" : "■";
     const sign = pct > 0 ? "+" : "";
+    const isSel = selectedSymbol === it.symbol;
     return `
-      <div class="idx-card">
-        <div class="idx-head"><span>${it.label}</span><span style="font-size:10px;color:#64748b;">${it.date || ""}</span></div>
+      <div class="idx-card" data-idx-key="${it.key}" style="cursor:pointer;${isSel ? "border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf8;" : ""}" title="클릭하면 아래 캔들차트에 지수 그래프가 표시됩니다">
+        <div class="idx-head"><span>${it.label}</span><span style="font-size:10px;color:#64748b;">📈 차트보기</span></div>
         <div class="idx-val">${Number(it.close || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
         <div class="idx-chg ${pnlClass(pct)}">${arrow} ${sign}${chg.toFixed(2)} (${sign}${pct.toFixed(2)}%)</div>
       </div>
     `;
   }).join("");
+
+  bar.querySelectorAll(".idx-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const it = idxMap[card.dataset.idxKey];
+      if (!it || !it.chart) return;
+      selectedSymbol = it.symbol;
+      renderMajorIndices();
+      renderStockChart(makeIndexChartItem(it), "PT", 0.93);
+      const chartCard = document.getElementById("stock-chart-title");
+      if (chartCard) chartCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
 }
 
 function renderMarket(marketKey) {
@@ -777,17 +807,22 @@ function renderMarket(marketKey) {
     }).join("");
   }
 
-  // 5. CAN SLIM 관심종목
+  // 5. CAN SLIM 관심종목 (+ 하단에 시장 대표 지수 그래프 행 추가)
   const wlTbody = document.getElementById("watchlist-tbody");
   const watchlist = m.watchlist || [];
+  const idxMap = (dashboardData && dashboardData.indices) || {};
+  const idxKeys = marketKey === "kr" ? ["kospi", "kosdaq"] : ["nasdaq", "sp500"];
+  const idxItems = idxKeys.map((k) => idxMap[k]).filter((it) => it && it.chart);
+  const allSelectable = [...watchlist, ...idxItems.map(makeIndexChartItem)];
+
   if (watchlist.length === 0) {
     wlTbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:#9ca3af;">스크리닝된 관심종목이 없습니다.</td></tr>`;
     renderStockChart(null, cur, stopRate);
   } else {
-    if (!selectedSymbol || !watchlist.some((w) => w.symbol === selectedSymbol)) {
+    if (!selectedSymbol || !allSelectable.some((w) => w.symbol === selectedSymbol)) {
       selectedSymbol = watchlist[0].symbol;
     }
-    wlTbody.innerHTML = watchlist.map((w) => {
+    const stockRows = watchlist.map((w) => {
       const baseRef = Number(w.pivot_price || w.current_price || 0);
       const stopPrice = Number(w.stop_loss_price || (baseRef * stopRate));
       const isSelected = w.symbol === selectedSymbol;
@@ -825,6 +860,26 @@ function renderMarket(marketKey) {
       </tr>`;
     }).join("");
 
+    const indexRows = idxItems.map((it) => {
+      const isSelected = it.symbol === selectedSymbol;
+      const pct = Number(it.pct || 0);
+      const sign = pct > 0 ? "+" : "";
+      return `
+      <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${it.symbol}" style="background:rgba(56,189,248,0.06);">
+        <td><strong>📊 ${it.label} 지수</strong> <span style="color:#9ca3af;">(${it.symbol})</span></td>
+        <td><span style="color:#38bdf8;font-weight:800;">지수</span></td>
+        <td class="${pnlClass(pct)}" style="font-size:12px;font-weight:800;">전일 대비 ${sign}${pct.toFixed(2)}%</td>
+        <td style="color:#6b7280;">-</td>
+        <td><strong>${formatMoney(it.close, "PT")}</strong></td>
+        <td style="color:#6b7280;">-</td>
+        <td style="color:#6b7280;">-</td>
+        <td style="color:#6b7280;">-</td>
+        <td><span class="badge badge-paper">📈 지수 차트</span></td>
+      </tr>`;
+    }).join("");
+
+    wlTbody.innerHTML = stockRows + indexRows;
+
     wlTbody.querySelectorAll("tr.clickable-row").forEach((row) => {
       row.addEventListener("click", () => {
         selectedSymbol = row.dataset.symbol;
@@ -832,9 +887,9 @@ function renderMarket(marketKey) {
       });
     });
 
-    const selectedItem = watchlist.find((w) => w.symbol === selectedSymbol) || watchlist[0];
-    renderStockChart(selectedItem, cur, stopRate);
-    updateSimOrderBox(selectedItem, cur);
+    const selectedItem = allSelectable.find((w) => w.symbol === selectedSymbol) || watchlist[0];
+    renderStockChart(selectedItem, selectedItem.is_index ? "PT" : cur, stopRate);
+    if (!selectedItem.is_index) updateSimOrderBox(selectedItem, cur);
   }
 
   // 6. 최근 매매 내역 (모의투자 거래 기록 연동)
@@ -1078,7 +1133,9 @@ function renderStockChart(item, currency, stopRate) {
   };
 
   titleEl.textContent = `🕯️ ${item.name || item.symbol} (${item.symbol}) 일봉 캔들 & 볼린저 밴드 (20, 2)`;
-  metaEl.textContent = `현재가 ${formatMoney(item.current_price, currency)} · 피벗 ${formatMoney(pivot, currency)} · 손절 ${formatMoney(stopPrice, currency)} · RS ${item.rs_rating}`;
+  metaEl.textContent = item.is_index
+    ? `현재 지수 ${formatMoney(item.current_price, currency)} · 50일 이동평균선 & 로그 스케일 캔들`
+    : `현재가 ${formatMoney(item.current_price, currency)} · 피벗 ${formatMoney(pivot, currency)} · 손절 ${formatMoney(stopPrice, currency)} · RS ${item.rs_rating}`;
 
   stockChart = new Chart(ctx, {
     type: "line",
@@ -1132,7 +1189,7 @@ function renderStockChart(item, currency, stopRate) {
         },
         {
           label: "피벗가 (돌파선)",
-          data: Array(n).fill(pivot),
+          data: pivot > 0 ? Array(n).fill(pivot) : Array(n).fill(null),
           borderColor: "#34d399",
           borderWidth: 1.3,
           borderDash: [6, 4],
@@ -1141,7 +1198,7 @@ function renderStockChart(item, currency, stopRate) {
         },
         {
           label: "손절가 (-7%)",
-          data: Array(n).fill(stopPrice),
+          data: stopPrice > 0 ? Array(n).fill(stopPrice) : Array(n).fill(null),
           borderColor: "#f87171",
           borderWidth: 1.3,
           borderDash: [6, 4],
