@@ -2395,10 +2395,24 @@ function renderEquityChart(history, currency) {
 
 async function fetchLatestData() {
   try {
-    const res = await fetch(`data/dashboard_data.json?t=${Date.now()}`, { cache: "no-store" });
+    const ts = Date.now();
+    const [res, krRes] = await Promise.all([
+      fetch(`data/dashboard_data.json?t=${ts}`, { cache: "no-store" }),
+      fetch(`data/kr_all_stocks.json?t=${ts}`, { cache: "no-store" }).catch(() => null),
+    ]);
+    if (krRes && krRes.ok) {
+      const krArr = await krRes.json();
+      if (Array.isArray(krArr) && krArr.length > 0) {
+        window.ONEIL_KR_ALL_STOCKS = krArr;
+        krAllMapCache = null;
+      }
+    }
     if (res.ok) {
       dashboardData = await res.json();
       renderMarket(activeMarket);
+      if (currentUser && currentUser.id) {
+        savePortfolioToCloud().then(() => renderLeaderboard());
+      }
       return true;
     }
   } catch (e) {
@@ -2698,9 +2712,12 @@ async function applyLoggedInUser(user, remember) {
   if (logoutBtn) logoutBtn.style.display = "inline-block";
   if (dashboardData) renderMarket(activeMarket);
 
-  // 클라우드 동기화: 다른 기기에서 저장한 내 계좌 불러오기 + 리더보드 갱신
+  // 클라우드 동기화: 다른 기기에서 저장한 내 계좌 불러오기 + 최신 시세로 수익률 즉시 재계산·업로드
   await loadPortfolioFromCloud(user.id);
-  if (dashboardData) renderMarket(activeMarket);
+  if (dashboardData) {
+    renderMarket(activeMarket);
+    await savePortfolioToCloud();
+  }
   renderLeaderboard();
 }
 
@@ -2852,3 +2869,4 @@ function initAuthGate() {
 
 initAuthGate();
 initDashboard();
+setInterval(() => { fetchLatestData(); }, 60000); // 1분마다 최신 시세·수익률 자동 재반영

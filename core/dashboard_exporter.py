@@ -162,8 +162,8 @@ def update_market_dashboard(
         kr_all = _fetch_all_kr_stocks_naver()
         if kr_all:
             kr_all_js = path.parent / "kr_all_stocks.js"
-            kr_all_js.write_text(
-                f"window.ONEIL_KR_ALL_STOCKS = {json.dumps(kr_all, ensure_ascii=False)};\n",
-                encoding="utf-8",
-            )
+            kr_all_json = path.parent / "kr_all_stocks.json"
+            raw_json = json.dumps(kr_all, ensure_ascii=False)
+            kr_all_js.write_text(f"window.ONEIL_KR_ALL_STOCKS = {raw_json};\n", encoding="utf-8")
+            kr_all_json.write_text(raw_json, encoding="utf-8")
     return path
