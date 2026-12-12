@@ -254,12 +254,18 @@
       <div class="card-header">
         <h2 id="stock-chart-title">📈 종목 주가 & 볼린저 밴드 (20일, ±2σ) · 피벗 / 손절선</h2>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button id="btn-fav-stock" type="button" class="btn-sim-reset" style="border-color:#facc15;color:#fde047;">☆ 찜하기</button>
           <button id="btn-timeframe" type="button" class="btn-sim-reset" style="border-color:#a855f7;color:#d8b4fe;">📅 일봉 보기</button>
           <button id="btn-log-scale" type="button" class="btn-sim-reset" style="border-color:#38bdf8;color:#7dd3fc;">📈 로그 스케일 ON</button>
           <button id="btn-pattern-toggle" type="button" class="btn-sim-reset" style="border-color:#fbbf24;color:#fde68a;">📐 패턴 표시 ON</button>
+          <button id="btn-target-line" type="button" class="btn-sim-reset" style="border-color:#f59e0b;color:#fcd34d;">🎯 +20% 익절선 ON</button>
           <span id="stock-chart-meta" class="updated-at">아래 관심종목을 클릭하면 차트가 전환됩니다</span>
         </div>
       </div>
+      <!-- ⭐ 내 찜한 관심종목 빠른 이동 바 (PC·스마트폰 클라우드 동기화) -->
+      <div id="fav-stocks-bar" style="display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;padding:7px 10px;border-radius:10px;background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.32);font-size:12px;"></div>
+      <!-- 🧠 오닐 1초 자동 진단 한 줄 카드 -->
+      <div id="oneil-verdict-bar" style="display:none;margin-bottom:8px;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:700;line-height:1.45;"></div>
       <div id="pattern-legend" class="pattern-legend"></div>
       <div class="stock-chart-wrap">
         <canvas id="stockChart"></canvas>
@@ -358,6 +364,6 @@
   <script src="auth_hashes.js?v=1"></script>
   <script src="data/kr_all_stocks.js?v=1"></script>
   <script src="data/dashboard_data.js"></script>
-  <script src="app.js?v=56"></script>
+  <script src="app.js?v=57"></script>
 </body>
 </html>

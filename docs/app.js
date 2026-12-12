@@ -8,6 +8,7 @@ let customOrderItem = null; // 🔍 직접 검색/입력한 종목 (관심종목
 let privacyMode = localStorage.getItem("oneil_privacy_mode") === "true";
 let patternOverlayEnabled = localStorage.getItem("oneil_pattern_overlay") !== "false";
 let logScaleEnabled = localStorage.getItem("oneil_log_scale") !== "false";
+let targetLineEnabled = localStorage.getItem("oneil_target_line") !== "false";
 let chartTimeframe = localStorage.getItem("oneil_chart_tf") === "W" ? "W" : "D"; // "D"=일봉, "W"=주봉
 
 // === 윌리엄 오닐 차트 패턴 범례 & 관심종목 패턴 태그 ===
@@ -1840,9 +1841,16 @@ function renderStockChart(item, currency, stopRate) {
   checkArr(c.bb_upper);
   checkArr(c.ma200);
   if (pivot > 0) { if (pivot > maxY) maxY = pivot; if (pivot < minY) minY = pivot; }
+  const target20Price = (!item.is_index && pivot > 0) ? pivot * 1.20 : 0;
+  if (targetLineEnabled && target20Price > 0 && target20Price > maxY) maxY = target20Price;
   if (stopPrice > 0) { if (stopPrice < minY) minY = stopPrice; }
   const padY = Number.isFinite(maxY - minY) ? (maxY - minY) * 0.04 : 0;
   const safeSeries = (arr) => !Array.isArray(arr) ? arr : arr.map((v) => (logScaleEnabled && v !== null && Number(v) <= 0 ? null : v));
+
+  // ⭐ 찜하기 버튼 & 내 관심종목 바 동기화 + 🧠 1초 오닐 자동 진단 카드 렌더링
+  const curMarketObj = dashboardData && dashboardData[activeMarket];
+  if (typeof renderFavoritesBar === "function") renderFavoritesBar(activeMarket, curMarketObj, item);
+  if (typeof renderOneilVerdict === "function") renderOneilVerdict(item, curMarketObj, c, currency);
 
   // Chart.js 일봉 캔들스틱 커스텀 플러그인
   const candlestickPlugin = {
@@ -2236,6 +2244,17 @@ function renderStockChart(item, currency, stopRate) {
       fill: false,
     },
   ];
+  if (targetLineEnabled && target20Price > 0) {
+    chartDatasets.push({
+      label: "익절 목표 (+20%)",
+      data: Array(n).fill(target20Price),
+      borderColor: "#f59e0b",
+      borderWidth: 1.3,
+      borderDash: [5, 5],
+      pointRadius: 0,
+      fill: false,
+    });
+  }
   if (hasRS) {
     // 윌리엄 오닐 정석 RS 0 ~ 99 스케일로 정규화 (최신 값 = 실제 RS 점수)
     const validRs = c.rs_line.filter((v) => v !== null && v !== undefined && Number(v) > 0).map(Number);
@@ -2342,51 +2361,58 @@ function renderStockChart(item, currency, stopRate) {
     },
   });
 
-  // 🎯 왼쪽 Y축에 피벗선(녹색) · 손절선(빨강) 가격표 고정 배지 표시 플러그인
+  // 🎯 왼쪽 Y축에 익절(+20%, 금색) · 피벗(녹색) · 손절(빨강) · 현재가(파랑) 고정 배지 표시
   const pivotStopYAxisPlugin = {
     id: "pivotStopYAxisPlugin",
     afterDatasetsDraw(chart) {
-      if (item.is_index) return;
       const { ctx: g, chartArea, scales: { y } } = chart;
       if (!chartArea || !y) return;
 
       const fmtTag = (v) =>
-        currency === "KRW"
+        currency === "PT"
+          ? `${v.toLocaleString("en-US", { maximumFractionDigits: 1 })}p`
+          : currency === "KRW"
           ? Math.round(v).toLocaleString("ko-KR")
           : `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
       const tags = [];
-      if (pivot > 0) {
-        const py = y.getPixelForValue(pivot);
+      const addTag = (val, bg, fg, prio) => {
+        if (!val || val <= 0) return;
+        const py = y.getPixelForValue(val);
         if (Number.isFinite(py) && py >= chartArea.top - 10 && py <= chartArea.bottom + 10) {
           tags.push({
             rawY: Math.max(chartArea.top + 9, Math.min(chartArea.bottom - 9, py)),
-            text: fmtTag(pivot),
-            bg: "#10b981",
-            fg: "#022c22",
+            text: fmtTag(val),
+            bg,
+            fg,
+            prio,
           });
         }
+      };
+
+      const curP = Number(item.current_price || (c.close && c.close[n - 1]) || 0);
+      if (!item.is_index) {
+        if (targetLineEnabled && target20Price > 0) addTag(target20Price, "#f59e0b", "#020617", 1);
+        addTag(pivot, "#10b981", "#022c22", 2);
+        addTag(stopPrice, "#ef4444", "#ffffff", 3);
       }
-      if (stopPrice > 0) {
-        const sy = y.getPixelForValue(stopPrice);
-        if (Number.isFinite(sy) && sy >= chartArea.top - 10 && sy <= chartArea.bottom + 10) {
-          tags.push({
-            rawY: Math.max(chartArea.top + 9, Math.min(chartArea.bottom - 9, sy)),
-            text: fmtTag(stopPrice),
-            bg: "#ef4444",
-            fg: "#ffffff",
-          });
-        }
-      }
+      addTag(curP, "#38bdf8", "#020617", 4);
       if (!tags.length) return;
 
-      // 두 배지가 가까워 겹칠 경우 위·아래로 살짝 분리 (최소 19px 간격)
-      if (tags.length === 2) {
-        const diff = tags[1].rawY - tags[0].rawY;
-        if (Math.abs(diff) < 19) {
-          const mid = (tags[0].rawY + tags[1].rawY) / 2;
-          tags[0].rawY = Math.max(chartArea.top + 9, mid - 10);
-          tags[1].rawY = Math.min(chartArea.bottom - 9, tags[0].rawY + 19);
+      // 위→아래 정렬 후 겹치지 않게 최소 18px 간격 확보
+      tags.sort((a, b) => a.rawY - b.rawY);
+      const minGap = 18;
+      for (let k = 1; k < tags.length; k++) {
+        if (tags[k].rawY - tags[k - 1].rawY < minGap) {
+          tags[k].rawY = tags[k - 1].rawY + minGap;
+        }
+      }
+      if (tags[tags.length - 1].rawY > chartArea.bottom - 9) {
+        tags[tags.length - 1].rawY = chartArea.bottom - 9;
+        for (let k = tags.length - 2; k >= 0; k--) {
+          if (tags[k + 1].rawY - tags[k].rawY < minGap) {
+            tags[k].rawY = Math.max(chartArea.top + 9, tags[k + 1].rawY - minGap);
+          }
         }
       }
 
@@ -2394,11 +2420,11 @@ function renderStockChart(item, currency, stopRate) {
       g.font = "bold 10.5px sans-serif";
       g.textAlign = "right";
       g.textBaseline = "middle";
-      const boxH = 17;
+      const boxH = 16.5;
       const rightX = chartArea.left - 4;
       tags.forEach((t) => {
-        const tw = g.measureText(t.text).width + 10;
-        const boxW = Math.min(chartArea.left - 5, Math.max(52, tw));
+        const tw = g.measureText(t.text).width + 9;
+        const boxW = Math.min(chartArea.left - 5, Math.max(50, tw));
         const bx = Math.max(1, rightX - boxW);
         const by = t.rawY - boxH / 2;
         g.fillStyle = t.bg;
@@ -2864,6 +2890,188 @@ if (logScaleBtn) {
     syncLogLabel();
     renderMarket(activeMarket);
   });
+}
+
+// 🎯 +20% 익절 목표선 토글 버튼
+const targetLineBtn = document.getElementById("btn-target-line");
+if (targetLineBtn) {
+  const syncTargetLabel = () => {
+    targetLineBtn.textContent = targetLineEnabled ? "🎯 +20% 익절선 ON" : "🎯 +20% 익절선 OFF";
+    targetLineBtn.style.borderColor = targetLineEnabled ? "#f59e0b" : "#64748b";
+    targetLineBtn.style.color = targetLineEnabled ? "#fcd34d" : "#94a3b8";
+  };
+  syncTargetLabel();
+  targetLineBtn.addEventListener("click", () => {
+    targetLineEnabled = !targetLineEnabled;
+    localStorage.setItem("oneil_target_line", String(targetLineEnabled));
+    syncTargetLabel();
+    renderMarket(activeMarket);
+  });
+}
+
+// ⭐ 내 관심종목 (찜하기) — PC·스마트폰 클라우드 자동 동기화
+function getFavList(marketKey) {
+  if (!simState[marketKey]) return [];
+  if (!Array.isArray(simState[marketKey].favorites)) simState[marketKey].favorites = [];
+  return simState[marketKey].favorites;
+}
+
+function toggleFavoriteStock(marketKey, sym) {
+  if (!sym) return;
+  const list = getFavList(marketKey);
+  const idx = list.indexOf(sym);
+  if (idx >= 0) list.splice(idx, 1);
+  else list.unshift(sym);
+  if (list.length > 15) list.length = 15;
+  saveSimState();
+  renderMarket(activeMarket);
+}
+
+function renderFavoritesBar(marketKey, m, activeItem) {
+  const favBtn = document.getElementById("btn-fav-stock");
+  const bar = document.getElementById("fav-stocks-bar");
+  const list = getFavList(marketKey);
+  const curSym = activeItem ? activeItem.symbol : selectedSymbol;
+
+  if (favBtn) {
+    if (!activeItem || activeItem.is_index) {
+      favBtn.style.display = "none";
+    } else {
+      favBtn.style.display = "";
+      const isFav = list.includes(curSym);
+      favBtn.textContent = isFav ? "⭐ 찜 완료" : "☆ 찜하기";
+      favBtn.style.background = isFav ? "rgba(250,204,21,0.18)" : "";
+      favBtn.style.borderColor = isFav ? "#facc15" : "#64748b";
+      favBtn.style.color = isFav ? "#fde047" : "#cbd5e1";
+    }
+  }
+
+  if (!bar) return;
+  if (!list.length || !m) {
+    bar.style.display = "none";
+    bar.innerHTML = "";
+    return;
+  }
+  const allItems = [...(m.watchlist || []), ...(m.index_charts || [])];
+  const cur = m.currency || (marketKey === "kr" ? "KRW" : "USD");
+  const chips = list.map((sym) => {
+    const found = allItems.find((w) => w.symbol === sym);
+    const label = found ? `${found.name || sym} (${sym})` : sym;
+    const priceStr = found ? ` · ${formatMoney(found.current_price, cur)}` : "";
+    const activeStyle = sym === curSym
+      ? "background:rgba(250,204,21,0.24);border-color:#facc15;color:#fef08a;"
+      : "background:rgba(15,23,42,0.85);border-color:#334155;color:#e2e8f0;";
+    return `<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid;cursor:pointer;font-weight:700;${activeStyle}" data-fav-jump="${sym}">⭐ ${label}${priceStr}<span data-fav-del="${sym}" title="찜 해제" style="color:#94a3b8;margin-left:2px;font-weight:900;">×</span></span>`;
+  }).join("");
+
+  bar.style.display = "flex";
+  bar.innerHTML = `<span style="color:#fde047;font-weight:800;white-space:nowrap;">⭐ 내 관심종목:</span>${chips}`;
+  bar.querySelectorAll("[data-fav-jump]").forEach((el) => {
+    el.addEventListener("click", (ev) => {
+      const delSym = ev.target && ev.target.getAttribute("data-fav-del");
+      if (delSym) {
+        ev.stopPropagation();
+        toggleFavoriteStock(marketKey, delSym);
+        return;
+      }
+      const sym = el.getAttribute("data-fav-jump");
+      const target = allItems.find((w) => w.symbol === sym);
+      if (target) {
+        selectedSymbol = sym;
+        customOrderItem = null;
+        renderMarket(activeMarket);
+      }
+    });
+  });
+}
+
+const favStockBtn = document.getElementById("btn-fav-stock");
+if (favStockBtn) {
+  favStockBtn.addEventListener("click", () => {
+    if (selectedSymbol) toggleFavoriteStock(activeMarket, selectedSymbol);
+  });
+}
+
+// 🧠 오닐 1초 자동 진단 한 줄 카드 (실적 + 50일선 + 거래량 + 과열 + 시장 종합)
+function renderOneilVerdict(item, m, c, currency) {
+  const el = document.getElementById("oneil-verdict-bar");
+  if (!el || !item || !c || !c.close || !c.close.length) {
+    if (el) el.style.display = "none";
+    return;
+  }
+
+  const len = c.close.length;
+  const curP = Number(item.current_price || c.close[len - 1] || 0);
+  const ma50Last = Number((c.ma50 && c.ma50[len - 1]) || 0);
+  const ma200Last = Number((c.ma200 && c.ma200[len - 1]) || 0);
+  const vLast = Number((c.volume && c.volume[len - 1]) || 0);
+  const vmLast = Number((c.vol_ma50 && c.vol_ma50[len - 1]) || 0);
+  const opLast = Number((c.open && c.open[len - 1]) || curP);
+  const prevCl = Number(c.close[Math.max(0, len - 2)] || curP);
+  const isDown = curP < opLast || curP < prevCl;
+
+  let tone = "warn"; // good | warn | danger
+  let msg = "";
+
+  if (item.is_index) {
+    const below50 = ma50Last > 0 && curP < ma50Last;
+    const below200 = ma200Last > 0 && curP < ma200Last;
+    const heavySell = isDown && vmLast > 0 && vLast >= vmLast * 0.98;
+    if (below50 && below200) {
+      tone = "danger";
+      msg = `🧠 오닐 1초 지수 진단: 🔴 50일선·200일선 모두 아래${heavySell ? " + 기관 매도 거래량 유입" : ""} — 신규 매수 자제 · 현금 100% 방어 구간!`;
+    } else if (below50) {
+      tone = "warn";
+      msg = `🧠 오닐 1초 지수 진단: 🟡 50일선 아래 조정 중 — 대량 빨간 거래량(FTD)과 50일선 회복 확인 전까지 관망!`;
+    } else {
+      tone = "good";
+      msg = `🧠 오닐 1초 지수 진단: 🟢 50일선 위 우상향 추세 유지 — 1등 주도주(RS 85+ · ROE 19%+) 피벗 돌파 감시!`;
+    }
+  } else {
+    const pivot = Number(item.pivot_price || 0);
+    const gapPct = pivot > 0 ? ((curP - pivot) / pivot) * 100 : 0;
+    const ma50Dist = ma50Last > 0 ? ((curP - ma50Last) / ma50Last) * 100 : 0;
+    const roe = item.roe !== null && item.roe !== undefined ? Number(item.roe) : null;
+    const inst = item.inst_own_pct !== null && item.inst_own_pct !== undefined ? Number(item.inst_own_pct) : null;
+    const mktStatus = String((m && m.market_status) || "");
+    const isBullMkt = mktStatus.includes("강세") || mktStatus.includes("UPTREND");
+    const target20 = pivot > 0 ? formatMoney(pivot * 1.2, currency) : "-";
+
+    if (ma50Dist >= 35) {
+      tone = "danger";
+      msg = `🧠 오닐 1초 진단: 🔥 초과열 위험 (50일선 대비 +${Math.round(ma50Dist)}%) — 이미 너무 급등해 고점 물릴 위험 극대! 추격 매수 금지!`;
+    } else if (roe !== null && roe < 19) {
+      tone = "danger";
+      msg = `🧠 오닐 1초 진단: ⚠️ 실적 기준 미달 (ROE ${roe}%${inst !== null ? ` · 기관 ${inst}%` : ""}) — 오닐 정석(ROE 19%+) 탈락, 차트가 반등해도 패스!`;
+    } else if (isDown && vmLast > 0 && vLast >= vmLast * 1.03 && gapPct < -9) {
+      tone = "danger";
+      msg = `🧠 오닐 1초 진단: 🔴 기관 투매 · 돌파 실패 (피벗 대비 ${gapPct.toFixed(1)}%) — 평균 이상 매도 거래량 출회, 매수 금지!`;
+    } else if (ma50Last > 0 && curP < ma50Last * 0.98) {
+      tone = "danger";
+      msg = `🧠 오닐 1초 진단: ⬇️ 50일선 아래 약세 추세 — 50일선 회복 및 새 베이스 형성 전까지 관망!`;
+    } else if (gapPct >= -10 && gapPct <= 5 && isDown && vmLast > 0 && vLast < vmLast * 0.96) {
+      tone = isBullMkt ? "good" : "warn";
+      msg = `🧠 오닐 1초 진단: ✅ 1군 관심후보 · 건전 눌림목 (거래량 감소 · RS ${item.rs_rating}) — ${isBullMkt ? `피벗 ${formatMoney(pivot, currency)} 돌파 시 매수 주목 (목표 +20%: ${target20})` : `시장 초록불(🟢) 전환 + 피벗 ${formatMoney(pivot, currency)} 돌파 대기!`}`;
+    } else if (gapPct >= 0 && gapPct <= 5) {
+      tone = isBullMkt ? "good" : "warn";
+      msg = `🧠 오닐 1초 진단: 🎯 피벗 돌파 존 (+${gapPct.toFixed(1)}% · 목표 +20%: ${target20}) — ${isBullMkt ? "거래량 +40% 이상 폭발 시 정석 매수 타점!" : "종목은 좋으나 현재 시장 경고 구간 — 강세장 전환 대기!"}`;
+    } else {
+      tone = "warn";
+      msg = `🧠 오닐 1초 진단: 👀 관망 대기 (피벗 대비 ${gapPct >= 0 ? "+" : ""}${gapPct.toFixed(1)}% · RS ${item.rs_rating}) — 피벗 ${formatMoney(pivot, currency)} 돌파 여부 확인!`;
+    }
+  }
+
+  const styles = {
+    good: { bg: "rgba(16, 185, 129, 0.14)", bd: "rgba(16, 185, 129, 0.5)", fg: "#6ee7b7" },
+    warn: { bg: "rgba(250, 204, 21, 0.12)", bd: "rgba(250, 204, 21, 0.45)", fg: "#fde047" },
+    danger: { bg: "rgba(239, 68, 68, 0.14)", bd: "rgba(239, 68, 68, 0.5)", fg: "#fca5a5" },
+  }[tone];
+
+  el.style.display = "block";
+  el.style.background = styles.bg;
+  el.style.border = `1px solid ${styles.bd}`;
+  el.style.color = styles.fg;
+  el.textContent = msg;
 }
 
 // 📐 차트 패턴 오버레이 ON/OFF 토글 버튼
