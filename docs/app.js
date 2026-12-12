@@ -1244,27 +1244,26 @@ function scoreOneilCandidate(w, mp) {
   }
   const ma50ExtPct = lastMa50 ? ((Number(w.current_price || 0) - lastMa50) / lastMa50) * 100 : 0;
   const isOverextended = ma50ExtPct >= 35; // 50일선 대비 +35% 이상 초과열
+  const isFailedOrFar = gap < -10 || gap > 5; // 피벗 -10% 미만(돌파 실패·깊은 조정) 또는 +5% 초과(추격 과열)
   const roeOk19 = w.roe_pct != null && Number(w.roe_pct) >= 19; // 최소 ROE 19% 이상 엄격 기준
-  const eligibleTop3 = roeOk19 && !isOverextended;
+  const eligibleTop3 = roeOk19 && !isOverextended && !isFailedOrFar && rsNum >= 70;
 
-  // 1순위: ROE 19%+ & 비과열 & 피벗 적정 매수권(0~+5%) / 2순위: 돌파 임박(-7~-0.1%) / 초과열·ROE 19% 미만은 TOP 1~3 영구 차단!
+  // 1순위: ROE 19%+ & 비과열 & 피벗 적정 매수권(0~+5%) / 2순위: 돌파 임박(-10~-0.1%) / 돌파실패·과열·ROE 19% 미만은 TOP 1~3 영구 차단!
   if (!eligibleTop3) {
-    rankScore -= isOverextended ? 500 : 300;
-  } else if (gap >= 0 && gap <= 5 && rsNum >= 70) {
+    rankScore -= isOverextended ? 500 : (isFailedOrFar ? 400 : 300);
+  } else if (gap >= 0 && gap <= 5) {
     rankScore += 1000;
-  } else if (gap >= -7 && gap < 0 && rsNum >= 70) {
+  } else if (gap >= -7 && gap < 0) {
     rankScore += 500;
-  } else if (gap > 5) {
-    rankScore -= 2;
   } else {
-    rankScore -= 3;
+    rankScore += 200; // -10% ~ -7.1% 관찰 임박
   }
 
   if (w.earnings_days_left != null && w.earnings_days_left >= 0 && w.earnings_days_left <= 7) {
     rankScore -= 8; // 실적 발표 D-7 이내 감점
   }
   rankScore += rsNum * 0.05;
-  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk, isOverextended, ma50ExtPct, eligibleTop3 };
+  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk, isOverextended, isFailedOrFar, ma50ExtPct, eligibleTop3 };
 }
 
 function renderMarket(marketKey) {
@@ -1533,7 +1532,8 @@ function renderMarket(marketKey) {
         });
       });
     } else {
-      top3Bar.style.display = "none";
+      top3Bar.style.display = "block";
+      top3Bar.innerHTML = `<div style="padding:10px 14px;border-radius:10px;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.45);color:#fde047;font-size:12.5px;font-weight:800;text-align:center;">🛡️ 현재 오닐 정석 기준 (ROE 19%+ · 비과열 · 피벗 -10% ~ +5%)을 통과한 매수 후보가 없습니다 — 현금 보유 &amp; 관망!</div>`;
     }
   }
 
@@ -1609,7 +1609,9 @@ function renderMarket(marketKey) {
       const stObj = scoredList.find((e) => e.w.symbol === w.symbol)?.st;
       const extBadge = stObj && stObj.isOverextended
         ? `<span class="pat-tag" style="border-color:#f87171;color:#fca5a5;background:rgba(239,68,68,0.16);" title="50일선 대비 +${stObj.ma50ExtPct.toFixed(0)}% 초과열 (오닐 매수 주의)">🔥 과열+${stObj.ma50ExtPct.toFixed(0)}%</span>`
-        : "";
+        : (stObj && Number(w.gap_to_pivot_pct ?? 0) < -10
+          ? `<span class="pat-tag" style="border-color:#94a3b8;color:#cbd5e1;background:rgba(148,163,184,0.12);" title="피벗 대비 ${Number(w.gap_to_pivot_pct).toFixed(1)}% (돌파 실패/이격 과다)">⏳ 이탈 ${Number(w.gap_to_pivot_pct).toFixed(0)}%</span>`
+          : "");
       return `
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
         <td>${rankBadge}<strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}${earningsBadgeHtml(w)}${extBadge}</td>
