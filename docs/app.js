@@ -1466,8 +1466,8 @@ function renderMarket(marketKey) {
       const tag8w = h.hold_8w && heldDays < 56 ? `<span class="tag-8w">🚀 8주보유(D-${56 - heldDays})</span>` : "";
       const tagPyr = r >= 2.0 && r <= 3.5 ? `<span class="tag-pyr">🔺 불타기 적정</span>` : "";
       return `
-        <tr>
-          <td><strong>${h.name || h.symbol}</strong> <span style="color:#9ca3af;">(${h.symbol})</span>${tag8w}${tagPyr}</td>
+        <tr class="holding-row" data-hold-sym="${h.symbol}" style="cursor:pointer;" title="클릭하면 ${h.name || h.symbol} 차트를 표시합니다">
+          <td>📈 <strong>${h.name || h.symbol}</strong> <span style="color:#9ca3af;">(${h.symbol})</span>${tag8w}${tagPyr}</td>
           <td>${privacyMode ? "••" : `${h.quantity}주`}</td>
           <td>${formatAccountMoney(h.avg_price, cur)}</td>
           <td>${formatMoney(h.current_price, cur)}</td>
@@ -1479,11 +1479,18 @@ function renderMarket(marketKey) {
             </div>
           </td>
           <td style="white-space:nowrap;">
-            <button type="button" class="btn-sell-sm half" onclick="executeSimSell('${h.symbol}', 0.5)">50%</button>
-            <button type="button" class="btn-sell-sm full" onclick="executeSimSell('${h.symbol}', 1.0)">전량</button>
+            <button type="button" class="btn-sell-sm half" onclick="event.stopPropagation();executeSimSell('${h.symbol}', 0.5)">50%</button>
+            <button type="button" class="btn-sell-sm full" onclick="event.stopPropagation();executeSimSell('${h.symbol}', 1.0)">전량</button>
           </td>
         </tr>`;
     }).join("");
+    holdTbody.querySelectorAll("tr.holding-row").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        const sym = tr.dataset.holdSym;
+        const hObj = holdings.find((x) => x.symbol === sym);
+        if (hObj) openHoldingChart(hObj, marketKey, cur, stopRate);
+      });
+    });
   }
 
   // 5. CAN SLIM 관심종목 — 오닐 매수 순위순(1위 ➔ 2위 ➔ 3위 ...) 정렬 (+ 하단에 지수 차트 행)
@@ -3461,6 +3468,146 @@ function startLiveMarketClock() {
   setInterval(tick, 1000);
 }
 startLiveMarketClock();
+
+// 📈 보유 종목 클릭 시 즉시 오닐 차트 표시 (관심종목 외 보유 종목은 실시간 야후 파이낸스 일봉 로드)
+const liveHoldingChartCache = {};
+
+function buildChartIndicators(dates, open, high, low, close, volume) {
+  const n = close.length;
+  const sma = (arr, win) =>
+    arr.map((_, i) => {
+      if (i + 1 < win) return null;
+      let sum = 0, cnt = 0;
+      for (let k = i - win + 1; k <= i; k++) {
+        if (arr[k] != null && Number.isFinite(arr[k])) { sum += arr[k]; cnt++; }
+      }
+      return cnt ? sum / cnt : null;
+    });
+  const ma50 = sma(close, 50);
+  const ma200 = sma(close, 200);
+  const bb_mid = sma(close, 20);
+  const bb_upper = close.map((_, i) => {
+    if (bb_mid[i] == null || i < 19) return null;
+    let sq = 0;
+    for (let k = i - 19; k <= i; k++) sq += Math.pow((close[k] || bb_mid[i]) - bb_mid[i], 2);
+    return bb_mid[i] + 2 * Math.sqrt(sq / 20);
+  });
+  const bb_lower = close.map((_, i) => {
+    if (bb_mid[i] == null || i < 19) return null;
+    let sq = 0;
+    for (let k = i - 19; k <= i; k++) sq += Math.pow((close[k] || bb_mid[i]) - bb_mid[i], 2);
+    return bb_mid[i] - 2 * Math.sqrt(sq / 20);
+  });
+  const vol_ma50 = sma(volume, 50);
+  const up_day = close.map((c, i) => Number(c || 0) >= Number(open[i] || 0));
+  const sliceStart = Math.max(0, n - 155);
+  return {
+    dates: dates.slice(sliceStart),
+    open: open.slice(sliceStart),
+    high: high.slice(sliceStart),
+    low: low.slice(sliceStart),
+    close: close.slice(sliceStart),
+    volume: volume.slice(sliceStart),
+    ma50: ma50.slice(sliceStart),
+    ma200: ma200.slice(sliceStart),
+    bb_upper: bb_upper.slice(sliceStart),
+    bb_mid: bb_mid.slice(sliceStart),
+    bb_lower: bb_lower.slice(sliceStart),
+    vol_ma50: vol_ma50.slice(sliceStart),
+    up_day: up_day.slice(sliceStart),
+    patterns: [],
+  };
+}
+
+async function fetchYahooChartJson(yahooSym) {
+  const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?range=1y&interval=1d`;
+  const proxies = [
+    `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+  ];
+  for (const url of proxies) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const r = data && data.chart && data.chart.result && data.chart.result[0];
+      if (r && r.timestamp && r.timestamp.length > 20) return r;
+    } catch (e) {}
+  }
+  return null;
+}
+
+async function openHoldingChart(h, marketKey, cur, stopRate) {
+  const sym = h.symbol;
+  const chartSection = document.getElementById("stock-chart-title");
+  if (chartSection) chartSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // 1) 대시보드 관심종목에 이미 차트가 있으면 즉시 표시
+  const m = dashboardData && dashboardData[marketKey];
+  const inWatch = (m && m.watchlist || []).find((w) => w.symbol === sym && w.chart && w.chart.dates && w.chart.dates.length);
+  if (inWatch) {
+    selectedSymbol = sym;
+    customOrderItem = null;
+    renderStockChart(inWatch, cur, stopRate);
+    return;
+  }
+
+  // 2) 캐시에 있으면 즉시 표시
+  const cacheKey = `${marketKey}:${sym}`;
+  if (liveHoldingChartCache[cacheKey]) {
+    selectedSymbol = sym;
+    renderStockChart(liveHoldingChartCache[cacheKey], cur, stopRate);
+    return;
+  }
+
+  // 3) 관심종목 외 보유 종목 → 야후 파이낸스에서 1년 일봉 실시간 로드
+  const titleEl = document.getElementById("stock-chart-title");
+  const metaEl = document.getElementById("stock-chart-meta");
+  if (titleEl) titleEl.textContent = `⏳ ${h.name || sym} (${sym}) 차트 불러오는 중...`;
+  if (metaEl) metaEl.textContent = "최근 1년 일봉·주봉 데이터를 가져오고 있습니다";
+
+  const candidates = marketKey === "kr" && /^\d{6}$/.test(sym) ? [`${sym}.KS`, `${sym}.KQ`] : [sym];
+  let yahooResult = null;
+  for (const ys of candidates) {
+    yahooResult = await fetchYahooChartJson(ys);
+    if (yahooResult) break;
+  }
+
+  if (!yahooResult) {
+    if (titleEl) titleEl.textContent = `⚠️ ${h.name || sym} (${sym}) 차트 로드 실패`;
+    if (metaEl) metaEl.textContent = "잠시 후 다시 클릭해 주세요";
+    return;
+  }
+
+  const ts = yahooResult.timestamp || [];
+  const q = (yahooResult.indicators && yahooResult.indicators.quote && yahooResult.indicators.quote[0]) || {};
+  const dates = [], open = [], high = [], low = [], close = [], volume = [];
+  for (let i = 0; i < ts.length; i++) {
+    const cl = q.close && q.close[i];
+    if (cl == null || !Number.isFinite(cl)) continue;
+    dates.push(new Date(ts[i] * 1000).toISOString().slice(0, 10));
+    open.push(q.open && q.open[i] != null ? q.open[i] : cl);
+    high.push(q.high && q.high[i] != null ? q.high[i] : cl);
+    low.push(q.low && q.low[i] != null ? q.low[i] : cl);
+    close.push(cl);
+    volume.push(q.volume && q.volume[i] != null ? q.volume[i] : 0);
+  }
+  const chartObj = buildChartIndicators(dates, open, high, low, close, volume);
+  const latestP = close.length ? close[close.length - 1] : Number(h.current_price || h.avg_price || 0);
+  const avgP = Number(h.avg_price || latestP);
+  const holdingItem = {
+    symbol: sym,
+    name: h.name || sym,
+    current_price: latestP,
+    pivot_price: avgP,
+    stop_loss_price: avgP * stopRate,
+    rs_rating: "-",
+    chart: chartObj,
+  };
+  liveHoldingChartCache[cacheKey] = holdingItem;
+  selectedSymbol = sym;
+  renderStockChart(holdingItem, cur, stopRate);
+}
 
 initDashboard();
 setInterval(() => { fetchLatestData(); }, 60000); // 1분마다 최신 시세·수익률 자동 재반영
