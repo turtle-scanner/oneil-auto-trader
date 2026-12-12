@@ -1887,8 +1887,144 @@ function renderStockChart(item, currency, stopRate) {
     },
   };
 
-  // 📐 윌리엄 오닐 차트 패턴 오버레이 (컵&핸들 / 이중바닥 / 평평한 베이스 / 깃발형)
-  const patterns = Array.isArray(c.patterns) ? c.patterns : [];
+  // 📐 윌리엄 오닐 차트 패턴 오버레이 (현재 진행형 + 과거 돌파 완료 패턴 포함)
+  const detectPastPatternsInChart = (chartObj, existing) => {
+    const H = chartObj.high || chartObj.close || [];
+    const L = chartObj.low || chartObj.close || [];
+    const C = chartObj.close || [];
+    const len = C.length;
+    const bpw = isWeekly ? 1 : 5;
+    if (len < Math.round(9 * bpw)) return [];
+
+    const hasExisting = (iStart, iEnd) =>
+      existing.some((ep) => {
+        const s = ep.p ? ep.p.i : ep.points ? ep.points[0].i : ep.i0 ?? -1;
+        const e = ep.last ? ep.last.i : ep.r ? ep.r.i : ep.points ? ep.points[ep.points.length - 1].i : ep.i1 ?? -1;
+        return s >= 0 && e >= 0 && Math.max(s, iStart) <= Math.min(e, iEnd);
+      });
+
+    const lastClose = Number(C[len - 1] || 0);
+    const minW = Math.round(5 * bpw);
+    const maxW = Math.round(20 * bpw);
+    const tailGap = Math.max(1, Math.round(1.5 * bpw));
+    let bestCup = null;
+    let bestFlat = null;
+
+    // 1) 과거 돌파 완료 컵 베이스 탐색 (깊이 11% ~ 38%, 기간 5~20주)
+    for (let i = Math.round(2 * bpw); i < len - minW - tailGap; i++) {
+      const hL = Number(H[i] || 0);
+      if (hL <= 0) continue;
+      const win = Math.max(2, Math.round(2 * bpw));
+      let isPeak = true;
+      for (let k = Math.max(0, i - win); k <= Math.min(len - 1, i + win); k++) {
+        if (Number(H[k] || 0) > hL * 1.005) { isPeak = false; break; }
+      }
+      if (!isPeak) continue;
+
+      // 오른쪽 돌파점 탐색 (왼쪽 고점 회복/돌파한 첫 지점)
+      let rIdx = -1;
+      let minLow = Infinity;
+      let bIdx = -1;
+      for (let j = i + 1; j <= Math.min(len - 1 - tailGap, i + maxW); j++) {
+        const lj = Number(L[j] || C[j] || Infinity);
+        if (lj > 0 && lj < minLow) { minLow = lj; bIdx = j; }
+        if (j - i >= minW && bIdx > i && bIdx < j) {
+          const cj = Number(C[j] || 0);
+          const hj = Number(H[j] || 0);
+          if (cj >= hL * 0.985 || hj >= hL * 1.01) {
+            rIdx = j;
+            break;
+          }
+        }
+      }
+      if (rIdx < 0 || bIdx < 0) continue;
+      if (hasExisting(i, rIdx)) continue;
+
+      const depth = ((hL - minLow) / hL) * 100;
+      const weeks = Math.round(((rIdx - i) / bpw) * 10) / 10;
+      if (depth < 11 || depth > 38) continue;
+
+      // 돌파 이후 실제 상승 확인 (+4% 이상)
+      let maxAfter = 0;
+      for (let m = rIdx; m < len; m++) {
+        const hm = Number(H[m] || C[m] || 0);
+        if (hm > maxAfter) maxAfter = hm;
+      }
+      const gainPct = ((maxAfter - hL) / hL) * 100;
+      if (gainPct < 4) continue;
+
+      const curGain = lastClose > 0 ? ((lastClose - hL) / hL) * 100 : gainPct;
+      const score = rIdx * 2 + (depth >= 14 && depth <= 30 ? 30 : 10) + Math.min(25, gainPct * 0.5);
+      if (!bestCup || score > bestCup._score) {
+        bestCup = {
+          _score: score,
+          type: "cup_handle",
+          is_past: true,
+          color: "#22d3ee",
+          label: `과거 돌파 · 컵 베이스 (+${Math.round(curGain > 0 ? curGain : gainPct)}%)`,
+          detail: `깊이 ${depth.toFixed(1)}% · ${weeks}주 · 돌파 후 최고 +${gainPct.toFixed(1)}%`,
+          pivot: hL,
+          p: { i, price: hL },
+          m: { i: bIdx, price: minLow },
+          r: { i: rIdx, price: Math.max(Number(C[rIdx] || hL), hL) },
+        };
+      }
+    }
+
+    // 2) 과거 컵이 없으면 과거 평평한 베이스 탐색 (깊이 6% ~ 16%, 기간 5~14주)
+    if (!bestCup) {
+      for (let i = Math.round(2 * bpw); i < len - minW - tailGap; i++) {
+        for (let j = i + minW; j <= Math.min(len - 1 - tailGap, i + Math.round(14 * bpw)); j++) {
+          if (hasExisting(i, j)) continue;
+          let hi = 0, lo = Infinity;
+          for (let k = i; k <= j; k++) {
+            const hk = Number(H[k] || C[k] || 0);
+            const lk = Number(L[k] || C[k] || Infinity);
+            if (hk > hi) hi = hk;
+            if (lk < lo) lo = lk;
+          }
+          if (hi <= 0 || !Number.isFinite(lo)) continue;
+          const depth = ((hi - lo) / hi) * 100;
+          if (depth < 6 || depth > 16) continue;
+          const nextC = Number(C[Math.min(len - 1, j + Math.max(1, Math.round(bpw)))] || 0);
+          if (nextC < hi * 1.01) continue;
+          let maxAfter = 0;
+          for (let m = j + 1; m < len; m++) {
+            const hm = Number(H[m] || C[m] || 0);
+            if (hm > maxAfter) maxAfter = hm;
+          }
+          const gainPct = ((maxAfter - hi) / hi) * 100;
+          if (gainPct < 5) continue;
+          const weeks = Math.round(((j - i) / bpw) * 10) / 10;
+          const score = j * 2 + Math.min(25, gainPct * 0.5);
+          if (!bestFlat || score > bestFlat._score) {
+            bestFlat = {
+              _score: score,
+              type: "flat_base",
+              is_past: true,
+              color: "#22d3ee",
+              label: `과거 돌파 · 평평한 베이스 (+${Math.round(gainPct)}%)`,
+              detail: `깊이 ${depth.toFixed(1)}% · ${weeks}주 · 돌파 후 최고 +${gainPct.toFixed(1)}%`,
+              pivot: hi,
+              i0: i,
+              i1: j,
+              high: hi,
+              low: lo,
+            };
+          }
+        }
+      }
+    }
+
+    const found = bestCup || bestFlat;
+    if (!found) return [];
+    delete found._score;
+    return [found];
+  };
+
+  const basePatterns = Array.isArray(c.patterns) ? c.patterns : [];
+  const pastPatterns = detectPastPatternsInChart(c, basePatterns);
+  const patterns = [...basePatterns, ...pastPatterns];
   updatePatternLegend(patterns, currency);
   const patternOverlayPlugin = {
     id: "patternOverlayPlugin",
@@ -1951,10 +2087,10 @@ function renderStockChart(item, currency, stopRate) {
         g.beginPath();
         g.rect(chartArea.left, chartArea.top, chartArea.right - chartArea.left, chartArea.bottom - chartArea.top);
         g.clip();
-        g.lineWidth = 2.4;
+        g.lineWidth = pt.is_past ? 2.1 : 2.4;
         g.strokeStyle = color;
         g.lineJoin = "round";
-        g.setLineDash([]);
+        g.setLineDash(pt.is_past ? [6, 4] : []);
         let lx = 0, ly = 0;
 
         if (pt.type === "cup_handle") {
