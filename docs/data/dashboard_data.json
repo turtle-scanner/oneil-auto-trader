@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 13:49:30 KST",
+  "updated_at": "2026-12-12 04:00:08 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -35,12 +35,12 @@
         "pivot_price": 348000.0,
         "stop_loss_price": 323640.0,
         "gap_to_pivot_pct": -2.44,
-        "volume_ratio": 0.57,
+        "volume_ratio": 0.6,
         "distance_52w_pct": -2.4,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "베이스 깊이 부적합(36.2%) / 피벗(348,000.00) 미돌파 / 거래량 부족(57%)",
+        "reason": "베이스 깊이 부적합(36.2%) / 피벗(348,000.00) 미돌파 / 거래량 부족(60%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -1925,7 +1925,7 @@
             108371.0,
             64400.0,
             89959.0,
-            61699.0
+            65367.0
           ],
           "vol_ma50": [
             92043.0,
@@ -2077,7 +2077,7 @@
             107481.0,
             107837.0,
             108437.0,
-            107891.0
+            107964.0
           ],
           "up_day": [
             true,
@@ -2255,12 +2255,12 @@
         "pivot_price": 1338000.0,
         "stop_loss_price": 1244340.0,
         "gap_to_pivot_pct": -33.11,
-        "volume_ratio": 0.65,
+        "volume_ratio": 0.64,
         "distance_52w_pct": -63.0,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -63.0% / 베이스 깊이 부적합(44.5%) / 피벗(1,338,000.00) 미돌파 / 거래량 부족(65%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -63.0% / 베이스 깊이 부적합(44.5%) / 피벗(1,338,000.00) 미돌파 / 거래량 부족(64%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -4086,7 +4086,7 @@
             715331.0,
             386450.0,
             737926.0,
-            551153.0
+            548283.0
           ],
           "vol_ma50": [
             789443.0,
@@ -4238,7 +4238,7 @@
             854190.0,
             848720.0,
             851772.0,
-            852694.0
+            852636.0
           ],
           "up_day": [
             false,
@@ -4416,7 +4416,7 @@
         "pivot_price": 299000.0,
         "stop_loss_price": 278070.0,
         "gap_to_pivot_pct": -7.36,
-        "volume_ratio": 2.02,
+        "volume_ratio": 1.95,
         "distance_52w_pct": -28.7,
         "is_breakout": false,
         "stage2_trend": true,
@@ -6274,7 +6274,7 @@
             985050.0,
             624862.0,
             977420.0,
-            652695.0
+            629402.0
           ],
           "vol_ma50": [
             293223.0,
@@ -6426,7 +6426,7 @@
             294968.0,
             305630.0,
             322786.0,
-            333366.0
+            332900.0
           ],
           "up_day": [
             false,
@@ -6604,12 +6604,12 @@
         "pivot_price": 619000.0,
         "stop_loss_price": 575670.0,
         "gap_to_pivot_pct": -7.59,
-        "volume_ratio": 0.85,
+        "volume_ratio": 0.78,
         "distance_52w_pct": -35.0,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -35.0% / 피벗(619,000.00) 미돌파 / 거래량 부족(85%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -35.0% / 피벗(619,000.00) 미돌파 / 거래량 부족(78%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -8491,7 +8491,7 @@
             290979.0,
             166560.0,
             191572.0,
-            171547.0
+            157683.0
           ],
           "vol_ma50": [
             243169.0,
@@ -8643,7 +8643,7 @@
             200786.0,
             201024.0,
             202716.0,
-            202970.0
+            202693.0
           ],
           "up_day": [
             true,
@@ -8816,17 +8816,17 @@
       {
         "symbol": "003490",
         "name": "대한항공",
-        "rs_rating": 94.6,
+        "rs_rating": 94.5,
         "current_price": 31300.0,
         "pivot_price": 32950.0,
         "stop_loss_price": 30643.0,
         "gap_to_pivot_pct": -5.01,
-        "volume_ratio": 1.2,
+        "volume_ratio": 1.04,
         "distance_52w_pct": -5.0,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(32,950.00) 미돌파 / 거래량 부족(120%)",
+        "reason": "피벗(32,950.00) 미돌파 / 거래량 부족(104%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -10723,7 +10723,7 @@
             1668660.0,
             1075190.0,
             2236355.0,
-            2990393.0
+            2589502.0
           ],
           "vol_ma50": [
             2455567.0,
@@ -10875,7 +10875,7 @@
             2526811.0,
             2491104.0,
             2498841.0,
-            2505678.0
+            2497660.0
           ],
           "up_day": [
             true,
@@ -11048,17 +11048,17 @@
       {
         "symbol": "068270",
         "name": "셀트리온",
-        "rs_rating": 93.5,
+        "rs_rating": 93.4,
         "current_price": 217500.0,
         "pivot_price": 227500.0,
         "stop_loss_price": 211575.0,
         "gap_to_pivot_pct": -4.4,
-        "volume_ratio": 0.83,
+        "volume_ratio": 0.73,
         "distance_52w_pct": -9.0,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 피벗(227,500.00) 미돌파 / 거래량 부족(83%)",
+        "reason": "50/200일선 정배열 미달 / 피벗(227,500.00) 미돌파 / 거래량 부족(73%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -12926,7 +12926,7 @@
             355321.0,
             326755.0,
             525914.0,
-            463898.0
+            408809.0
           ],
           "vol_ma50": [
             565702.0,
@@ -13078,7 +13078,7 @@
             551390.0,
             552568.0,
             557119.0,
-            559356.0
+            558254.0
           ],
           "up_day": [
             false,
@@ -13251,17 +13251,17 @@
       {
         "symbol": "011200",
         "name": "HMM",
-        "rs_rating": 92.4,
+        "rs_rating": 92.3,
         "current_price": 23800.0,
         "pivot_price": 25100.0,
         "stop_loss_price": 23343.0,
         "gap_to_pivot_pct": -5.18,
-        "volume_ratio": 0.8,
+        "volume_ratio": 0.73,
         "distance_52w_pct": -5.2,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(25,100.00) 미돌파 / 거래량 부족(80%)",
+        "reason": "피벗(25,100.00) 미돌파 / 거래량 부족(73%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -15143,7 +15143,7 @@
             866011.0,
             2001291.0,
             2136827.0,
-            1175742.0
+            1077343.0
           ],
           "vol_ma50": [
             2118278.0,
@@ -15295,7 +15295,7 @@
             1415662.0,
             1442355.0,
             1473597.0,
-            1481254.0
+            1479286.0
           ],
           "up_day": [
             false,
@@ -15460,7 +15460,7 @@
         "inst_own_pct": 47.4,
         "sector": "산업재",
         "earnings_date": "2027-02-10",
-        "earnings_days_left": 61,
+        "earnings_days_left": 60,
         "acc_dis_grade": "A",
         "inst_pass": true,
         "inst_label": "기관 47% · 매집 A"
@@ -15468,17 +15468,17 @@
       {
         "symbol": "090430",
         "name": "아모레퍼시픽",
-        "rs_rating": 91.3,
+        "rs_rating": 91.2,
         "current_price": 142400.0,
         "pivot_price": 152800.0,
         "stop_loss_price": 142104.0,
         "gap_to_pivot_pct": -6.81,
-        "volume_ratio": 0.74,
+        "volume_ratio": 0.65,
         "distance_52w_pct": -15.0,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -15.0% / 피벗(152,800.00) 미돌파 / 거래량 부족(74%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -15.0% / 피벗(152,800.00) 미돌파 / 거래량 부족(65%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -17334,7 +17334,7 @@
             110491.0,
             146062.0,
             211313.0,
-            140544.0
+            123370.0
           ],
           "vol_ma50": [
             251819.0,
@@ -17486,7 +17486,7 @@
             187463.0,
             187336.0,
             188655.0,
-            185975.0
+            185631.0
           ],
           "up_day": [
             false,
@@ -17659,12 +17659,12 @@
       {
         "symbol": "086280",
         "name": "현대글로비스",
-        "rs_rating": 90.2,
+        "rs_rating": 90.1,
         "current_price": 213000.0,
         "pivot_price": 226000.0,
         "stop_loss_price": 210180.0,
         "gap_to_pivot_pct": -5.75,
-        "volume_ratio": 2.02,
+        "volume_ratio": 2.04,
         "distance_52w_pct": -26.2,
         "is_breakout": false,
         "stage2_trend": false,
@@ -19551,7 +19551,7 @@
             105331.0,
             258275.0,
             137181.0,
-            266773.0
+            268198.0
           ],
           "vol_ma50": [
             237957.0,
@@ -19703,7 +19703,7 @@
             128646.0,
             131154.0,
             131760.0,
-            134311.0
+            134340.0
           ],
           "up_day": [
             false,
@@ -19876,17 +19876,17 @@
       {
         "symbol": "000660",
         "name": "SK하이닉스",
-        "rs_rating": 89.1,
+        "rs_rating": 89.0,
         "current_price": 1165000.0,
         "pivot_price": 1556857.53,
         "stop_loss_price": 1447878.0,
         "gap_to_pivot_pct": -25.17,
-        "volume_ratio": 0.87,
+        "volume_ratio": 0.8,
         "distance_52w_pct": -60.2,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -60.2% / 베이스 깊이 부적합(35.3%) / 피벗(1,556,857.53) 미돌파 / 거래량 부족(87%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -60.2% / 베이스 깊이 부적합(35.3%) / 피벗(1,556,857.53) 미돌파 / 거래량 부족(80%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -21275,7 +21275,7 @@
             732920.04,
             742863.3,
             753017.44,
-            763269.86,
+            763269.87,
             773583.27,
             783592.64,
             792457.04,
@@ -21284,11 +21284,11 @@
             818939.62,
             827938.95,
             837168.8,
-            847031.45,
+            847031.46,
             857362.41,
             868418.96,
             880301.74,
-            892608.56,
+            892608.57,
             905726.78,
             917030.65,
             928616.67,
@@ -21300,9 +21300,9 @@
             997490.67,
             1008099.01,
             1018290.55,
-            1027746.6,
-            1036572.54,
-            1045884.12,
+            1027746.61,
+            1036572.55,
+            1045884.13,
             1055088.03,
             1062634.44,
             1070409.16,
@@ -21334,7 +21334,7 @@
             1227821.93,
             1233287.5,
             1238738.49,
-            1244282.54,
+            1244282.53,
             1249734.22,
             1254976.34,
             1260355.7,
@@ -21377,10 +21377,10 @@
             1452185.69,
             1456293.4,
             1460465.16,
-            1464014.19,
+            1464014.2,
             1467681.27,
             1470907.07,
-            1474054.54,
+            1474054.55,
             1476613.28,
             1478500.08,
             1480460.34,
@@ -21398,7 +21398,7 @@
             1503301.07,
             1504017.32,
             1505505.2,
-            1507251.23,
+            1507251.24,
             1509146.53,
             1511480.68,
             1514059.51,
@@ -21712,7 +21712,7 @@
             3214110.0,
             2189951.0,
             3310399.0,
-            3267825.0
+            3025740.0
           ],
           "vol_ma50": [
             4478453.0,
@@ -21864,7 +21864,7 @@
             3786763.0,
             3764507.0,
             3771927.0,
-            3771674.0
+            3766832.0
           ],
           "up_day": [
             true,
@@ -22037,17 +22037,17 @@
       {
         "symbol": "005930",
         "name": "삼성전자",
-        "rs_rating": 68.2,
+        "rs_rating": 67.8,
         "current_price": 175900.0,
         "pivot_price": 249000.0,
         "stop_loss_price": 231570.0,
         "gap_to_pivot_pct": -29.36,
-        "volume_ratio": 0.94,
+        "volume_ratio": 0.87,
         "distance_52w_pct": -52.2,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -52.2% / 피벗(249,000.00) 미돌파 / 거래량 부족(94%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -52.2% / 피벗(249,000.00) 미돌파 / 거래량 부족(87%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -23873,7 +23873,7 @@
             12428867.0,
             11748076.0,
             25155133.0,
-            17007873.0
+            15840719.0
           ],
           "vol_ma50": [
             29479907.0,
@@ -24025,7 +24025,7 @@
             18119742.0,
             17927783.0,
             18111608.0,
-            18122214.0
+            18098871.0
           ],
           "up_day": [
             true,
@@ -24198,17 +24198,17 @@
       {
         "symbol": "032830",
         "name": "삼성생명",
-        "rs_rating": 88.0,
+        "rs_rating": 87.9,
         "current_price": 261000.0,
         "pivot_price": 288500.0,
         "stop_loss_price": 268305.0,
         "gap_to_pivot_pct": -9.53,
-        "volume_ratio": 0.69,
+        "volume_ratio": 0.61,
         "distance_52w_pct": -49.5,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -49.5% / 피벗(288,500.00) 미돌파 / 거래량 부족(69%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -49.5% / 피벗(288,500.00) 미돌파 / 거래량 부족(61%)",
         "chart": {
           "dates": [
             "2026-05-06",
@@ -26090,7 +26090,7 @@
             179821.0,
             300287.0,
             640427.0,
-            197811.0
+            176309.0
           ],
           "vol_ma50": [
             441876.0,
@@ -26242,7 +26242,7 @@
             278975.0,
             277743.0,
             286890.0,
-            285512.0
+            285082.0
           ],
           "up_day": [
             true,
@@ -26423,7 +26423,7 @@
         "pivot_price": 348000.0,
         "stop_loss_price": 323640.0,
         "rs_rating": 99.0,
-        "volume_ratio": 0.57,
+        "volume_ratio": 0.6,
         "grade": "PIVOT_READY"
       },
       {
@@ -26433,7 +26433,7 @@
         "pivot_price": 1338000.0,
         "stop_loss_price": 1244340.0,
         "rs_rating": 97.9,
-        "volume_ratio": 0.65,
+        "volume_ratio": 0.64,
         "grade": "WATCH"
       },
       {
@@ -26443,7 +26443,7 @@
         "pivot_price": 299000.0,
         "stop_loss_price": 278070.0,
         "rs_rating": 96.8,
-        "volume_ratio": 2.02,
+        "volume_ratio": 1.95,
         "grade": "STAGE2_LEADER"
       },
       {
@@ -26453,7 +26453,7 @@
         "pivot_price": 619000.0,
         "stop_loss_price": 575670.0,
         "rs_rating": 95.7,
-        "volume_ratio": 0.85,
+        "volume_ratio": 0.78,
         "grade": "WATCH"
       },
       {
@@ -26462,8 +26462,8 @@
         "current_price": 31300.0,
         "pivot_price": 32950.0,
         "stop_loss_price": 30643.0,
-        "rs_rating": 94.6,
-        "volume_ratio": 1.2,
+        "rs_rating": 94.5,
+        "volume_ratio": 1.04,
         "grade": "PIVOT_READY"
       },
       {
@@ -26472,8 +26472,8 @@
         "current_price": 217500.0,
         "pivot_price": 227500.0,
         "stop_loss_price": 211575.0,
-        "rs_rating": 93.5,
-        "volume_ratio": 0.83,
+        "rs_rating": 93.4,
+        "volume_ratio": 0.73,
         "grade": "WATCH"
       },
       {
@@ -26482,8 +26482,8 @@
         "current_price": 23800.0,
         "pivot_price": 25100.0,
         "stop_loss_price": 23343.0,
-        "rs_rating": 92.4,
-        "volume_ratio": 0.8,
+        "rs_rating": 92.3,
+        "volume_ratio": 0.73,
         "grade": "PIVOT_READY"
       },
       {
@@ -26492,8 +26492,8 @@
         "current_price": 142400.0,
         "pivot_price": 152800.0,
         "stop_loss_price": 142104.0,
-        "rs_rating": 91.3,
-        "volume_ratio": 0.74,
+        "rs_rating": 91.2,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
@@ -26502,8 +26502,8 @@
         "current_price": 213000.0,
         "pivot_price": 226000.0,
         "stop_loss_price": 210180.0,
-        "rs_rating": 90.2,
-        "volume_ratio": 2.02,
+        "rs_rating": 90.1,
+        "volume_ratio": 2.04,
         "grade": "WATCH"
       },
       {
@@ -26512,8 +26512,8 @@
         "current_price": 1165000.0,
         "pivot_price": 1556857.53,
         "stop_loss_price": 1447878.0,
-        "rs_rating": 89.1,
-        "volume_ratio": 0.87,
+        "rs_rating": 89.0,
+        "volume_ratio": 0.8,
         "grade": "WATCH"
       },
       {
@@ -26522,8 +26522,8 @@
         "current_price": 261000.0,
         "pivot_price": 288500.0,
         "stop_loss_price": 268305.0,
-        "rs_rating": 88.0,
-        "volume_ratio": 0.69,
+        "rs_rating": 87.9,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
@@ -26532,8 +26532,8 @@
         "current_price": 551000.0,
         "pivot_price": 600000.0,
         "stop_loss_price": 558000.0,
-        "rs_rating": 86.9,
-        "volume_ratio": 1.54,
+        "rs_rating": 86.8,
+        "volume_ratio": 1.55,
         "grade": "WATCH"
       },
       {
@@ -26542,8 +26542,8 @@
         "current_price": 105800.0,
         "pivot_price": 111400.0,
         "stop_loss_price": 103602.0,
-        "rs_rating": 85.8,
-        "volume_ratio": 0.81,
+        "rs_rating": 85.6,
+        "volume_ratio": 0.72,
         "grade": "WATCH"
       },
       {
@@ -26552,7 +26552,7 @@
         "current_price": 123500.0,
         "pivot_price": 139200.0,
         "stop_loss_price": 129456.0,
-        "rs_rating": 84.7,
+        "rs_rating": 84.5,
         "volume_ratio": 0.73,
         "grade": "WATCH"
       },
@@ -26562,8 +26562,8 @@
         "current_price": 15340.0,
         "pivot_price": 16990.0,
         "stop_loss_price": 15801.0,
-        "rs_rating": 83.6,
-        "volume_ratio": 1.44,
+        "rs_rating": 83.4,
+        "volume_ratio": 1.19,
         "grade": "WATCH"
       },
       {
@@ -26572,8 +26572,8 @@
         "current_price": 453500.0,
         "pivot_price": 563000.0,
         "stop_loss_price": 523590.0,
-        "rs_rating": 82.5,
-        "volume_ratio": 0.56,
+        "rs_rating": 82.3,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       },
       {
@@ -26582,8 +26582,8 @@
         "current_price": 88700.0,
         "pivot_price": 105300.0,
         "stop_loss_price": 97929.0,
-        "rs_rating": 81.4,
-        "volume_ratio": 0.4,
+        "rs_rating": 81.2,
+        "volume_ratio": 0.39,
         "grade": "WATCH"
       },
       {
@@ -26592,8 +26592,8 @@
         "current_price": 1222000.0,
         "pivot_price": 1343000.0,
         "stop_loss_price": 1248990.0,
-        "rs_rating": 80.3,
-        "volume_ratio": 0.78,
+        "rs_rating": 80.1,
+        "volume_ratio": 0.77,
         "grade": "WATCH"
       },
       {
@@ -26602,8 +26602,8 @@
         "current_price": 145700.0,
         "pivot_price": 168200.0,
         "stop_loss_price": 156426.0,
-        "rs_rating": 79.2,
-        "volume_ratio": 0.81,
+        "rs_rating": 79.0,
+        "volume_ratio": 0.78,
         "grade": "WATCH"
       },
       {
@@ -26612,7 +26612,7 @@
         "current_price": 30750.0,
         "pivot_price": 33900.0,
         "stop_loss_price": 31527.0,
-        "rs_rating": 78.1,
+        "rs_rating": 77.8,
         "volume_ratio": 1.02,
         "grade": "WATCH"
       },
@@ -26622,8 +26622,8 @@
         "current_price": 114000.0,
         "pivot_price": 129000.0,
         "stop_loss_price": 119970.0,
-        "rs_rating": 77.0,
-        "volume_ratio": 1.69,
+        "rs_rating": 76.7,
+        "volume_ratio": 1.49,
         "grade": "WATCH"
       },
       {
@@ -26632,7 +26632,7 @@
         "current_price": 118400.0,
         "pivot_price": 122800.0,
         "stop_loss_price": 114204.0,
-        "rs_rating": 75.9,
+        "rs_rating": 75.6,
         "volume_ratio": 0.72,
         "grade": "WATCH"
       },
@@ -26642,7 +26642,7 @@
         "current_price": 188400.0,
         "pivot_price": 195200.0,
         "stop_loss_price": 181536.0,
-        "rs_rating": 74.8,
+        "rs_rating": 74.5,
         "volume_ratio": 0.85,
         "grade": "WATCH"
       },
@@ -26652,8 +26652,8 @@
         "current_price": 548000.0,
         "pivot_price": 679000.0,
         "stop_loss_price": 631470.0,
-        "rs_rating": 73.7,
-        "volume_ratio": 1.46,
+        "rs_rating": 73.4,
+        "volume_ratio": 1.21,
         "grade": "WATCH"
       },
       {
@@ -26662,7 +26662,7 @@
         "current_price": 1447000.0,
         "pivot_price": 1578000.0,
         "stop_loss_price": 1467540.0,
-        "rs_rating": 72.6,
+        "rs_rating": 72.3,
         "volume_ratio": 0.72,
         "grade": "WATCH"
       },
@@ -26672,7 +26672,7 @@
         "current_price": 453500.0,
         "pivot_price": 523000.0,
         "stop_loss_price": 486390.0,
-        "rs_rating": 71.5,
+        "rs_rating": 71.2,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -26682,8 +26682,8 @@
         "current_price": 143400.0,
         "pivot_price": 163700.0,
         "stop_loss_price": 152241.0,
-        "rs_rating": 70.4,
-        "volume_ratio": 1.09,
+        "rs_rating": 70.0,
+        "volume_ratio": 1.1,
         "grade": "WATCH"
       },
       {
@@ -26692,8 +26692,8 @@
         "current_price": 46700.0,
         "pivot_price": 53200.0,
         "stop_loss_price": 49476.0,
-        "rs_rating": 69.3,
-        "volume_ratio": 0.31,
+        "rs_rating": 68.9,
+        "volume_ratio": 0.3,
         "grade": "WATCH"
       },
       {
@@ -26702,8 +26702,8 @@
         "current_price": 175900.0,
         "pivot_price": 249000.0,
         "stop_loss_price": 231570.0,
-        "rs_rating": 68.2,
-        "volume_ratio": 0.94,
+        "rs_rating": 67.8,
+        "volume_ratio": 0.87,
         "grade": "WATCH"
       },
       {
@@ -26712,8 +26712,8 @@
         "current_price": 296500.0,
         "pivot_price": 334500.0,
         "stop_loss_price": 311085.0,
-        "rs_rating": 67.1,
-        "volume_ratio": 0.75,
+        "rs_rating": 66.7,
+        "volume_ratio": 0.76,
         "grade": "WATCH"
       },
       {
@@ -26722,8 +26722,8 @@
         "current_price": 71800.0,
         "pivot_price": 85090.76,
         "stop_loss_price": 79134.0,
-        "rs_rating": 66.0,
-        "volume_ratio": 0.49,
+        "rs_rating": 65.6,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
@@ -26732,8 +26732,8 @@
         "current_price": 374000.0,
         "pivot_price": 390000.0,
         "stop_loss_price": 362700.0,
-        "rs_rating": 64.9,
-        "volume_ratio": 2.18,
+        "rs_rating": 64.5,
+        "volume_ratio": 2.12,
         "grade": "WATCH"
       },
       {
@@ -26742,8 +26742,8 @@
         "current_price": 142900.0,
         "pivot_price": 174900.0,
         "stop_loss_price": 162657.0,
-        "rs_rating": 63.8,
-        "volume_ratio": 0.95,
+        "rs_rating": 63.4,
+        "volume_ratio": 0.88,
         "grade": "WATCH"
       },
       {
@@ -26752,8 +26752,8 @@
         "current_price": 87200.0,
         "pivot_price": 100500.0,
         "stop_loss_price": 93465.0,
-        "rs_rating": 62.7,
-        "volume_ratio": 0.45,
+        "rs_rating": 62.2,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
@@ -26762,8 +26762,8 @@
         "current_price": 181000.0,
         "pivot_price": 193000.0,
         "stop_loss_price": 179490.0,
-        "rs_rating": 61.6,
-        "volume_ratio": 0.68,
+        "rs_rating": 61.1,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
@@ -26772,18 +26772,8 @@
         "current_price": 85300.0,
         "pivot_price": 93500.0,
         "stop_loss_price": 86955.0,
-        "rs_rating": 60.5,
-        "volume_ratio": 1.73,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "278470",
-        "name": "에이피알",
-        "current_price": 293500.0,
-        "pivot_price": 333000.0,
-        "stop_loss_price": 309690.0,
-        "rs_rating": 59.4,
-        "volume_ratio": 0.59,
+        "rs_rating": 60.0,
+        "volume_ratio": 1.5,
         "grade": "WATCH"
       },
       {
@@ -26792,7 +26782,7 @@
         "current_price": 198700.0,
         "pivot_price": 226500.0,
         "stop_loss_price": 210645.0,
-        "rs_rating": 58.3,
+        "rs_rating": 58.9,
         "volume_ratio": 0.84,
         "grade": "WATCH"
       },
@@ -26802,8 +26792,8 @@
         "current_price": 354500.0,
         "pivot_price": 419000.0,
         "stop_loss_price": 389670.0,
-        "rs_rating": 57.2,
-        "volume_ratio": 0.34,
+        "rs_rating": 57.8,
+        "volume_ratio": 0.31,
         "grade": "WATCH"
       },
       {
@@ -26812,8 +26802,8 @@
         "current_price": 210500.0,
         "pivot_price": 217000.0,
         "stop_loss_price": 201810.0,
-        "rs_rating": 56.1,
-        "volume_ratio": 0.47,
+        "rs_rating": 56.7,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
@@ -26822,8 +26812,8 @@
         "current_price": 65100.0,
         "pivot_price": 71700.0,
         "stop_loss_price": 66681.0,
-        "rs_rating": 55.0,
-        "volume_ratio": 0.6,
+        "rs_rating": 55.6,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
@@ -26832,7 +26822,7 @@
         "current_price": 330000.0,
         "pivot_price": 394500.0,
         "stop_loss_price": 366885.0,
-        "rs_rating": 53.9,
+        "rs_rating": 54.5,
         "volume_ratio": 0.46,
         "grade": "WATCH"
       },
@@ -26842,8 +26832,8 @@
         "current_price": 76300.0,
         "pivot_price": 86300.0,
         "stop_loss_price": 80259.0,
-        "rs_rating": 52.8,
-        "volume_ratio": 0.85,
+        "rs_rating": 53.3,
+        "volume_ratio": 0.82,
         "grade": "WATCH"
       },
       {
@@ -26852,8 +26842,8 @@
         "current_price": 39150.0,
         "pivot_price": 48150.0,
         "stop_loss_price": 44780.0,
-        "rs_rating": 51.7,
-        "volume_ratio": 0.74,
+        "rs_rating": 52.2,
+        "volume_ratio": 0.69,
         "grade": "WATCH"
       },
       {
@@ -26862,8 +26852,8 @@
         "current_price": 45300.0,
         "pivot_price": 53900.0,
         "stop_loss_price": 50127.0,
-        "rs_rating": 50.6,
-        "volume_ratio": 0.66,
+        "rs_rating": 51.1,
+        "volume_ratio": 0.67,
         "grade": "WATCH"
       },
       {
@@ -26872,8 +26862,8 @@
         "current_price": 277000.0,
         "pivot_price": 292500.0,
         "stop_loss_price": 272025.0,
-        "rs_rating": 49.4,
-        "volume_ratio": 1.01,
+        "rs_rating": 50.0,
+        "volume_ratio": 0.93,
         "grade": "WATCH"
       },
       {
@@ -26882,8 +26872,8 @@
         "current_price": 99100.0,
         "pivot_price": 137000.0,
         "stop_loss_price": 127410.0,
-        "rs_rating": 48.3,
-        "volume_ratio": 0.58,
+        "rs_rating": 48.9,
+        "volume_ratio": 0.55,
         "grade": "WATCH"
       },
       {
@@ -26892,8 +26882,8 @@
         "current_price": 317000.0,
         "pivot_price": 386000.0,
         "stop_loss_price": 358980.0,
-        "rs_rating": 47.2,
-        "volume_ratio": 1.21,
+        "rs_rating": 47.8,
+        "volume_ratio": 1.12,
         "grade": "WATCH"
       },
       {
@@ -26902,8 +26892,8 @@
         "current_price": 2080000.0,
         "pivot_price": 2496000.0,
         "stop_loss_price": 2321280.0,
-        "rs_rating": 46.1,
-        "volume_ratio": 0.97,
+        "rs_rating": 46.7,
+        "volume_ratio": 0.92,
         "grade": "WATCH"
       },
       {
@@ -26912,8 +26902,8 @@
         "current_price": 214500.0,
         "pivot_price": 243000.0,
         "stop_loss_price": 225990.0,
-        "rs_rating": 45.0,
-        "volume_ratio": 1.65,
+        "rs_rating": 45.5,
+        "volume_ratio": 1.43,
         "grade": "WATCH"
       },
       {
@@ -26922,7 +26912,7 @@
         "current_price": 176000.0,
         "pivot_price": 196000.0,
         "stop_loss_price": 182280.0,
-        "rs_rating": 43.9,
+        "rs_rating": 44.4,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -26932,8 +26922,8 @@
         "current_price": 246000.0,
         "pivot_price": 268500.0,
         "stop_loss_price": 249705.0,
-        "rs_rating": 42.8,
-        "volume_ratio": 1.03,
+        "rs_rating": 43.3,
+        "volume_ratio": 0.92,
         "grade": "WATCH"
       },
       {
@@ -26942,8 +26932,8 @@
         "current_price": 75000.0,
         "pivot_price": 105200.0,
         "stop_loss_price": 97836.0,
-        "rs_rating": 41.7,
-        "volume_ratio": 0.61,
+        "rs_rating": 42.2,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
@@ -26952,7 +26942,7 @@
         "current_price": 46400.0,
         "pivot_price": 54384.85,
         "stop_loss_price": 50578.0,
-        "rs_rating": 40.6,
+        "rs_rating": 41.1,
         "volume_ratio": 0.72,
         "grade": "WATCH"
       },
@@ -26962,8 +26952,8 @@
         "current_price": 101500.0,
         "pivot_price": 115700.0,
         "stop_loss_price": 107601.0,
-        "rs_rating": 39.5,
-        "volume_ratio": 0.97,
+        "rs_rating": 40.0,
+        "volume_ratio": 0.98,
         "grade": "WATCH"
       },
       {
@@ -26972,8 +26962,8 @@
         "current_price": 94500.0,
         "pivot_price": 142200.0,
         "stop_loss_price": 132246.0,
-        "rs_rating": 38.4,
-        "volume_ratio": 0.62,
+        "rs_rating": 38.9,
+        "volume_ratio": 0.63,
         "grade": "WATCH"
       },
       {
@@ -26982,8 +26972,8 @@
         "current_price": 960000.0,
         "pivot_price": 1030000.0,
         "stop_loss_price": 957900.0,
-        "rs_rating": 37.3,
-        "volume_ratio": 0.63,
+        "rs_rating": 37.8,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
@@ -26992,8 +26982,8 @@
         "current_price": 97400.0,
         "pivot_price": 110000.0,
         "stop_loss_price": 102300.0,
-        "rs_rating": 36.2,
-        "volume_ratio": 0.75,
+        "rs_rating": 36.6,
+        "volume_ratio": 0.62,
         "grade": "WATCH"
       },
       {
@@ -27002,8 +26992,8 @@
         "current_price": 158900.0,
         "pivot_price": 204500.0,
         "stop_loss_price": 190185.0,
-        "rs_rating": 35.1,
-        "volume_ratio": 2.16,
+        "rs_rating": 35.5,
+        "volume_ratio": 2.1,
         "grade": "WATCH"
       },
       {
@@ -27012,8 +27002,8 @@
         "current_price": 30350.0,
         "pivot_price": 33300.0,
         "stop_loss_price": 30969.0,
-        "rs_rating": 34.0,
-        "volume_ratio": 1.29,
+        "rs_rating": 34.4,
+        "volume_ratio": 1.24,
         "grade": "WATCH"
       },
       {
@@ -27022,8 +27012,8 @@
         "current_price": 58500.0,
         "pivot_price": 61900.0,
         "stop_loss_price": 57567.0,
-        "rs_rating": 32.9,
-        "volume_ratio": 1.84,
+        "rs_rating": 33.3,
+        "volume_ratio": 1.86,
         "grade": "WATCH"
       },
       {
@@ -27032,8 +27022,8 @@
         "current_price": 159000.0,
         "pivot_price": 197900.0,
         "stop_loss_price": 184047.0,
-        "rs_rating": 31.8,
-        "volume_ratio": 1.04,
+        "rs_rating": 32.2,
+        "volume_ratio": 0.97,
         "grade": "WATCH"
       },
       {
@@ -27042,8 +27032,8 @@
         "current_price": 240000.0,
         "pivot_price": 287500.0,
         "stop_loss_price": 267375.0,
-        "rs_rating": 30.7,
-        "volume_ratio": 0.43,
+        "rs_rating": 31.1,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
@@ -27052,8 +27042,8 @@
         "current_price": 279500.0,
         "pivot_price": 429000.0,
         "stop_loss_price": 398970.0,
-        "rs_rating": 29.6,
-        "volume_ratio": 1.76,
+        "rs_rating": 30.0,
+        "volume_ratio": 1.67,
         "grade": "WATCH"
       },
       {
@@ -27062,8 +27052,8 @@
         "current_price": 271500.0,
         "pivot_price": 306512.56,
         "stop_loss_price": 285057.0,
-        "rs_rating": 28.5,
-        "volume_ratio": 1.35,
+        "rs_rating": 28.8,
+        "volume_ratio": 1.15,
         "grade": "WATCH"
       },
       {
@@ -27072,8 +27062,8 @@
         "current_price": 77600.0,
         "pivot_price": 97100.0,
         "stop_loss_price": 90303.0,
-        "rs_rating": 27.4,
-        "volume_ratio": 0.56,
+        "rs_rating": 27.7,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       },
       {
@@ -27082,8 +27072,8 @@
         "current_price": 20350.0,
         "pivot_price": 24600.0,
         "stop_loss_price": 22878.0,
-        "rs_rating": 26.3,
-        "volume_ratio": 1.06,
+        "rs_rating": 26.6,
+        "volume_ratio": 0.95,
         "grade": "WATCH"
       },
       {
@@ -27092,8 +27082,8 @@
         "current_price": 70000.0,
         "pivot_price": 78800.0,
         "stop_loss_price": 73284.0,
-        "rs_rating": 25.2,
-        "volume_ratio": 0.68,
+        "rs_rating": 25.5,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
@@ -27102,8 +27092,8 @@
         "current_price": 26500.0,
         "pivot_price": 32300.0,
         "stop_loss_price": 30039.0,
-        "rs_rating": 24.1,
-        "volume_ratio": 1.16,
+        "rs_rating": 24.4,
+        "volume_ratio": 1.1,
         "grade": "WATCH"
       },
       {
@@ -27112,8 +27102,8 @@
         "current_price": 415000.0,
         "pivot_price": 498500.0,
         "stop_loss_price": 463605.0,
-        "rs_rating": 23.0,
-        "volume_ratio": 0.44,
+        "rs_rating": 23.3,
+        "volume_ratio": 0.4,
         "grade": "WATCH"
       },
       {
@@ -27122,8 +27112,8 @@
         "current_price": 252500.0,
         "pivot_price": 263000.0,
         "stop_loss_price": 244590.0,
-        "rs_rating": 21.9,
-        "volume_ratio": 1.14,
+        "rs_rating": 22.2,
+        "volume_ratio": 1.03,
         "grade": "WATCH"
       },
       {
@@ -27132,8 +27122,8 @@
         "current_price": 700000.0,
         "pivot_price": 812000.0,
         "stop_loss_price": 755160.0,
-        "rs_rating": 20.8,
-        "volume_ratio": 1.06,
+        "rs_rating": 21.0,
+        "volume_ratio": 1.0,
         "grade": "WATCH"
       },
       {
@@ -27142,8 +27132,8 @@
         "current_price": 26950.0,
         "pivot_price": 42000.0,
         "stop_loss_price": 39060.0,
-        "rs_rating": 19.7,
-        "volume_ratio": 0.46,
+        "rs_rating": 19.9,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
@@ -27152,8 +27142,8 @@
         "current_price": 67700.0,
         "pivot_price": 99900.0,
         "stop_loss_price": 92907.0,
-        "rs_rating": 18.6,
-        "volume_ratio": 1.09,
+        "rs_rating": 18.8,
+        "volume_ratio": 0.95,
         "grade": "WATCH"
       },
       {
@@ -27162,8 +27152,8 @@
         "current_price": 93300.0,
         "pivot_price": 102500.0,
         "stop_loss_price": 95325.0,
-        "rs_rating": 17.5,
-        "volume_ratio": 0.74,
+        "rs_rating": 17.7,
+        "volume_ratio": 0.72,
         "grade": "WATCH"
       },
       {
@@ -27172,8 +27162,8 @@
         "current_price": 74000.0,
         "pivot_price": 97300.0,
         "stop_loss_price": 90489.0,
-        "rs_rating": 16.4,
-        "volume_ratio": 1.04,
+        "rs_rating": 16.6,
+        "volume_ratio": 1.0,
         "grade": "WATCH"
       },
       {
@@ -27182,8 +27172,8 @@
         "current_price": 15530.0,
         "pivot_price": 18050.0,
         "stop_loss_price": 16786.0,
-        "rs_rating": 15.3,
-        "volume_ratio": 0.72,
+        "rs_rating": 15.5,
+        "volume_ratio": 0.68,
         "grade": "WATCH"
       },
       {
@@ -27192,8 +27182,8 @@
         "current_price": 50300.0,
         "pivot_price": 65400.0,
         "stop_loss_price": 60822.0,
-        "rs_rating": 14.2,
-        "volume_ratio": 1.81,
+        "rs_rating": 14.4,
+        "volume_ratio": 1.71,
         "grade": "WATCH"
       },
       {
@@ -27202,8 +27192,8 @@
         "current_price": 511000.0,
         "pivot_price": 619000.0,
         "stop_loss_price": 575670.0,
-        "rs_rating": 13.1,
-        "volume_ratio": 2.14,
+        "rs_rating": 13.2,
+        "volume_ratio": 1.79,
         "grade": "WATCH"
       },
       {
@@ -27212,8 +27202,8 @@
         "current_price": 168700.0,
         "pivot_price": 229500.0,
         "stop_loss_price": 213435.0,
-        "rs_rating": 12.0,
-        "volume_ratio": 0.68,
+        "rs_rating": 12.1,
+        "volume_ratio": 0.67,
         "grade": "WATCH"
       },
       {
@@ -27222,8 +27212,8 @@
         "current_price": 47750.0,
         "pivot_price": 62100.0,
         "stop_loss_price": 57753.0,
-        "rs_rating": 10.9,
-        "volume_ratio": 0.73,
+        "rs_rating": 11.0,
+        "volume_ratio": 0.71,
         "grade": "WATCH"
       },
       {
@@ -27232,8 +27222,8 @@
         "current_price": 22000.0,
         "pivot_price": 28050.0,
         "stop_loss_price": 26086.0,
-        "rs_rating": 9.8,
-        "volume_ratio": 0.63,
+        "rs_rating": 9.9,
+        "volume_ratio": 0.68,
         "grade": "WATCH"
       },
       {
@@ -27242,7 +27232,7 @@
         "current_price": 600000.0,
         "pivot_price": 1031039.86,
         "stop_loss_price": 958867.0,
-        "rs_rating": 8.7,
+        "rs_rating": 8.8,
         "volume_ratio": 0.88,
         "grade": "WATCH"
       },
@@ -27252,8 +27242,8 @@
         "current_price": 259500.0,
         "pivot_price": 307000.0,
         "stop_loss_price": 285510.0,
-        "rs_rating": 7.6,
-        "volume_ratio": 0.6,
+        "rs_rating": 7.7,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
@@ -27262,8 +27252,8 @@
         "current_price": 50400.0,
         "pivot_price": 55900.0,
         "stop_loss_price": 51987.0,
-        "rs_rating": 6.5,
-        "volume_ratio": 0.76,
+        "rs_rating": 6.6,
+        "volume_ratio": 0.75,
         "grade": "WATCH"
       },
       {
@@ -27272,7 +27262,7 @@
         "current_price": 60600.0,
         "pivot_price": 72500.0,
         "stop_loss_price": 67425.0,
-        "rs_rating": 5.4,
+        "rs_rating": 5.5,
         "volume_ratio": 0.68,
         "grade": "WATCH"
       },
@@ -27283,7 +27273,7 @@
         "pivot_price": 53000.0,
         "stop_loss_price": 49290.0,
         "rs_rating": 4.3,
-        "volume_ratio": 1.57,
+        "volume_ratio": 1.56,
         "grade": "WATCH"
       },
       {
@@ -27293,7 +27283,7 @@
         "pivot_price": 84100.0,
         "stop_loss_price": 78213.0,
         "rs_rating": 3.2,
-        "volume_ratio": 1.32,
+        "volume_ratio": 1.33,
         "grade": "WATCH"
       },
       {
@@ -27303,7 +27293,7 @@
         "pivot_price": 107000.0,
         "stop_loss_price": 99510.0,
         "rs_rating": 2.1,
-        "volume_ratio": 0.97,
+        "volume_ratio": 0.98,
         "grade": "WATCH"
       }
     ]
@@ -60383,7 +60373,7 @@
           213700.0,
           202300.0,
           260300.0,
-          213598.0
+          213600.0
         ],
         "vol_ma50": [
           1060768.0,
@@ -62403,7 +62393,7 @@
           593000.0,
           591700.0,
           718100.0,
-          530156.0
+          530200.0
         ],
         "vol_ma50": [
           1320766.0,
@@ -62555,7 +62545,7 @@
           507754.0,
           507988.0,
           510264.0,
-          509387.0
+          509388.0
         ],
         "up_day": [
           false,
@@ -62714,14 +62704,13 @@
     "nasdaq": {
       "label": "🇺🇸 나스닥",
       "symbol": "^IXIC",
-      "close": 23334.34,
-      "change": -729.04,
-      "pct": -3.03,
-      "vol_pct": 3.7,
-      "date": "2026-12-10",
+      "close": 23587.96,
+      "change": 253.62,
+      "pct": 1.09,
+      "vol_pct": 3.8,
+      "date": "2026-12-11",
       "chart": {
         "dates": [
-          "2026-05-08",
           "2026-05-11",
           "2026-05-12",
           "2026-05-13",
@@ -62870,11 +62859,41 @@
           "2026-12-07",
           "2026-12-08",
           "2026-12-09",
-          "2026-12-10"
+          "2026-12-10",
+          "2026-12-11"
         ],
-        "patterns": [],
+        "patterns": [
+          {
+            "type": "double_bottom",
+            "label": "이중바닥(W)",
+            "color": "#a78bfa",
+            "points": [
+              {
+                "i": 102,
+                "price": 27722.75
+              },
+              {
+                "i": 124,
+                "price": 24262.14
+              },
+              {
+                "i": 128,
+                "price": 25649.85
+              },
+              {
+                "i": 135,
+                "price": 22513.01
+              },
+              {
+                "i": 149,
+                "price": 23587.96
+              }
+            ],
+            "pivot": 25649.85,
+            "depth_pct": 12.2
+          }
+        ],
         "open": [
-          25958.12,
           26135.63,
           26087.01,
           26147.65,
@@ -63023,10 +63042,10 @@
           23920.16,
           23899.27,
           23920.44,
-          23872.02
+          23872.02,
+          23358.51
         ],
         "high": [
-          26248.62,
           26359.31,
           26190.48,
           26474.18,
@@ -63175,10 +63194,10 @@
           23971.64,
           24086.85,
           24159.43,
-          24194.92
+          24194.92,
+          23717.38
         ],
         "low": [
-          25944.78,
           26129.83,
           25739.22,
           25990.16,
@@ -63327,10 +63346,10 @@
           23720.29,
           23804.6,
           23674.98,
-          23303.29
+          23303.29,
+          23278.07
         ],
         "close": [
-          26247.08,
           26274.13,
           26088.2,
           26402.34,
@@ -63479,10 +63498,10 @@
           23826.04,
           24026.11,
           24063.38,
-          23334.34
+          23334.34,
+          23587.96
         ],
         "bb_upper": [
-          26202.07,
           26323.36,
           26417.55,
           26587.92,
@@ -63631,10 +63650,10 @@
           25815.28,
           25706.36,
           25619.19,
-          25461.09
+          25461.09,
+          25272.65
         ],
         "bb_mid": [
-          24726.2,
           24880.72,
           25003.18,
           25122.5,
@@ -63783,10 +63802,10 @@
           24417.25,
           24355.9,
           24305.78,
-          24199.18
+          24199.18,
+          24110.28
         ],
         "bb_lower": [
-          23250.34,
           23438.09,
           23588.81,
           23657.07,
@@ -63935,10 +63954,10 @@
           23019.23,
           23005.44,
           22992.36,
-          22937.28
+          22937.28,
+          22947.91
         ],
         "ma50": [
-          23202.95,
           23275.07,
           23341.86,
           23419.57,
@@ -64087,10 +64106,10 @@
           25631.34,
           25575.45,
           25520.77,
-          25450.23
+          25450.23,
+          25384.56
         ],
         "ma200": [
-          22826.96,
           22853.04,
           22877.94,
           22904.06,
@@ -64239,12 +64258,12 @@
           25226.51,
           25233.5,
           25239.5,
-          25240.41
+          25240.41,
+          25243.96
         ],
         "rs_line": [],
         "rs_new_high": false,
         "volume": [
-          9577150000.0,
           11989910000.0,
           9631840000.0,
           9734720000.0,
@@ -64393,10 +64412,10 @@
           8941870000.0,
           8747100000.0,
           9044900000.0,
-          9375210000.0
+          9375210000.0,
+          9732739000.0
         ],
         "vol_ma50": [
-          8963520600.0,
           9012266600.0,
           9038842800.0,
           9039427200.0,
@@ -64545,14 +64564,14 @@
           8851688600.0,
           8886016000.0,
           8924969000.0,
-          8946468000.0
+          8946468000.0,
+          8994530580.0
         ],
         "up_day": [
           true,
           true,
           true,
           true,
-          true,
           false,
           false,
           false,
@@ -64697,21 +64716,21 @@
           false,
           true,
           true,
-          false
+          false,
+          true
         ]
       }
     },
     "sp500": {
       "label": "🇺🇸 S&P 500",
       "symbol": "^GSPC",
-      "close": 7046.57,
-      "change": -211.5,
-      "pct": -2.91,
-      "vol_pct": 0.2,
-      "date": "2026-12-10",
+      "close": 7066.17,
+      "change": 19.6,
+      "pct": 0.28,
+      "vol_pct": -32.9,
+      "date": "2026-12-11",
       "chart": {
         "dates": [
-          "2026-05-08",
           "2026-05-11",
           "2026-05-12",
           "2026-05-13",
@@ -64860,11 +64879,24 @@
           "2026-12-07",
           "2026-12-08",
           "2026-12-09",
-          "2026-12-10"
+          "2026-12-10",
+          "2026-12-11"
         ],
-        "patterns": [],
+        "patterns": [
+          {
+            "type": "flat_base",
+            "label": "평평한 베이스",
+            "color": "#38bdf8",
+            "i0": 91,
+            "i1": 149,
+            "low": 6882.66,
+            "high": 7844.52,
+            "pivot": 7844.52,
+            "depth_pct": 12.3,
+            "weeks": 11.8
+          }
+        ],
         "open": [
-          7362.97,
           7385.31,
           7390.63,
           7409.12,
@@ -65013,10 +65045,10 @@
           7259.1,
           7235.29,
           7239.39,
-          7206.08
+          7206.08,
+          7035.73
         ],
         "high": [
-          7401.5,
           7428.97,
           7409.57,
           7460.04,
@@ -65165,10 +65197,10 @@
           7265.63,
           7270.1,
           7287.51,
-          7266.13
+          7266.13,
+          7124.74
         ],
         "low": [
-          7362.97,
           7384.2,
           7338.54,
           7375.13,
@@ -65317,10 +65349,10 @@
           7200.67,
           7204.89,
           7157.31,
-          7038.67
+          7038.67,
+          7029.13
         ],
         "close": [
-          7398.93,
           7412.84,
           7400.96,
           7444.25,
@@ -65469,10 +65501,10 @@
           7222.54,
           7257.08,
           7258.07,
-          7046.57
+          7046.57,
+          7066.17
         ],
         "bb_upper": [
-          7409.7,
           7428.33,
           7447.47,
           7476.07,
@@ -65621,10 +65653,10 @@
           7695.94,
           7670.32,
           7647.03,
-          7609.04
+          7609.04,
+          7565.16
         ],
         "bb_mid": [
-          7153.87,
           7180.2,
           7201.88,
           7222.94,
@@ -65773,10 +65805,10 @@
           7350.28,
           7335.64,
           7322.49,
-          7293.85
+          7293.85,
+          7267.54
         ],
         "bb_lower": [
-          6898.04,
           6932.07,
           6956.29,
           6969.81,
@@ -65925,10 +65957,10 @@
           7004.62,
           7000.95,
           6997.96,
-          6978.67
+          6978.67,
+          6969.92
         ],
         "ma50": [
-          6863.29,
           6873.97,
           6884.36,
           6896.91,
@@ -66077,10 +66109,10 @@
           7550.57,
           7542.04,
           7533.78,
-          7521.68
+          7521.68,
+          7509.68
         ],
         "ma200": [
-          6753.41,
           6758.66,
           6763.72,
           6768.99,
@@ -66229,12 +66261,12 @@
           7368.83,
           7370.92,
           7372.76,
-          7373.26
+          7373.26,
+          7374.05
         ],
         "rs_line": [],
         "rs_new_high": false,
         "volume": [
-          5302740000.0,
           5821910000.0,
           5624790000.0,
           5716600000.0,
@@ -66383,10 +66415,10 @@
           5126310000.0,
           4994790000.0,
           5412050000.0,
-          5421020000.0
+          5421020000.0,
+          3638493000.0
         ],
         "vol_ma50": [
-          5497739200.0,
           5480864200.0,
           5471778400.0,
           5457268800.0,
@@ -66535,14 +66567,14 @@
           5394939400.0,
           5392241000.0,
           5400010200.0,
-          5422899600.0
+          5422899600.0,
+          5379993460.0
         ],
         "up_day": [
           true,
           true,
           true,
           true,
-          true,
           false,
           false,
           false,
@@ -66687,7 +66719,8 @@
           false,
           true,
           true,
-          false
+          false,
+          true
         ]
       }
     }
