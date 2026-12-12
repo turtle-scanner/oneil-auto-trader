@@ -2416,6 +2416,95 @@ function renderStockChart(item, currency, stopRate) {
     },
   };
 
+  // 🟢 건전 눌림목 & 🔴 투매 이탈 자동 표시 플러그인 (거래량 + 50일/10주선 기준)
+  const pullbackMarkerPlugin = {
+    id: "pullbackMarkerPlugin",
+    afterDatasetsDraw(chart) {
+      if (!patternOverlayEnabled || item.is_index || !hasOHLC) return;
+      const { ctx: g, scales: { x, y }, chartArea } = chart;
+      if (!x || !y || !chartArea) return;
+
+      const vols = c.volume || [];
+      const volMas = c.vol_ma50 || [];
+      const ma50s = c.ma50 || [];
+      const markers = [];
+      const minGap = isWeekly ? 4 : 16;
+
+      // 1) 10주선(50일선) 근처 지지 + 저거래량 건전 눌림목 (과거 포함 최대 2개)
+      let lastAdded = -999;
+      for (let i = isWeekly ? 4 : 15; i < n - 1; i++) {
+        const cl = Number(c.close[i] || 0);
+        const op = Number(c.open[i] || 0);
+        const lo = Number(c.low[i] || cl);
+        const ma = Number(ma50s[i] || 0);
+        const prevMa = Number(ma50s[Math.max(0, i - (isWeekly ? 3 : 10))] || 0);
+        const v = Number(vols[i] || 0);
+        const vm = Number(volMas[i] || 0);
+        if (cl <= 0 || ma <= 0 || prevMa <= 0 || vm <= 0) continue;
+        if (ma < prevMa * 1.005) continue; // 상승 추세 50일선만
+        const nearMa = lo <= ma * 1.035 && cl >= ma * 0.965;
+        const isPullbackBar = cl <= op * 1.005 || cl < Number(c.close[i - 1] || cl);
+        const lowVol = v > 0 && v <= vm * 0.96;
+        if (nearMa && isPullbackBar && lowVol && i - lastAdded >= minGap) {
+          markers.push({ i, price: lo, text: "▲ 50일 눌림", bg: "rgba(16, 185, 129, 0.92)", fg: "#022c22", pos: "below" });
+          lastAdded = i;
+        }
+      }
+      // 과거 마커는 최근 2개만 유지해 차트 깔끔하게
+      const pastPullbacks = markers.slice(-2);
+
+      // 2) 최신 봉(마지막 주/일) 건전 눌림목 vs 투매 이탈 판정
+      const li = n - 1;
+      const lCl = Number(c.close[li] || 0);
+      const lOp = Number(c.open[li] || 0);
+      const lLo = Number(c.low[li] || lCl);
+      const lHi = Number(c.high[li] || lCl);
+      const lPrevCl = Number(c.close[Math.max(0, li - 1)] || lCl);
+      const lMa = Number(ma50s[li] || 0);
+      const lV = Number(vols[li] || 0);
+      const lVm = Number(volMas[li] || 0);
+      const isDown = lCl < lOp || lCl < lPrevCl;
+      const finalMarkers = [...pastPullbacks];
+
+      if (lCl > 0 && lVm > 0 && isDown) {
+        if (lV < lVm * 0.96 && (lMa <= 0 || lCl >= lMa * 0.97) && (pivot <= 0 || lCl >= pivot * 0.88)) {
+          finalMarkers.push({ i: li, price: lLo, text: "🟢 건전 눌림목", bg: "#10b981", fg: "#022c22", pos: "below" });
+        } else if (lV >= lVm * 1.03 && pivot > 0 && lCl < pivot * 0.91) {
+          finalMarkers.push({ i: li, price: lHi, text: "🔴 투매 이탈", bg: "#ef4444", fg: "#ffffff", pos: "above" });
+        }
+      }
+      if (!finalMarkers.length) return;
+
+      g.save();
+      g.font = "bold 10.5px sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      finalMarkers.forEach((mk) => {
+        const cx = x.getPixelForValue(mk.i);
+        const py = y.getPixelForValue(mk.price);
+        if (!Number.isFinite(cx) || !Number.isFinite(py)) return;
+        const tw = g.measureText(mk.text).width + 10;
+        const th = 17;
+        const bx = Math.max(chartArea.left + 2, Math.min(chartArea.right - tw - 2, cx - tw / 2));
+        const by = mk.pos === "below"
+          ? Math.min(chartArea.bottom - th - 2, py + 7)
+          : Math.max(chartArea.top + 2, py - th - 7);
+
+        g.fillStyle = mk.bg;
+        if (g.roundRect) {
+          g.beginPath();
+          g.roundRect(bx, by, tw, th, 4);
+          g.fill();
+        } else {
+          g.fillRect(bx, by, tw, th);
+        }
+        g.fillStyle = mk.fg;
+        g.fillText(mk.text, bx + tw / 2, by + th / 2 + 0.5);
+      });
+      g.restore();
+    },
+  };
+
   const priceCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) => formatMoney(v, currency));
   const volCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) =>
     v >= 1_000_000 ? `${(v / 1_000_000).toFixed(2)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : `${Math.round(v)}`
@@ -2423,7 +2512,7 @@ function renderStockChart(item, currency, stopRate) {
 
   stockChart = new Chart(ctx, {
     type: "line",
-    plugins: [candlestickPlugin, patternOverlayPlugin, pivotStopYAxisPlugin, priceCrosshairPlugin],
+    plugins: [candlestickPlugin, patternOverlayPlugin, pullbackMarkerPlugin, pivotStopYAxisPlugin, priceCrosshairPlugin],
     data: {
       labels: c.dates,
       datasets: chartDatasets,
