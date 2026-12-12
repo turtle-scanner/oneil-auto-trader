@@ -1244,14 +1244,15 @@ function scoreOneilCandidate(w, mp) {
   }
   const ma50ExtPct = lastMa50 ? ((Number(w.current_price || 0) - lastMa50) / lastMa50) * 100 : 0;
   const isOverextended = ma50ExtPct >= 35; // 50일선 대비 +35% 이상 초과열
-  const hasMinEarnings = cOk || aOk;       // 최소 C 또는 A 실적 통과
+  const roeOk19 = w.roe_pct != null && Number(w.roe_pct) >= 19; // 최소 ROE 19% 이상 엄격 기준
+  const eligibleTop3 = roeOk19 && !isOverextended;
 
-  // 1순위: 피벗 적정 매수권(0~+5%) / 2순위: 돌파 임박(-7~-0.1%) — 단, 초과열(+35%↑) 및 실적 부진주는 최상단 차단!
-  if (isOverextended) {
-    rankScore -= 200;
-  } else if (gap >= 0 && gap <= 5 && rsNum >= 70 && hasMinEarnings) {
+  // 1순위: ROE 19%+ & 비과열 & 피벗 적정 매수권(0~+5%) / 2순위: 돌파 임박(-7~-0.1%) / 초과열·ROE 19% 미만은 TOP 1~3 영구 차단!
+  if (!eligibleTop3) {
+    rankScore -= isOverextended ? 500 : 300;
+  } else if (gap >= 0 && gap <= 5 && rsNum >= 70) {
     rankScore += 1000;
-  } else if (gap >= -7 && gap < 0 && rsNum >= 70 && hasMinEarnings) {
+  } else if (gap >= -7 && gap < 0 && rsNum >= 70) {
     rankScore += 500;
   } else if (gap > 5) {
     rankScore -= 2;
@@ -1263,7 +1264,7 @@ function scoreOneilCandidate(w, mp) {
     rankScore -= 8; // 실적 발표 D-7 이내 감점
   }
   rankScore += rsNum * 0.05;
-  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk, isOverextended, ma50ExtPct };
+  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk, isOverextended, ma50ExtPct, eligibleTop3 };
 }
 
 function renderMarket(marketKey) {
@@ -1497,8 +1498,8 @@ function renderMarket(marketKey) {
   const idxItems = idxKeys.map((k) => idxMap[k]).filter((it) => it && it.chart);
   const allSelectable = [...watchlist, ...idxItems.map(makeIndexChartItem)];
 
-  // 🏆 오닐 정량 점수 기준 매수 후보 TOP 1 · 2 · 3 자동 산출
-  const rankedTop3 = scoredList.slice(0, 3);
+  // 🏆 오닐 정량 점수 기준 매수 후보 TOP 1 · 2 · 3 자동 산출 (ROE 19% 이상 & 비과열 종목만 자격 부여!)
+  const rankedTop3 = scoredList.filter((e) => e.st.eligibleTop3).slice(0, 3);
   const rankMap = {};
   rankedTop3.forEach((entry, idx) => { rankMap[entry.w.symbol] = idx + 1; });
 
