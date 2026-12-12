@@ -150,6 +150,7 @@ const FIREBASE_CFG = {
 };
 let fbDb = null;
 let cloudUsersMap = {};
+let cloudPortfolioLoaded = false; // 클라우드 불러오기 완료 전 구버전 localStorage 덮어쓰기 방지
 
 function initFirebaseCloud() {
   try {
@@ -188,8 +189,9 @@ function updateMemberCountUI() {
   }
 }
 
-async function savePortfolioToCloud() {
+async function savePortfolioToCloud(force = false) {
   if (!fbDb || !currentUser || !currentUser.id) return;
+  if (!cloudPortfolioLoaded && !force) return;
   try {
     const krSum = computeSimSummary("kr");
     const usSum = computeSimSummary("us");
@@ -221,6 +223,7 @@ async function loadPortfolioFromCloud(uid) {
   if (!fbDb || !uid) return false;
   try {
     const doc = await fbDb.collection("oneil_portfolios").doc(uid).get();
+    cloudPortfolioLoaded = true;
     if (doc.exists) {
       const d = doc.data();
       if (d && d.state && d.state.kr && d.state.us) {
@@ -230,9 +233,11 @@ async function loadPortfolioFromCloud(uid) {
       }
     } else {
       // 클라우드에 아직 없으면 현재 로컬 계좌를 즉시 클라우드에 초기 업로드
-      await savePortfolioToCloud();
+      await savePortfolioToCloud(true);
     }
-  } catch (e) {}
+  } catch (e) {
+    cloudPortfolioLoaded = true;
+  }
   return false;
 }
 
@@ -2692,6 +2697,7 @@ renderDailyQuote();
 
 async function applyLoggedInUser(user, remember) {
   currentUser = user;
+  cloudPortfolioLoaded = false;
   const payload = JSON.stringify(user);
   try {
     sessionStorage.setItem(AUTH_SESSION_KEY, payload);
@@ -2847,6 +2853,7 @@ function initAuthGate() {
         localStorage.removeItem(AUTH_SESSION_KEY);
       } catch (e) {}
       currentUser = null;
+      cloudPortfolioLoaded = false;
       if (gate) gate.classList.remove("hidden");
       const badge = document.getElementById("auth-user-badge");
       if (badge) badge.style.display = "none";
