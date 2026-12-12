@@ -3430,5 +3430,37 @@ function initAuthGate() {
 }
 
 initAuthGate();
+function startLiveMarketClock() {
+  const el = document.getElementById("live-clock-bar");
+  if (!el) return;
+  const tick = () => {
+    const now = new Date();
+    const krStr = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      month: "2-digit",
+      day: "2-digit",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).format(now);
+    const usStr = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).format(now);
+    const krOpen = isMarketOpenNow("kr").open;
+    const usOpen = isMarketOpenNow("us").open;
+    const updAt = (dashboardData && dashboardData.updated_at) ? dashboardData.updated_at : "-";
+    el.textContent = `🕒 현재 ${krStr} (${krOpen ? "🇰🇷개장" : "🇰🇷마감"} · 🇺🇸뉴욕 ${usStr} ${usOpen ? "개장" : "마감"}) | 📡 주가반영: ${updAt}`;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+startLiveMarketClock();
+
 initDashboard();
 setInterval(() => { fetchLatestData(); }, 60000); // 1분마다 최신 시세·수익률 자동 재반영
