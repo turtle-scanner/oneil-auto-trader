@@ -211,7 +211,7 @@ async function savePortfolioToCloud() {
       avg_pnl_pct: avgPct,
       state: simState,
       updated_at: `${kstParts} KST`,
-    }, { merge: true });
+    });
     const sb = document.getElementById("cloud-sync-badge");
     if (sb) sb.textContent = "☁️ 클라우드 동기화 완료";
   } catch (e) {}
