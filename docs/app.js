@@ -2290,6 +2290,7 @@ function renderStockChart(item, currency, stopRate) {
       datasets: chartDatasets,
     },
     options: {
+      animation: false,
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: "index", intersect: false },
@@ -2406,6 +2407,7 @@ function renderStockChart(item, currency, stopRate) {
       ],
     },
     options: {
+      animation: false,
       responsive: true,
       maintainAspectRatio: false,
       interaction: { mode: "index", intersect: false },
