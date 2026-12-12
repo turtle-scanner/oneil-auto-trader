@@ -1488,8 +1488,8 @@ function renderMarket(marketKey) {
 
   // 5. CAN SLIM 관심종목 — 오닐 매수 순위순(1위 ➔ 2위 ➔ 3위 ...) 정렬 (+ 하단에 지수 차트 행)
   const wlTbody = document.getElementById("watchlist-tbody");
-  // ❌ ROE 0% 이하 적자 기업은 관심종목 표에서 자동 제외 (오닐 정석 흑자 성장주만 표시)
-  const rawWatchlist = (m.watchlist || []).filter((w) => w.roe === null || w.roe === undefined || Number(w.roe) > 0);
+  // ❌ ROE 0% 이하 적자 기업(대한광통신·삼현 등)은 관심종목 표에서 자동 제외 (오닐 정석 흑자 성장주만 표시)
+  const rawWatchlist = (m.watchlist || []).filter((w) => w.roe_pct === null || w.roe_pct === undefined || Number(w.roe_pct) > 0);
   const scoredList = rawWatchlist
     .map((w) => ({ w, st: scoreOneilCandidate(w, mp) }))
     .sort((a, b) => b.st.rankScore - a.st.rankScore);
@@ -3032,7 +3032,8 @@ function renderOneilVerdict(item, m, c, currency) {
     const pivot = Number(item.pivot_price || 0);
     const gapPct = pivot > 0 ? ((curP - pivot) / pivot) * 100 : 0;
     const ma50Dist = ma50Last > 0 ? ((curP - ma50Last) / ma50Last) * 100 : 0;
-    const roe = item.roe !== null && item.roe !== undefined ? Number(item.roe) : null;
+    const roeVal = item.roe_pct !== null && item.roe_pct !== undefined ? item.roe_pct : item.roe;
+    const roe = roeVal !== null && roeVal !== undefined ? Number(roeVal) : null;
     const inst = item.inst_own_pct !== null && item.inst_own_pct !== undefined ? Number(item.inst_own_pct) : null;
     const mktStatus = String((m && m.market_status) || "");
     const isBullMkt = mktStatus.includes("강세") || mktStatus.includes("UPTREND");
