@@ -190,6 +190,7 @@ function updateMemberCountUI() {
 }
 
 async function savePortfolioToCloud(force = false) {
+  initFirebaseCloud();
   if (!fbDb || !currentUser || !currentUser.id) return;
   if (!cloudPortfolioLoaded && !force) return;
   try {
@@ -220,6 +221,7 @@ async function savePortfolioToCloud(force = false) {
 }
 
 async function loadPortfolioFromCloud(uid) {
+  initFirebaseCloud();
   if (!fbDb || !uid) return false;
   try {
     const doc = await fbDb.collection("oneil_portfolios").doc(uid).get();
