@@ -119,37 +119,92 @@ def load_kr_config(path: str = "kr_market/config_kr.yaml") -> Dict:
     return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
 
 
-def _batch_fetch_yf(tickers: List[str], period: str = "1y") -> Dict[str, pd.DataFrame]:
-    """yfinance 배치 다운로드로 다수 종목의 1년치 일봉을 초고속 수집합니다."""
+def _load_expanded_kr_universe(
+    kospi_limit: int = 250,
+    kosdaq_limit: int = 150,
+) -> Dict[str, Tuple[str, str]]:
+    """네이버 금융 시가총액 상위 코스피 250 + 코스닥 150 (약 400+ 우량 보통주) 통합 유니버스 로드."""
+    import urllib.request
+
+    etf_prefixes = (
+        "KODEX", "TIGER", "RISE", "ACE", "SOL", "KBSTAR", "HANARO",
+        "KOSEF", "PLUS", "ARIRANG", "TIMEFOLIO", "WOORI", "KIWOOM", "1Q", "KoAct",
+    )
+    merged: Dict[str, Tuple[str, str]] = {}
+    headers = {"User-Agent": "Mozilla/5.0"}
+
+    for market, suffix, limit in (("KOSPI", ".KS", kospi_limit), ("KOSDAQ", ".KQ", kosdaq_limit)):
+        picked = 0
+        page = 1
+        while picked < limit and page <= 12:
+            try:
+                url = f"https://m.stock.naver.com/api/stocks/marketValue/{market}?page={page}&pageSize=100"
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=8) as r:
+                    obj = json.loads(r.read().decode("utf-8"))
+                stocks = obj.get("stocks") or []
+                if not stocks:
+                    break
+                for s in stocks:
+                    code = str(s.get("itemCode") or "").strip()
+                    name = str(s.get("stockName") or "").strip()
+                    if not (len(code) == 6 and code.isdigit()):
+                        continue
+                    if not code.endswith("0"):  # 우선주 제외 (보통주만)
+                        continue
+                    if any(name.startswith(p) for p in etf_prefixes) or "ETN" in name or "스팩" in name or "리츠" in name:
+                        continue
+                    if code not in merged:
+                        merged[code] = (name, f"{code}{suffix}")
+                        picked += 1
+                        if picked >= limit:
+                            break
+                page += 1
+            except Exception:
+                break
+
+    # 핵심 90종목(DEFAULT_KR_UNIVERSE)은 항상 포함 (정확한 한글명/거래소 접미사 유지)
+    merged.update(DEFAULT_KR_UNIVERSE)
+    return merged
+
+
+def _batch_fetch_yf(tickers: List[str], period: str = "2y", chunk_size: int = 120) -> Dict[str, pd.DataFrame]:
+    """yfinance 청크 배치 다운로드로 코스피·코스닥 400+ 종목의 일봉을 안정·고속 수집합니다."""
     if not tickers:
         return {}
-    raw = yf.download(
-        tickers=tickers,
-        period=period,
-        group_by="ticker",
-        progress=False,
-        auto_adjust=True,
-        threads=True,
-    )
     result: Dict[str, pd.DataFrame] = {}
-    if raw is None or raw.empty:
-        return result
-
-    if len(tickers) == 1:
-        t = tickers[0]
-        df = raw[["Open", "High", "Low", "Close", "Volume"]].dropna()
-        if not df.empty:
-            result[t] = df
-        return result
-
-    for t in tickers:
+    for start in range(0, len(tickers), chunk_size):
+        chunk = tickers[start : start + chunk_size]
         try:
-            if t in raw.columns.get_level_values(0):
-                df = raw[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
-                if len(df) >= 60:
-                    result[t] = df
+            raw = yf.download(
+                tickers=chunk,
+                period=period,
+                group_by="ticker",
+                progress=False,
+                auto_adjust=True,
+                threads=True,
+            )
         except Exception:
             continue
+        if raw is None or raw.empty:
+            continue
+
+        if len(chunk) == 1:
+            t = chunk[0]
+            df = raw[["Open", "High", "Low", "Close", "Volume"]].dropna()
+            if not df.empty:
+                result[t] = df
+            continue
+
+        lvl0 = set(raw.columns.get_level_values(0))
+        for t in chunk:
+            try:
+                if t in lvl0:
+                    df = raw[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
+                    if len(df) >= 60:
+                        result[t] = df
+            except Exception:
+                continue
     return result
 
 
@@ -157,9 +212,9 @@ def run_kr_screener(
     config_path: str = "kr_market/config_kr.yaml",
     universe: Dict[str, Tuple[str, str]] | None = None,
 ) -> Tuple[MarketPulseResult, List[Dict]]:
-    """국내주식 90선 전수 Stage 2 CAN SLIM 스크리닝 실행."""
+    """국내주식 코스피 250 + 코스닥 150 (약 400+종목) 전수 Stage 2 CAN SLIM 스크리닝 실행."""
     cfg = load_kr_config(config_path)
-    uni = universe or DEFAULT_KR_UNIVERSE
+    uni = universe or _load_expanded_kr_universe()
 
     yf_list = ["^KS11"] + [v[1] for v in uni.values()]
     fetched = _batch_fetch_yf(yf_list, period="2y")
