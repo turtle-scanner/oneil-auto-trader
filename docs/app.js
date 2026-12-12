@@ -1488,7 +1488,8 @@ function renderMarket(marketKey) {
 
   // 5. CAN SLIM 관심종목 — 오닐 매수 순위순(1위 ➔ 2위 ➔ 3위 ...) 정렬 (+ 하단에 지수 차트 행)
   const wlTbody = document.getElementById("watchlist-tbody");
-  const rawWatchlist = m.watchlist || [];
+  // ❌ ROE 0% 이하 적자 기업은 관심종목 표에서 자동 제외 (오닐 정석 흑자 성장주만 표시)
+  const rawWatchlist = (m.watchlist || []).filter((w) => w.roe === null || w.roe === undefined || Number(w.roe) > 0);
   const scoredList = rawWatchlist
     .map((w) => ({ w, st: scoreOneilCandidate(w, mp) }))
     .sort((a, b) => b.st.rankScore - a.st.rankScore);
