@@ -1237,17 +1237,33 @@ function scoreOneilCandidate(w, mp) {
 
   const gap = Number(w.gap_to_pivot_pct ?? -99);
   const rsNum = Number(w.rs_rating || 0);
-  // 1순위: 피벗 적정 매수권(0~+5%) / 2순위: 피벗 돌파 임박(-7~-0.1%, 주도주 RS 70+) / 3순위: 관망·추격주의
-  if (gap >= 0 && gap <= 5 && rsNum >= 70) rankScore += 1000;
-  else if (gap >= -7 && gap < 0 && rsNum >= 70) rankScore += 500;
-  else if (gap > 5) rankScore -= 2;
-  else rankScore -= 3;
+  const ma50Arr = (w.chart && Array.isArray(w.chart.ma50)) ? w.chart.ma50 : [];
+  let lastMa50 = null;
+  for (let i = ma50Arr.length - 1; i >= 0; i--) {
+    if (ma50Arr[i] != null && Number(ma50Arr[i]) > 0) { lastMa50 = Number(ma50Arr[i]); break; }
+  }
+  const ma50ExtPct = lastMa50 ? ((Number(w.current_price || 0) - lastMa50) / lastMa50) * 100 : 0;
+  const isOverextended = ma50ExtPct >= 35; // 50일선 대비 +35% 이상 초과열
+  const hasMinEarnings = cOk || aOk;       // 최소 C 또는 A 실적 통과
+
+  // 1순위: 피벗 적정 매수권(0~+5%) / 2순위: 돌파 임박(-7~-0.1%) — 단, 초과열(+35%↑) 및 실적 부진주는 최상단 차단!
+  if (isOverextended) {
+    rankScore -= 200;
+  } else if (gap >= 0 && gap <= 5 && rsNum >= 70 && hasMinEarnings) {
+    rankScore += 1000;
+  } else if (gap >= -7 && gap < 0 && rsNum >= 70 && hasMinEarnings) {
+    rankScore += 500;
+  } else if (gap > 5) {
+    rankScore -= 2;
+  } else {
+    rankScore -= 3;
+  }
 
   if (w.earnings_days_left != null && w.earnings_days_left >= 0 && w.earnings_days_left <= 7) {
     rankScore -= 8; // 실적 발표 D-7 이내 감점
   }
-  rankScore += Number(w.rs_rating || 0) * 0.05;
-  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk };
+  rankScore += rsNum * 0.05;
+  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk, isOverextended, ma50ExtPct };
 }
 
 function renderMarket(marketKey) {
@@ -1589,9 +1605,13 @@ function renderMarket(marketKey) {
           : rk === 3
             ? `<span class="pat-tag" style="margin-left:0;margin-right:6px;border-color:#fb923c;background:rgba(251,146,60,0.18);color:#fed7aa;">🥉 3위</span>`
             : "";
+      const stObj = scoredList.find((e) => e.w.symbol === w.symbol)?.st;
+      const extBadge = stObj && stObj.isOverextended
+        ? `<span class="pat-tag" style="border-color:#f87171;color:#fca5a5;background:rgba(239,68,68,0.16);" title="50일선 대비 +${stObj.ma50ExtPct.toFixed(0)}% 초과열 (오닐 매수 주의)">🔥 과열+${stObj.ma50ExtPct.toFixed(0)}%</span>`
+        : "";
       return `
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
-        <td>${rankBadge}<strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}${earningsBadgeHtml(w)}</td>
+        <td>${rankBadge}<strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}${earningsBadgeHtml(w)}${extBadge}</td>
         <td><strong>${w.rs_rating}</strong>${rsNewHighBadge}</td>
         <td style="color:${caColor};font-size:12px;white-space:nowrap;">${caLabel}</td>
         <td style="color:${instColor};font-size:12px;white-space:nowrap;">${instLabel}</td>
@@ -2225,6 +2245,7 @@ function renderStockChart(item, currency, stopRate) {
       },
       scales: {
         x: {
+          offset: true,
           ticks: { color: "#9ca3af", maxTicksLimit: 8 },
           grid: { color: "#1f2937" },
         },
@@ -2234,6 +2255,7 @@ function renderStockChart(item, currency, stopRate) {
           max: logScaleEnabled && Number.isFinite(maxY) && maxY > 0 ? maxY * 1.06 : undefined,
           suggestedMin: !logScaleEnabled && Number.isFinite(minY) ? minY - padY : undefined,
           suggestedMax: !logScaleEnabled && Number.isFinite(maxY) ? maxY + padY : undefined,
+          afterFit(scale) { scale.width = 74; },
           ticks: {
             color: "#9ca3af",
             maxTicksLimit: 8,
@@ -2256,6 +2278,7 @@ function renderStockChart(item, currency, stopRate) {
           min: 0,
           max: 99,
           display: hasRS,
+          afterFit(scale) { if (hasRS) scale.width = 52; },
           grid: { drawOnChartArea: false },
           ticks: {
             color: "#38bdf8",
@@ -2316,18 +2339,29 @@ function renderStockChart(item, currency, stopRate) {
       },
       scales: {
         x: {
+          offset: true,
           ticks: { color: "#9ca3af", maxTicksLimit: 8 },
           grid: { display: false },
         },
         y: {
           type: logScaleEnabled ? "logarithmic" : "linear",
           min: logScaleEnabled ? Math.max(1, minVol * 0.65) : undefined,
+          afterFit(scale) { scale.width = 74; },
           ticks: {
             color: "#9ca3af",
             maxTicksLimit: 4,
             callback: (v) => (v >= 1_000_000 ? `${(v / 1_000_000).toFixed(1)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : Math.round(v)),
           },
           grid: { color: "#1f2937" },
+        },
+        ySpacer: {
+          type: "linear",
+          position: "right",
+          display: hasRS,
+          afterFit(scale) { if (hasRS) scale.width = 52; },
+          grid: { display: false },
+          border: { display: false },
+          ticks: { display: false },
         },
       },
     },
