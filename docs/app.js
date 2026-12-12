@@ -1506,7 +1506,12 @@ function renderMarket(marketKey) {
   const idxMap = (dashboardData && dashboardData.indices) || {};
   const idxKeys = marketKey === "kr" ? ["kospi", "kosdaq"] : ["nasdaq", "sp500"];
   const idxItems = idxKeys.map((k) => idxMap[k]).filter((it) => it && it.chart);
-  const allSelectable = [...watchlist, ...idxItems.map(makeIndexChartItem)];
+  const holdingChartItems = Object.values((dashboardData && dashboardData.holding_charts) || {}).map((ec) => {
+    const held = holdings.find((h) => h.symbol === ec.symbol);
+    const avgP = held ? Number(held.avg_price || ec.current_price || 0) : Number(ec.current_price || 0);
+    return { ...ec, pivot_price: avgP, stop_loss_price: avgP * stopRate, rs_rating: ec.rs_rating || "-" };
+  });
+  const allSelectable = [...watchlist, ...holdingChartItems, ...idxItems.map(makeIndexChartItem)];
 
   // 🏆 오닐 정량 점수 기준 매수 후보 TOP 1 · 2 · 3 자동 산출 (ROE 19% 이상 & 비과열 종목만 자격 부여!)
   const rankedTop3 = scoredList.filter((e) => e.st.eligibleTop3).slice(0, 3);
@@ -3551,6 +3556,24 @@ async function openHoldingChart(h, marketKey, cur, stopRate) {
     selectedSymbol = sym;
     customOrderItem = null;
     renderStockChart(inWatch, cur, stopRate);
+    return;
+  }
+
+  // 1-2) 대시보드 내장 보유종목 차트(dashboardData.holding_charts)에 있으면 0.01초 즉시 표시
+  const embedded = dashboardData && dashboardData.holding_charts && dashboardData.holding_charts[sym];
+  if (embedded && embedded.chart && embedded.chart.dates && embedded.chart.dates.length) {
+    const avgP = Number(h.avg_price || embedded.current_price || 0);
+    const embItem = {
+      ...embedded,
+      name: h.name || embedded.name || sym,
+      pivot_price: avgP,
+      stop_loss_price: avgP * stopRate,
+      rs_rating: embedded.rs_rating || "-",
+    };
+    liveHoldingChartCache[`${marketKey}:${sym}`] = embItem;
+    selectedSymbol = sym;
+    customOrderItem = null;
+    renderStockChart(embItem, cur, stopRate);
     return;
   }
 
