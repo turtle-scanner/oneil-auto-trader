@@ -423,6 +423,7 @@ function renderDailyQuote() {
 }
 
 let simState = loadSimState();
+let autoBotEnabled = localStorage.getItem("oneil_auto_bot") !== "false"; // 🤖 오닐 자동매매 봇 (기본 ON)
 let autoStopLossEnabled = localStorage.getItem("oneil_auto_sl") !== "false";
 let cashReserveLockEnabled = localStorage.getItem("oneil_cash_lock_30") !== "false";
 const CASH_RESERVE_RATIO = 0.30; // 총 평가자산의 30%는 하락장 후 FTD 기회용 비상 현금으로 보호
@@ -1403,6 +1404,7 @@ function renderMarket(marketKey) {
         <div class="exp-sub">${meta.sub}</div>
       </div>
     `;
+    if (typeof runOneilAutoBot === "function") runOneilAutoBot(marketKey, level);
   }
 
   // 분배일 5일+ 조정장 자동 경고 배너 표시
@@ -3608,6 +3610,139 @@ async function openHoldingChart(h, marketKey, cur, stopRate) {
   selectedSymbol = sym;
   renderStockChart(holdingItem, cur, stopRate);
 }
+
+// 🤖 윌리엄 오닐 모의 자동매매 봇 (녹색 3~5단계 강세장만 자동 매수 · -7% 칼손절 · +20% 익절)
+function runOneilAutoBot(marketKey, marketLevel) {
+  const statusEl = document.getElementById("auto-bot-status-bar");
+  const botBtn = document.getElementById("btn-auto-bot");
+  if (botBtn) {
+    botBtn.textContent = autoBotEnabled ? "🤖 오닐 자동매매 ON" : "🤖 오닐 자동매매 OFF";
+    botBtn.style.borderColor = autoBotEnabled ? "#22c55e" : "#64748b";
+    botBtn.style.color = autoBotEnabled ? "#86efac" : "#94a3b8";
+    botBtn.style.background = autoBotEnabled ? "rgba(34,197,94,0.16)" : "";
+  }
+  if (!autoBotEnabled) {
+    if (statusEl) {
+      statusEl.style.background = "rgba(100,116,139,0.12)";
+      statusEl.style.borderColor = "#475569";
+      statusEl.style.color = "#94a3b8";
+      statusEl.innerHTML = `<span>🤖 오닐 자동매매 봇: <strong>OFF (수동 모드)</strong></span><span>상단 버튼을 눌러 언제든 다시 켤 수 있습니다</span>`;
+    }
+    return;
+  }
+
+  // 자동매매 ON 시 -7% 자동손절은 강제 보호
+  if (!autoStopLossEnabled) {
+    autoStopLossEnabled = true;
+    localStorage.setItem("oneil_auto_sl", "true");
+  }
+
+  const m = dashboardData && dashboardData[marketKey];
+  if (!m) return;
+  const mp = m.market_pulse || {};
+  const mkt = isMarketOpenNow(marketKey);
+  const st = simState[marketKey];
+  const cfg = SIM_CONFIG[marketKey];
+  const cur = m.currency || (marketKey === "kr" ? "KRW" : "USD");
+  const isGreenLight = Number(marketLevel || 1) >= 3; // 🟢 3~5단계 녹색 신호등에서만 매수!
+
+  let boughtMsg = "";
+  if (isGreenLight && mkt.open && st) {
+    const heldCount = Object.values(st.holdings || {}).filter((h) => h && h.quantity > 0).length;
+    const rawList = (m.watchlist || []).filter((w) => w.roe_pct === null || w.roe_pct === undefined || Number(w.roe_pct) > 0);
+    const candidates = rawList
+      .map((w) => ({ w, stScore: scoreOneilCandidate(w, mp) }))
+      .filter(({ w, stScore }) => {
+        const gap = Number(w.gap_to_pivot_pct ?? -99);
+        const alreadyHeld = st.holdings && st.holdings[w.symbol] && st.holdings[w.symbol].quantity > 0;
+        const nearEarnings = w.earnings_days_left != null && w.earnings_days_left >= 0 && w.earnings_days_left <= 7;
+        return stScore.eligibleTop3 && gap >= 0 && gap <= 5 && !alreadyHeld && !nearEarnings;
+      })
+      .sort((a, b) => b.stScore.rankScore - a.stScore.rankScore);
+
+    if (candidates.length > 0 && heldCount < 4) {
+      const pick = candidates[0].w;
+      const spendable = getSpendableCash(marketKey);
+      const allocRatio = marketLevel === 3 ? 0.20 : 0.25; // 3단계 정찰병 20% / 4~5단계 본대 25%
+      const budget = spendable * allocRatio;
+      const price = Number(pick.current_price || 0);
+      const qty = price > 0 ? Math.floor(budget / (price * (1 + cfg.buyFeeRate))) : 0;
+      if (qty >= 1 && price > 0) {
+        const gross = price * qty;
+        const fee = gross * cfg.buyFeeRate;
+        const totalCost = gross + fee;
+        if (totalCost <= st.cash + 1e-6) {
+          st.cash -= totalCost;
+          st.totalFeeTax += fee;
+          st.holdings[pick.symbol] = {
+            symbol: pick.symbol,
+            name: pick.name || pick.symbol,
+            quantity: qty,
+            avg_price: price,
+            last_price: price,
+            buy_date: new Date().toISOString().slice(0, 10),
+          };
+          const nowStr = new Date().toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+          st.trades.unshift({
+            time: nowStr,
+            symbol: pick.symbol,
+            name: pick.name || pick.symbol,
+            side: "AUTO_BUY",
+            qty,
+            price,
+            fee_tax: fee,
+            pnl_pct: 0,
+            memo: `🤖 오닐 자동매수 (${marketLevel}단계 녹색불 · 피벗 돌파)`,
+          });
+          if (st.trades.length > 50) st.trades = st.trades.slice(0, 50);
+          pushEquitySnapshot(marketKey);
+          saveSimState();
+          playTradeSound("BUY");
+          boughtMsg = `✅ 방금 자동 매수 체결: ${pick.name || pick.symbol} ${qty}주 (${formatMoney(price, cur)})`;
+        }
+      }
+    }
+  }
+
+  if (statusEl) {
+    if (!isGreenLight) {
+      statusEl.style.background = "rgba(250,204,21,0.12)";
+      statusEl.style.borderColor = "rgba(250,204,21,0.45)";
+      statusEl.style.color = "#fde047";
+      statusEl.innerHTML =
+        `<span>🤖 오닐 자동매매 <strong>ON</strong> · ⏸️ 현재 <strong>${marketLevel}단계(${marketLevel === 1 ? "🔴매도" : "🟡경고"})</strong> — 신규 매수 중단 · 현금 방어 중</span>` +
+        `<span>🛡️ -7% 자동손절 · +20% 익절 감시 가동중</span>`;
+    } else if (!mkt.open) {
+      statusEl.style.background = "rgba(34,197,94,0.12)";
+      statusEl.style.borderColor = "rgba(34,197,94,0.45)";
+      statusEl.style.color = "#86efac";
+      statusEl.innerHTML =
+        `<span>🤖 오닐 자동매매 <strong>ON</strong> · 🟢 ${marketLevel}단계 강세장 감지 · ⏸️ 장 개장 대기 (${mkt.reason})</span>` +
+        `<span>🛡️ 개장 즉시 피벗(0~+5%) 돌파 종목 자동 매수 · -7% 칼손절</span>`;
+    } else {
+      statusEl.style.background = "rgba(34,197,94,0.16)";
+      statusEl.style.borderColor = "#22c55e";
+      statusEl.style.color = "#86efac";
+      statusEl.innerHTML =
+        `<span>🤖 오닐 자동매매 <strong>ON</strong> · 🟢 ${marketLevel}단계 강세장 · ${boughtMsg || "피벗(0~+5%) 돌파 + ROE 19%+ 종목 실시간 감시중"}</span>` +
+        `<span>🛡️ ${marketLevel === 3 ? "정찰병 20%" : "본대 25%"} 비중 · -7% 칼손절 · +20% 익절</span>`;
+    }
+  }
+}
+
+const autoBotBtn = document.getElementById("btn-auto-bot");
+if (autoBotBtn) {
+  autoBotBtn.addEventListener("click", () => {
+    autoBotEnabled = !autoBotEnabled;
+    localStorage.setItem("oneil_auto_bot", String(autoBotEnabled));
+    renderMarket(activeMarket);
+  });
+}
+
+// 📡 GitHub Pages 접속 중일 때도 5분마다 최신 주가 데이터 자동 동기화 -> 자동매매/손절 실시간 반영
+setInterval(() => {
+  if (typeof fetchLatestData === "function") fetchLatestData();
+}, 5 * 60 * 1000);
 
 initDashboard();
 setInterval(() => { fetchLatestData(); }, 60000); // 1분마다 최신 시세·수익률 자동 재반영
