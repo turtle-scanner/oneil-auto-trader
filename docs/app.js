@@ -1236,10 +1236,12 @@ function scoreOneilCandidate(w, mp) {
   else if (w.acc_dis_grade === "D" || w.acc_dis_grade === "E") rankScore -= 4;
 
   const gap = Number(w.gap_to_pivot_pct ?? -99);
-  if (gap >= 0 && gap <= 5) rankScore += 4;        // 피벗 적정 매수권 (0 ~ +5%)
-  else if (gap >= -7 && gap < 0) rankScore += 2.5; // 피벗 돌파 임박 (-7 ~ 0%)
-  else if (gap > 5) rankScore -= 2;                // 추격 매수 위험 (+5% 초과)
-  else rankScore -= 3;                             // 피벗 멀리 아래
+  const rsNum = Number(w.rs_rating || 0);
+  // 1순위: 피벗 적정 매수권(0~+5%) / 2순위: 피벗 돌파 임박(-7~-0.1%, 주도주 RS 70+) / 3순위: 관망·추격주의
+  if (gap >= 0 && gap <= 5 && rsNum >= 70) rankScore += 1000;
+  else if (gap >= -7 && gap < 0 && rsNum >= 70) rankScore += 500;
+  else if (gap > 5) rankScore -= 2;
+  else rankScore -= 3;
 
   if (w.earnings_days_left != null && w.earnings_days_left >= 0 && w.earnings_days_left <= 7) {
     rankScore -= 8; // 실적 발표 D-7 이내 감점
