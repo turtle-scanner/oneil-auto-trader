@@ -2203,6 +2203,80 @@ function renderStockChart(item, currency, stopRate) {
     },
   });
 
+  // 🎯 왼쪽 Y축에 피벗선(녹색) · 손절선(빨강) 가격표 고정 배지 표시 플러그인
+  const pivotStopYAxisPlugin = {
+    id: "pivotStopYAxisPlugin",
+    afterDatasetsDraw(chart) {
+      if (item.is_index) return;
+      const { ctx: g, chartArea, scales: { y } } = chart;
+      if (!chartArea || !y) return;
+
+      const fmtTag = (v) =>
+        currency === "KRW"
+          ? Math.round(v).toLocaleString("ko-KR")
+          : `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      const tags = [];
+      if (pivot > 0) {
+        const py = y.getPixelForValue(pivot);
+        if (Number.isFinite(py) && py >= chartArea.top - 10 && py <= chartArea.bottom + 10) {
+          tags.push({
+            rawY: Math.max(chartArea.top + 9, Math.min(chartArea.bottom - 9, py)),
+            text: fmtTag(pivot),
+            bg: "#10b981",
+            fg: "#022c22",
+          });
+        }
+      }
+      if (stopPrice > 0) {
+        const sy = y.getPixelForValue(stopPrice);
+        if (Number.isFinite(sy) && sy >= chartArea.top - 10 && sy <= chartArea.bottom + 10) {
+          tags.push({
+            rawY: Math.max(chartArea.top + 9, Math.min(chartArea.bottom - 9, sy)),
+            text: fmtTag(stopPrice),
+            bg: "#ef4444",
+            fg: "#ffffff",
+          });
+        }
+      }
+      if (!tags.length) return;
+
+      // 두 배지가 가까워 겹칠 경우 위·아래로 살짝 분리 (최소 19px 간격)
+      if (tags.length === 2) {
+        const diff = tags[1].rawY - tags[0].rawY;
+        if (Math.abs(diff) < 19) {
+          const mid = (tags[0].rawY + tags[1].rawY) / 2;
+          tags[0].rawY = Math.max(chartArea.top + 9, mid - 10);
+          tags[1].rawY = Math.min(chartArea.bottom - 9, tags[0].rawY + 19);
+        }
+      }
+
+      g.save();
+      g.font = "bold 10.5px sans-serif";
+      g.textAlign = "right";
+      g.textBaseline = "middle";
+      const boxH = 17;
+      const rightX = chartArea.left - 4;
+      tags.forEach((t) => {
+        const tw = g.measureText(t.text).width + 10;
+        const boxW = Math.min(chartArea.left - 5, Math.max(52, tw));
+        const bx = Math.max(1, rightX - boxW);
+        const by = t.rawY - boxH / 2;
+        g.fillStyle = t.bg;
+        if (g.roundRect) {
+          g.beginPath();
+          g.roundRect(bx, by, boxW, boxH, 3);
+          g.fill();
+        } else {
+          g.fillRect(bx, by, boxW, boxH);
+        }
+        g.fillStyle = t.fg;
+        g.fillText(t.text, rightX - 4, t.rawY + 0.5);
+      });
+      g.restore();
+    },
+  };
+
   const priceCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) => formatMoney(v, currency));
   const volCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) =>
     v >= 1_000_000 ? `${(v / 1_000_000).toFixed(2)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : `${Math.round(v)}`
@@ -2210,7 +2284,7 @@ function renderStockChart(item, currency, stopRate) {
 
   stockChart = new Chart(ctx, {
     type: "line",
-    plugins: [candlestickPlugin, patternOverlayPlugin, priceCrosshairPlugin],
+    plugins: [candlestickPlugin, patternOverlayPlugin, pivotStopYAxisPlugin, priceCrosshairPlugin],
     data: {
       labels: c.dates,
       datasets: chartDatasets,
