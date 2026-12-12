@@ -3615,12 +3615,14 @@ async function openHoldingChart(h, marketKey, cur, stopRate) {
 function runOneilAutoBot(marketKey, marketLevel) {
   const statusEl = document.getElementById("auto-bot-status-bar");
   const botBtn = document.getElementById("btn-auto-bot");
-  if (botBtn) {
-    botBtn.textContent = autoBotEnabled ? "🤖 오닐 자동매매 ON" : "🤖 오닐 자동매매 OFF";
-    botBtn.style.borderColor = autoBotEnabled ? "#22c55e" : "#64748b";
-    botBtn.style.color = autoBotEnabled ? "#86efac" : "#94a3b8";
-    botBtn.style.background = autoBotEnabled ? "rgba(34,197,94,0.16)" : "";
-  }
+  const botTopBtn = document.getElementById("btn-auto-bot-top");
+  [botBtn, botTopBtn].forEach((b) => {
+    if (!b) return;
+    b.textContent = autoBotEnabled ? "🤖 자동매매 ON" : "🤖 자동매매 OFF";
+    b.style.borderColor = autoBotEnabled ? "#22c55e" : "#64748b";
+    b.style.color = autoBotEnabled ? "#86efac" : "#94a3b8";
+    b.style.background = autoBotEnabled ? "rgba(34,197,94,0.16)" : "";
+  });
   if (!autoBotEnabled) {
     if (statusEl) {
       statusEl.style.background = "rgba(100,116,139,0.12)";
@@ -3730,14 +3732,15 @@ function runOneilAutoBot(marketKey, marketLevel) {
   }
 }
 
+const toggleAutoBot = () => {
+  autoBotEnabled = !autoBotEnabled;
+  localStorage.setItem("oneil_auto_bot", String(autoBotEnabled));
+  renderMarket(activeMarket);
+};
 const autoBotBtn = document.getElementById("btn-auto-bot");
-if (autoBotBtn) {
-  autoBotBtn.addEventListener("click", () => {
-    autoBotEnabled = !autoBotEnabled;
-    localStorage.setItem("oneil_auto_bot", String(autoBotEnabled));
-    renderMarket(activeMarket);
-  });
-}
+if (autoBotBtn) autoBotBtn.addEventListener("click", toggleAutoBot);
+const autoBotTopBtn = document.getElementById("btn-auto-bot-top");
+if (autoBotTopBtn) autoBotTopBtn.addEventListener("click", toggleAutoBot);
 
 // 📡 GitHub Pages 접속 중일 때도 5분마다 최신 주가 데이터 자동 동기화 -> 자동매매/손절 실시간 반영
 setInterval(() => {
