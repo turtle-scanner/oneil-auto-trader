@@ -2596,6 +2596,41 @@ function renderStockChart(item, currency, stopRate) {
       // 과거 마커는 최근 2개만 유지해 차트 깔끔하게
       const pastPullbacks = markers.slice(-2);
 
+      // 1-2) ⚡ 포켓 피벗 (Pocket Pivot: 50일선 위 반등 양봉 + 직전 10일/6주 최대 하락 거래량 초과)
+      const ppMarkers = [];
+      const ppLookback = isWeekly ? 6 : 10;
+      const ppMinGap = isWeekly ? 5 : 18;
+      let lastPp = -999;
+      for (let i = ppLookback + 1; i < n; i++) {
+        const cl = Number(c.close[i] || 0);
+        const op = Number(c.open[i] || 0);
+        const hi = Number(c.high[i] || cl);
+        const lo = Number(c.low[i] || cl);
+        const prevCl = Number(c.close[i - 1] || 0);
+        const ma = Number(ma50s[i] || 0);
+        const v = Number(vols[i] || 0);
+        const vm = Number(volMas[i] || 0);
+        if (cl <= 0 || ma <= 0 || v <= 0 || vm <= 0) continue;
+        // 조건 1: 확실한 상승 양봉 + 50일선 위 (너무 과열되지 않은 50일선 +18% 이내 출발)
+        if (!(cl > op && cl > prevCl * 1.015 && cl >= ma * 0.99 && lo <= ma * 1.18)) continue;
+        // 조건 2: 직전 N봉 중 최대 하락(파란) 거래량보다 오늘 빨간 거래량이 더 크고 평균선 이상!
+        let maxDownVol = 0;
+        for (let k = i - ppLookback; k < i; k++) {
+          const kc = Number(c.close[k] || 0);
+          const ko = Number(c.open[k] || kc);
+          const kPrev = Number(c.close[Math.max(0, k - 1)] || kc);
+          if (kc < ko || kc < kPrev) {
+            const kv = Number(vols[k] || 0);
+            if (kv > maxDownVol) maxDownVol = kv;
+          }
+        }
+        if (maxDownVol > 0 && v > maxDownVol && v >= vm * 1.05 && i - lastPp >= ppMinGap) {
+          ppMarkers.push({ i, price: hi, text: "⚡ 포켓피벗", bg: "#a855f7", fg: "#ffffff", pos: "above" });
+          lastPp = i;
+        }
+      }
+      const recentPPs = ppMarkers.slice(-2);
+
       // 2) 최신 봉(마지막 주/일) 건전 눌림목 vs 투매 이탈 판정
       const li = n - 1;
       const lCl = Number(c.close[li] || 0);
@@ -2607,7 +2642,7 @@ function renderStockChart(item, currency, stopRate) {
       const lV = Number(vols[li] || 0);
       const lVm = Number(volMas[li] || 0);
       const isDown = lCl < lOp || lCl < lPrevCl;
-      const finalMarkers = [...pastPullbacks];
+      const finalMarkers = [...pastPullbacks, ...recentPPs];
 
       if (lCl > 0 && lVm > 0 && isDown) {
         if (lV < lVm * 0.96 && (lMa <= 0 || lCl >= lMa * 0.97) && (pivot <= 0 || lCl >= pivot * 0.88)) {
