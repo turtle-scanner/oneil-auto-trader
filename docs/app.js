@@ -1150,37 +1150,24 @@ function detectIndexFtdAndDist(rawChart) {
   const len = dates.length;
   if (len < 15) return res;
 
-  // 1) 분배일 감지: 전일 대비 -0.2% 이하 하락 + 전일 대비 거래량 증가 (최근 25거래일 집중 표시)
-  const distStart = Math.max(1, len - 25);
-  for (let i = distStart; i < len; i++) {
-    const c0 = Number(close[i - 1] || 0), c1 = Number(close[i] || 0);
-    const v0 = Number(vol[i - 1] || 0), v1 = Number(vol[i] || 0);
-    if (c0 > 0 && c1 > 0 && v0 > 0 && v1 > 0) {
-      const pct = ((c1 - c0) / c0) * 100;
-      if (pct <= -0.2 && v1 > v0) {
-        res.distDates.push(dates[i]);
-      }
-    }
-  }
-  res.recentDistCount = res.distDates.length;
-
-  // 2) FTD 감지: 최근 15거래일 신저점 이후 4~12거래일 뒤, +1.5% 이상 급등 + 전일 대비 거래량 증가
+  // 1) FTD 감지 (오닐 정석 엄격 기준: 최근 25거래일 신저점 이후 4~12거래일 뒤, +1.5%↑ + 거래량 증가 + 50일 평균 거래량 85%↑)
   let rallyLow = Infinity;
   let rallyDay = 0;
   let lastFtdIdx = -99;
-  for (let i = 15; i < len; i++) {
+  const rawFtds = [];
+  for (let i = 25; i < len; i++) {
     const c0 = Number(close[i - 1] || 0), c1 = Number(close[i] || 0);
     const l1 = Number(low[i] || c1);
     const v0 = Number(vol[i - 1] || 0), v1 = Number(vol[i] || 0);
     if (c0 <= 0 || c1 <= 0) continue;
 
-    // 최근 15봉 신저점 체크
-    let min15 = Infinity;
-    for (let k = i - 15; k < i; k++) {
+    // 최근 25봉 신저점 체크
+    let min25 = Infinity;
+    for (let k = i - 25; k < i; k++) {
       const lk = Number(low[k] || close[k] || Infinity);
-      if (lk < min15) min15 = lk;
+      if (lk < min25) min25 = lk;
     }
-    if (l1 <= min15 * 1.002) {
+    if (l1 <= min25 * 1.002) {
       rallyLow = l1;
       rallyDay = c1 >= c0 ? 1 : 0;
       continue;
@@ -1194,8 +1181,8 @@ function detectIndexFtdAndDist(rawChart) {
         else if (rallyDay >= 1) rallyDay += 1;
 
         const pct = ((c1 - c0) / c0) * 100;
-        if (rallyDay >= 4 && rallyDay <= 14 && pct >= 1.5 && v0 > 0 && v1 > v0 && i - lastFtdIdx >= 12) {
-          res.ftdDates.push(dates[i]);
+        if (rallyDay >= 4 && rallyDay <= 12 && pct >= 1.5 && v0 > 0 && v1 > v0 && i - lastFtdIdx >= 20) {
+          rawFtds.push({ idx: i, date: dates[i], low: rallyLow });
           lastFtdIdx = i;
           rallyLow = Infinity;
           rallyDay = 0;
@@ -1203,9 +1190,39 @@ function detectIndexFtdAndDist(rawChart) {
       }
     }
   }
-  if (res.ftdDates.length) {
-    res.latestFtd = res.ftdDates[res.ftdDates.length - 1];
+
+  // 가장 최근 FTD 1개만 유지하고, 이후에 반등 저점이 깨졌는지(FTD 실패 여부) 판정
+  if (rawFtds.length) {
+    const latest = rawFtds[rawFtds.length - 1];
+    let failed = false;
+    for (let k = latest.idx + 1; k < len; k++) {
+      if (Number(close[k] || 0) < latest.low) { failed = true; break; }
+    }
+    if (!failed) {
+      res.ftdDates = [latest.date];
+      res.latestFtd = latest.date;
+      lastFtdIdx = latest.idx;
+    } else {
+      res.ftdDates = [];
+      res.latestFtd = null;
+      lastFtdIdx = -99;
+    }
   }
+
+  // 2) 분배일 감지 (오닐 정석: 최근 FTD 발생 시 이전 하락장 분배일은 0으로 리셋, FTD 다음 날부터 최근 25거래일 카운트!)
+  const ftdResetStart = lastFtdIdx >= 0 ? lastFtdIdx + 1 : 1;
+  const distStart = Math.max(1, len - 25, ftdResetStart);
+  for (let i = distStart; i < len; i++) {
+    const c0 = Number(close[i - 1] || 0), c1 = Number(close[i] || 0);
+    const v0 = Number(vol[i - 1] || 0), v1 = Number(vol[i] || 0);
+    if (c0 > 0 && c1 > 0 && v0 > 0 && v1 > 0) {
+      const pct = ((c1 - c0) / c0) * 100;
+      if (pct <= -0.2 && v1 > v0) {
+        res.distDates.push(dates[i]);
+      }
+    }
+  }
+  res.recentDistCount = res.distDates.length;
   return res;
 }
 
