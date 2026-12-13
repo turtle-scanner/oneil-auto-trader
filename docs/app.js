@@ -12,13 +12,14 @@ let targetLineEnabled = localStorage.getItem("oneil_target_line") !== "false";
 let chartTimeframe = localStorage.getItem("oneil_chart_tf") === "W" ? "W" : "D"; // "D"=일봉, "W"=주봉
 
 // === 윌리엄 오닐 차트 패턴 범례 & 관심종목 패턴 태그 ===
-const PATTERN_ICON = { cup_handle: "☕", double_bottom: "Ⓦ", flat_base: "▭", high_tight_flag: "🚩" };
-const PATTERN_SHORT = { cup_handle: "컵&핸들", double_bottom: "이중바닥", flat_base: "평평한베이스", high_tight_flag: "깃발형" };
+const PATTERN_ICON = { cup_handle: "☕", double_bottom: "Ⓦ", flat_base: "▭", high_tight_flag: "🚩", vcp: "💎" };
+const PATTERN_SHORT = { cup_handle: "컵&핸들", double_bottom: "이중바닥", flat_base: "평평한베이스", high_tight_flag: "깃발형", vcp: "VCP축소" };
 const PATTERN_TIP = {
   cup_handle: "7~65주 U자 컵(조정 12~33%) + 오른쪽 짧은 손잡이(3~15% 눌림). 손잡이 고점 돌파가 매수 타점",
   double_bottom: "W자 두 바닥(±6% 이내) + 중간 고점. 중간 고점 돌파가 매수 타점",
   flat_base: "5주 이상, 조정 깊이 15% 이내로 옆으로 눕는 베이스. 박스 상단 돌파가 매수 타점",
   high_tight_flag: "8주 내 +90% 이상 급등 후 3~5주 얕은 조정(25% 이내). 깃발 상단 돌파가 매수 타점",
+  vcp: "마크 미너비니 VCP(변동성 축소 패턴): 조정폭이 1파→2파→3파로 점점 줄고 거래량이 말라가는 돌파 임박 패턴",
 };
 
 function patternDetailText(p, currency) {
@@ -27,6 +28,7 @@ function patternDetailText(p, currency) {
   if (p.type === "double_bottom") return `깊이 ${p.depth_pct}% · 중간고점 피벗 ${pv}`;
   if (p.type === "flat_base") return `깊이 ${p.depth_pct}% · ${p.weeks}주 · 박스상단 피벗 ${pv}`;
   if (p.type === "high_tight_flag") return `급등 +${p.rise_pct}% · 깃발 조정 ${p.depth_pct}% · 피벗 ${pv}`;
+  if (p.type === "vcp") return `변동폭 축소 ${p.waves.map((w) => `-${w.depth}%`).join(" → ")} · 거래량 감소 · 피벗 ${pv}`;
   return `피벗 ${pv}`;
 }
 
@@ -2048,9 +2050,75 @@ function renderStockChart(item, currency, stopRate) {
     return [found];
   };
 
+  // 💎 마크 미너비니 VCP (변동성 축소 패턴) 자동 감지기
+  const detectVcpPattern = (chartObj) => {
+    if (item.is_index) return [];
+    const H = chartObj.high || chartObj.close || [];
+    const L = chartObj.low || chartObj.close || [];
+    const C = chartObj.close || [];
+    const V = chartObj.volume || [];
+    const M50 = chartObj.ma50 || [];
+    const len = C.length;
+    const bpw = isWeekly ? 1 : 5;
+    const winBars = Math.min(len - 1, Math.round(14 * bpw));
+    if (winBars < Math.round(8 * bpw)) return [];
+
+    const lastC = Number(C[len - 1] || 0);
+    const lastMa50 = Number(M50[len - 1] || 0);
+    if (lastC <= 0 || (lastMa50 > 0 && lastC < lastMa50 * 0.96)) return [];
+
+    const startIdx = len - winBars;
+    const seg1End = startIdx + Math.floor(winBars * 0.42);
+    const seg2End = startIdx + Math.floor(winBars * 0.76);
+    const segs = [
+      [startIdx, seg1End],
+      [seg1End, seg2End],
+      [seg2End, len],
+    ];
+    const stats = segs.map(([a, b]) => {
+      let hi = 0, lo = Infinity, hiIdx = a, loIdx = a, vSum = 0, vCnt = 0;
+      for (let k = a; k < b; k++) {
+        const hk = Number(H[k] || C[k] || 0);
+        const lk = Number(L[k] || C[k] || Infinity);
+        const vk = Number(V[k] || 0);
+        if (hk > hi) { hi = hk; hiIdx = k; }
+        if (lk < lo) { lo = lk; loIdx = k; }
+        if (vk > 0) { vSum += vk; vCnt++; }
+      }
+      const depth = hi > 0 && Number.isFinite(lo) ? Math.round(((hi - lo) / hi) * 1000) / 10 : 99;
+      return { a, b: b - 1, hi, lo, hiIdx, loIdx, depth, avgVol: vCnt ? vSum / vCnt : 0 };
+    });
+
+    const [s1, s2, s3] = stats;
+    // VCP 정석 조건: 1파(12~45%) > 2파 > 3파(<=14%) 단계적 축소 + 저점 상승 + 거래량 감소 + 돌파 임박
+    const contracting =
+      s1.depth >= 12 && s1.depth <= 45 &&
+      s2.depth < s1.depth * 0.90 &&
+      s3.depth < s2.depth * 0.90 &&
+      s3.depth <= 14.5;
+    const higherLows = s2.lo >= s1.lo * 0.97 && s3.lo >= s2.lo * 0.97;
+    const volDry = s1.avgVol <= 0 || s3.avgVol <= s1.avgVol * 1.02;
+    const vcpPivot = Math.max(s1.hi, s2.hi, s3.hi);
+    const nearPivot = vcpPivot > 0 && lastC >= vcpPivot * 0.85 && lastC <= vcpPivot * 1.05;
+
+    if (contracting && higherLows && volDry && nearPivot) {
+      return [{
+        type: "vcp",
+        color: "#f472b6",
+        label: `VCP 변동성 축소 (${Math.round(s1.depth)}%→${Math.round(s2.depth)}%→${Math.round(s3.depth)}%)`,
+        pivot: vcpPivot,
+        i0: startIdx,
+        i1: len - 1,
+        waves: stats,
+      }];
+    }
+    return [];
+  };
+
   const basePatterns = Array.isArray(c.patterns) ? c.patterns : [];
+  const vcpPatterns = detectVcpPattern(c);
   const pastPatterns = detectPastPatternsInChart(c, basePatterns);
-  const patterns = [...basePatterns, ...pastPatterns];
+  const patterns = [...basePatterns, ...vcpPatterns, ...pastPatterns];
   updatePatternLegend(patterns, currency);
   const patternOverlayPlugin = {
     id: "patternOverlayPlugin",
@@ -2172,6 +2240,40 @@ function renderStockChart(item, currency, stopRate) {
           g.setLineDash([]);
           drawPivot(x0, pt.pivot, color);
           lx = (x0 + x1) / 2;
+          ly = yTop - 6 - stagger;
+        } else if (pt.type === "vcp" && Array.isArray(pt.waves) && pt.waves.length === 3) {
+          const xStart = X(pt.i0), xEnd = X(pt.i1);
+          const yTop = Y(pt.pivot);
+          // 1) 상단 저항선 (수평 수렴 천장)
+          g.setLineDash([5, 4]);
+          g.beginPath();
+          g.moveTo(xStart, yTop);
+          g.lineTo(xEnd, yTop);
+          g.stroke();
+          // 2) 하단 저점 우상향 수렴선 (1파 저점 → 2파 저점 → 3파 저점)
+          g.setLineDash([]);
+          g.lineWidth = 2.2;
+          g.beginPath();
+          pt.waves.forEach((w, k) => {
+            const wx = X(w.loIdx), wy = Y(w.lo);
+            if (k === 0) g.moveTo(wx, wy);
+            else g.lineTo(wx, wy);
+          });
+          g.stroke();
+          // 3) 3개 축소 파도 아크 (큰 파도 → 중간 파도 → 잔물결)
+          g.globalAlpha = 0.72;
+          pt.waves.forEach((w) => {
+            const ax0 = X(w.a), ax1 = X(w.b);
+            const ayBot = Y(w.lo);
+            g.beginPath();
+            g.moveTo(ax0, yTop);
+            g.quadraticCurveTo((ax0 + ax1) / 2, ayBot + (ayBot - yTop) * 0.25, ax1, yTop);
+            g.stroke();
+            dot(X(w.loIdx), ayBot, color);
+          });
+          g.globalAlpha = 1;
+          drawPivot(xStart, pt.pivot, color);
+          lx = (xStart + xEnd) / 2;
           ly = yTop - 6 - stagger;
         }
         g.restore();
