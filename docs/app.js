@@ -2219,6 +2219,7 @@ function renderStockChart(item, currency, stopRate) {
         g.strokeStyle = "#0f172a";
         g.stroke();
       };
+      chart._labelBoxes = [];
       const drawLabel = (text, cx, cy, color) => {
         g.save();
         g.setLineDash([]);
@@ -2227,6 +2228,7 @@ function renderStockChart(item, currency, stopRate) {
         const hgt = 18;
         const bx = Math.max(chartArea.left + 2, Math.min(cx - w / 2, chartArea.right - w - 2));
         const by = Math.max(chartArea.top + 2, Math.min(cy - hgt, chartArea.bottom - hgt - 2));
+        chart._labelBoxes.push({ x: bx, y: by, w, h: hgt });
         g.fillStyle = "rgba(15,23,42,0.94)";
         g.fillRect(bx, by, w, hgt);
         g.strokeStyle = color;
@@ -2763,7 +2765,7 @@ function renderStockChart(item, currency, stopRate) {
           }
         }
         if (maxDownVol > 0 && v > maxDownVol && v >= vm * 1.05 && i - lastPp >= ppMinGap) {
-          ppMarkers.push({ i, price: hi, text: "⚡ 포켓피벗", bg: "#a855f7", fg: "#ffffff", pos: "above" });
+          ppMarkers.push({ i, price: lo, text: "⚡ 포켓피벗", bg: "#a855f7", fg: "#ffffff", pos: "below" });
           lastPp = i;
         }
       }
@@ -2795,6 +2797,10 @@ function renderStockChart(item, currency, stopRate) {
       g.font = "bold 10.5px sans-serif";
       g.textAlign = "center";
       g.textBaseline = "middle";
+      const placedBoxes = Array.isArray(chart._labelBoxes) ? [...chart._labelBoxes] : [];
+      const overlaps = (a, b) =>
+        a.x < b.x + b.w + 3 && a.x + a.w + 3 > b.x && a.y < b.y + b.h + 3 && a.y + a.h + 3 > b.y;
+
       finalMarkers.forEach((mk) => {
         const cx = x.getPixelForValue(mk.i);
         const py = y.getPixelForValue(mk.price);
@@ -2802,9 +2808,20 @@ function renderStockChart(item, currency, stopRate) {
         const tw = g.measureText(mk.text).width + 10;
         const th = 17;
         const bx = Math.max(chartArea.left + 2, Math.min(chartArea.right - tw - 2, cx - tw / 2));
-        const by = mk.pos === "below"
+        let by = mk.pos === "below"
           ? Math.min(chartArea.bottom - th - 2, py + 7)
           : Math.max(chartArea.top + 2, py - th - 7);
+
+        // 기존 패턴 라벨·다른 배지와 겹치면 자동으로 위/아래로 비켜서 배치
+        const dir = mk.pos === "below" ? 1 : -1;
+        for (let tries = 0; tries < 6; tries++) {
+          const box = { x: bx, y: by, w: tw, h: th };
+          if (!placedBoxes.some((pb) => overlaps(box, pb))) break;
+          by += dir * (th + 4);
+          if (by < chartArea.top + 2) by = chartArea.top + 2 + tries * (th + 4);
+          if (by > chartArea.bottom - th - 2) by = Math.max(chartArea.top + 2, py - th - 7 - tries * (th + 4));
+        }
+        placedBoxes.push({ x: bx, y: by, w: tw, h: th });
 
         g.fillStyle = mk.bg;
         if (g.roundRect) {
