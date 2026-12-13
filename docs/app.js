@@ -1347,12 +1347,24 @@ function scoreOneilCandidate(w, mp) {
   const ma50ExtPct = lastMa50 ? ((Number(w.current_price || 0) - lastMa50) / lastMa50) * 100 : 0;
   const isOverextended = ma50ExtPct >= 35; // 50일선 대비 +35% 이상 초과열
   const isFailedOrFar = gap < -10 || gap > 5; // 피벗 -10% 미만(돌파 실패·깊은 조정) 또는 +5% 초과(추격 과열)
+  // 🔴 최근 주간(최근 5거래일) 기관 대량 투매 이탈 감지 (하락 + 평균 이상 거래량 + 피벗 -9% 이탈)
+  let isInstSelloff = false;
+  const ch = w.chart || {};
+  if (Array.isArray(ch.close) && ch.close.length >= 6 && Array.isArray(ch.volume) && Array.isArray(ch.vol_ma50)) {
+    const nC = ch.close.length;
+    const weekDown = Number(ch.close[nC - 1] || 0) < Number(ch.close[nC - 6] || 0);
+    const recentVol = ch.volume.slice(-5).reduce((a, b) => a + Number(b || 0), 0) / 5;
+    const avgVol = Number(ch.vol_ma50[nC - 1] || 0);
+    if (weekDown && avgVol > 0 && recentVol >= avgVol * 1.0 && gap < -9) {
+      isInstSelloff = true;
+    }
+  }
   const roeOk19 = w.roe_pct != null && Number(w.roe_pct) >= 19; // 최소 ROE 19% 이상 엄격 기준
-  const eligibleTop3 = roeOk19 && !isOverextended && !isFailedOrFar && rsNum >= 70;
+  const eligibleTop3 = roeOk19 && !isOverextended && !isFailedOrFar && !isInstSelloff && rsNum >= 70;
 
-  // 1순위: ROE 19%+ & 비과열 & 피벗 적정 매수권(0~+5%) / 2순위: 돌파 임박(-10~-0.1%) / 돌파실패·과열·ROE 19% 미만은 TOP 1~3 영구 차단!
+  // 1순위: ROE 19%+ & 비과열 & 피벗 적정 매수권(0~+5%) / 기관 투매 이탈은 최하위(-800)로 강등!
   if (!eligibleTop3) {
-    rankScore -= isOverextended ? 500 : (isFailedOrFar ? 400 : 300);
+    rankScore -= isInstSelloff ? 800 : (isOverextended ? 500 : (isFailedOrFar ? 400 : 300));
   } else if (gap >= 0 && gap <= 5) {
     rankScore += 1000;
   } else if (gap >= -7 && gap < 0) {
@@ -1365,7 +1377,7 @@ function scoreOneilCandidate(w, mp) {
     rankScore -= 8; // 실적 발표 D-7 이내 감점
   }
   rankScore += rsNum * 0.05;
-  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk, isOverextended, isFailedOrFar, ma50ExtPct, eligibleTop3 };
+  return { score, rankScore, cOk, aOk, nOk, sOk, lOk, iOk, mOk, isOverextended, isFailedOrFar, isInstSelloff, ma50ExtPct, eligibleTop3 };
 }
 
 function renderMarket(marketKey) {
@@ -1729,7 +1741,9 @@ function renderMarket(marketKey) {
             ? `<span class="pat-tag" style="margin-left:0;margin-right:6px;border-color:#fb923c;background:rgba(251,146,60,0.18);color:#fed7aa;">🥉 3위</span>`
             : "";
       const stObj = scoredList.find((e) => e.w.symbol === w.symbol)?.st;
-      const extBadge = stObj && stObj.isOverextended
+      const extBadge = stObj && stObj.isInstSelloff
+        ? `<span class="pat-tag" style="border-color:#ef4444;color:#fecaca;background:rgba(239,68,68,0.22);" title="최근 주간 평균 이상 대량 거래량으로 하락 (기관 투매 이탈 → 최하위 강등)">🔴 기관투매 ${Number(w.gap_to_pivot_pct).toFixed(0)}%</span>`
+        : stObj && stObj.isOverextended
         ? `<span class="pat-tag" style="border-color:#f87171;color:#fca5a5;background:rgba(239,68,68,0.16);" title="50일선 대비 +${stObj.ma50ExtPct.toFixed(0)}% 초과열 (오닐 매수 주의)">🔥 과열+${stObj.ma50ExtPct.toFixed(0)}%</span>`
         : (stObj && Number(w.gap_to_pivot_pct ?? 0) < -10
           ? `<span class="pat-tag" style="border-color:#94a3b8;color:#cbd5e1;background:rgba(148,163,184,0.12);" title="피벗 대비 ${Number(w.gap_to_pivot_pct).toFixed(1)}% (돌파 실패/이격 과다)">⏳ 이탈 ${Number(w.gap_to_pivot_pct).toFixed(0)}%</span>`
