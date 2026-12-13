@@ -1595,13 +1595,19 @@ function renderMarket(marketKey) {
     });
   }
 
-  // 5. CAN SLIM 관심종목 — 오닐 매수 순위순(1위 ➔ 2위 ➔ 3위 ...) 정렬 (+ 하단에 지수 차트 행)
+  // 5. CAN SLIM 관심종목 — 오닐 매수 순위순(⭐ 찜한 종목 최우선 고정 ➔ 1위 ➔ 2위 ➔ 3위 ...)
   const wlTbody = document.getElementById("watchlist-tbody");
-  // ❌ ROE 0% 이하 적자 기업(대한광통신·삼현 등)은 관심종목 표에서 자동 제외 (오닐 정석 흑자 성장주만 표시)
-  const rawWatchlist = (m.watchlist || []).filter((w) => w.roe_pct === null || w.roe_pct === undefined || Number(w.roe_pct) > 0);
+  const favSet = new Set(typeof getFavList === "function" ? getFavList(marketKey) : []);
+  const EXCLUDED_WATCHLIST_SYMS = new Set(["NVDA", "AVGO", "000660", "005930"]); // 옛날 대장주(엔비디아·브로드컴·SK하이닉스·삼성전자) 순위 제외
+  // ❌ ROE 0% 이하 적자 기업 및 제외 종목은 표에서 자동 숨김 (단, 내가 ⭐ 찜한 종목은 항상 표시!)
+  const rawWatchlist = (m.watchlist || []).filter((w) => {
+    if (favSet.has(w.symbol)) return true;
+    if (EXCLUDED_WATCHLIST_SYMS.has(w.symbol)) return false;
+    return w.roe_pct === null || w.roe_pct === undefined || Number(w.roe_pct) > 0;
+  });
   const scoredList = rawWatchlist
-    .map((w) => ({ w, st: scoreOneilCandidate(w, mp) }))
-    .sort((a, b) => b.st.rankScore - a.st.rankScore);
+    .map((w) => ({ w, st: scoreOneilCandidate(w, mp), isFav: favSet.has(w.symbol) }))
+    .sort((a, b) => (b.isFav ? 1 : 0) - (a.isFav ? 1 : 0) || b.st.rankScore - a.st.rankScore);
   const watchlist = scoredList.map((e) => e.w);
   const idxMap = (dashboardData && dashboardData.indices) || {};
   const idxKeys = marketKey === "kr" ? ["kospi", "kosdaq"] : ["nasdaq", "sp500"];
@@ -1728,9 +1734,13 @@ function renderMarket(marketKey) {
         : (stObj && Number(w.gap_to_pivot_pct ?? 0) < -10
           ? `<span class="pat-tag" style="border-color:#94a3b8;color:#cbd5e1;background:rgba(148,163,184,0.12);" title="피벗 대비 ${Number(w.gap_to_pivot_pct).toFixed(1)}% (돌파 실패/이격 과다)">⏳ 이탈 ${Number(w.gap_to_pivot_pct).toFixed(0)}%</span>`
           : "");
+      const isFavRow = favSet.has(w.symbol);
+      const favBadge = isFavRow
+        ? `<span class="pat-tag" style="margin-left:0;margin-right:5px;border-color:#facc15;background:rgba(250,204,21,0.22);color:#fef08a;" title="내가 찜한 관심종목 (항상 최상단 고정)">⭐ 찜</span>`
+        : "";
       return `
       <tr class="clickable-row ${isSelected ? "selected-row" : ""}" data-symbol="${w.symbol}">
-        <td>${rankBadge}<strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}${earningsBadgeHtml(w)}${extBadge}</td>
+        <td>${favBadge}${rankBadge}<strong>${w.name || w.symbol}</strong> <span style="color:#9ca3af;">(${w.symbol})</span>${patternTagsHtml(w)}${earningsBadgeHtml(w)}${extBadge}</td>
         <td><strong>${w.rs_rating}</strong>${rsNewHighBadge}</td>
         <td style="color:${caColor};font-size:12px;white-space:nowrap;">${caLabel}</td>
         <td style="color:${instColor};font-size:12px;white-space:nowrap;">${instLabel}</td>
