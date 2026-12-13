@@ -2798,6 +2798,29 @@ function renderStockChart(item, currency, stopRate) {
       }
       const recentPPs = ppMarkers.slice(-2);
 
+      // 1-3) 🔒 윌리엄 오닐 '3주 타이트 (3 Weeks Tight)' 패턴 (주봉 기준 연속 3주 종가가 ±1.8% 이내 밀집 + 50일선 위)
+      const tightMarkers = [];
+      if (isWeekly && n >= 6) {
+        let lastTight = -99;
+        for (let i = 4; i < n; i++) {
+          const c0 = Number(c.close[i - 2] || 0);
+          const c1 = Number(c.close[i - 1] || 0);
+          const c2 = Number(c.close[i] || 0);
+          const ma = Number(ma50s[i] || 0);
+          if (c0 <= 0 || c1 <= 0 || c2 <= 0) continue;
+          if (ma > 0 && c2 < ma * 0.99) continue; // 50일선(10주선) 위 상승 추세만
+          const maxC = Math.max(c0, c1, c2);
+          const minC = Math.min(c0, c1, c2);
+          const spreadPct = ((maxC - minC) / minC) * 100;
+          if (spreadPct <= 1.8 && i - lastTight >= 5) {
+            const hi3 = Math.max(Number(c.high[i - 2] || c0), Number(c.high[i - 1] || c1), Number(c.high[i] || c2));
+            tightMarkers.push({ i: i - 1, price: hi3, text: "🔒 3주타이트", bg: "#eab308", fg: "#020617", pos: "above" });
+            lastTight = i;
+          }
+        }
+      }
+      const recentTights = tightMarkers.slice(-2);
+
       // 2) 최신 봉(마지막 주/일) 건전 눌림목 vs 투매 이탈 판정
       const li = n - 1;
       const lCl = Number(c.close[li] || 0);
@@ -2809,7 +2832,7 @@ function renderStockChart(item, currency, stopRate) {
       const lV = Number(vols[li] || 0);
       const lVm = Number(volMas[li] || 0);
       const isDown = lCl < lOp || lCl < lPrevCl;
-      const finalMarkers = [...pastPullbacks, ...recentPPs];
+      const finalMarkers = [...pastPullbacks, ...recentPPs, ...recentTights];
 
       if (lCl > 0 && lVm > 0 && isDown) {
         if (lV < lVm * 0.96 && (lMa <= 0 || lCl >= lMa * 0.97) && (pivot <= 0 || lCl >= pivot * 0.88)) {
