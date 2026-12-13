@@ -1139,6 +1139,76 @@ function pnlClass(pct) {
   return "";
 }
 
+// 🚀 윌리엄 오닐 지수 FTD(추세전환일) & 최근 25거래일 분배일 자동 감지기
+function detectIndexFtdAndDist(rawChart) {
+  const res = { ftdDates: [], distDates: [], recentDistCount: 0, latestFtd: null };
+  if (!rawChart || !Array.isArray(rawChart.dates) || !Array.isArray(rawChart.close)) return res;
+  const dates = rawChart.dates;
+  const close = rawChart.close;
+  const low = rawChart.low || close;
+  const vol = rawChart.volume || [];
+  const len = dates.length;
+  if (len < 15) return res;
+
+  // 1) 분배일 감지: 전일 대비 -0.2% 이하 하락 + 전일 대비 거래량 증가 (최근 25거래일 집중 표시)
+  const distStart = Math.max(1, len - 25);
+  for (let i = distStart; i < len; i++) {
+    const c0 = Number(close[i - 1] || 0), c1 = Number(close[i] || 0);
+    const v0 = Number(vol[i - 1] || 0), v1 = Number(vol[i] || 0);
+    if (c0 > 0 && c1 > 0 && v0 > 0 && v1 > 0) {
+      const pct = ((c1 - c0) / c0) * 100;
+      if (pct <= -0.2 && v1 > v0) {
+        res.distDates.push(dates[i]);
+      }
+    }
+  }
+  res.recentDistCount = res.distDates.length;
+
+  // 2) FTD 감지: 최근 15거래일 신저점 이후 4~12거래일 뒤, +1.5% 이상 급등 + 전일 대비 거래량 증가
+  let rallyLow = Infinity;
+  let rallyDay = 0;
+  let lastFtdIdx = -99;
+  for (let i = 15; i < len; i++) {
+    const c0 = Number(close[i - 1] || 0), c1 = Number(close[i] || 0);
+    const l1 = Number(low[i] || c1);
+    const v0 = Number(vol[i - 1] || 0), v1 = Number(vol[i] || 0);
+    if (c0 <= 0 || c1 <= 0) continue;
+
+    // 최근 15봉 신저점 체크
+    let min15 = Infinity;
+    for (let k = i - 15; k < i; k++) {
+      const lk = Number(low[k] || close[k] || Infinity);
+      if (lk < min15) min15 = lk;
+    }
+    if (l1 <= min15 * 1.002) {
+      rallyLow = l1;
+      rallyDay = c1 >= c0 ? 1 : 0;
+      continue;
+    }
+    if (rallyLow < Infinity) {
+      if (l1 < rallyLow) {
+        rallyLow = l1;
+        rallyDay = 0;
+      } else {
+        if (rallyDay === 0 && c1 > c0) rallyDay = 1;
+        else if (rallyDay >= 1) rallyDay += 1;
+
+        const pct = ((c1 - c0) / c0) * 100;
+        if (rallyDay >= 4 && rallyDay <= 14 && pct >= 1.5 && v0 > 0 && v1 > v0 && i - lastFtdIdx >= 12) {
+          res.ftdDates.push(dates[i]);
+          lastFtdIdx = i;
+          rallyLow = Infinity;
+          rallyDay = 0;
+        }
+      }
+    }
+  }
+  if (res.ftdDates.length) {
+    res.latestFtd = res.ftdDates[res.ftdDates.length - 1];
+  }
+  return res;
+}
+
 function makeIndexChartItem(it) {
   return {
     symbol: it.symbol,
@@ -1198,12 +1268,23 @@ function renderMajorIndices() {
         `<span style="padding:1px 7px;border-radius:99px;background:${vBg};color:${vCol};border:1px solid ${vCol}55;font-size:10.5px;font-weight:900;white-space:nowrap;">${vBadge}</span>` +
         `</div>`;
     }
+    const ftdInfo = detectIndexFtdAndDist(it.chart);
+    const ftdLabel = ftdInfo.latestFtd
+      ? `<span style="padding:1px 6px;border-radius:99px;background:rgba(34,197,94,0.16);color:#4ade80;border:1px solid rgba(34,197,94,0.45);font-size:10px;font-weight:900;">🚀 FTD ${ftdInfo.latestFtd.slice(5)}</span>`
+      : `<span style="color:#64748b;font-size:10px;font-weight:700;">FTD 대기</span>`;
+    const distCol = ftdInfo.recentDistCount >= 5 ? "#f87171" : ftdInfo.recentDistCount >= 3 ? "#fde047" : "#94a3b8";
+    const ftdRowHtml =
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:10.5px;font-weight:700;">` +
+      `${ftdLabel}` +
+      `<span style="color:${distCol};">분배 ${ftdInfo.recentDistCount}일</span>` +
+      `</div>`;
     return `
       <div class="idx-card" data-idx-key="${it.key}" style="cursor:pointer;${isSel ? "border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf8;" : ""}" title="클릭하면 아래 캔들차트에 지수 그래프가 표시됩니다">
         <div class="idx-head"><span>${it.label}</span><span style="font-size:10px;color:#64748b;">📈 차트보기</span></div>
         <div class="idx-val">${Number(it.close || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
         <div class="idx-chg ${pnlClass(pct)}">${arrow} ${sign}${chg.toFixed(2)} (${sign}${pct.toFixed(2)}%)</div>
         ${volHtml}
+        ${ftdRowHtml}
       </div>
     `;
   }).join("");
@@ -2559,13 +2640,70 @@ function renderStockChart(item, currency, stopRate) {
     },
   };
 
-  // 🟢 건전 눌림목 & 🔴 투매 이탈 자동 표시 플러그인 (거래량 + 50일/10주선 기준)
+  // 🟢 건전 눌림목 · ⚡ 포켓피벗 · 🔴 투매 이탈 · 🚀 지수 FTD/분배일 자동 표시 플러그인
   const pullbackMarkerPlugin = {
     id: "pullbackMarkerPlugin",
     afterDatasetsDraw(chart) {
-      if (!patternOverlayEnabled || item.is_index || !hasOHLC) return;
+      if (!patternOverlayEnabled || !hasOHLC) return;
       const { ctx: g, scales: { x, y }, chartArea } = chart;
       if (!x || !y || !chartArea) return;
+
+      // 🚀 지수 차트일 때: FTD(추세전환일) 초록 배지 + 최근 분배일 빨간 점 표시
+      if (item.is_index) {
+        const ftdInfo = detectIndexFtdAndDist(item.chart);
+        const mapDateToIdx = (dt) => {
+          if (!isWeekly) return c.dates.indexOf(dt);
+          // 주봉일 때는 해당 날짜가 속한 주(가장 가까운 이후/동일 주봉 마감일)로 매핑
+          let best = -1;
+          for (let k = 0; k < c.dates.length; k++) {
+            if (c.dates[k] >= dt) { best = k; break; }
+          }
+          return best >= 0 ? best : c.dates.length - 1;
+        };
+        g.save();
+        // 최근 25거래일 분배일 빨간 점
+        ftdInfo.distDates.forEach((dt) => {
+          const idx = mapDateToIdx(dt);
+          if (idx < 0 || idx >= n) return;
+          const cx = x.getPixelForValue(idx);
+          const py = y.getPixelForValue(Number(c.high[idx] || c.close[idx] || 0));
+          if (!Number.isFinite(cx) || !Number.isFinite(py)) return;
+          g.beginPath();
+          g.fillStyle = "#ef4444";
+          g.arc(cx, Math.max(chartArea.top + 5, py - 6), 3.2, 0, Math.PI * 2);
+          g.fill();
+        });
+        // FTD 초록 배지 (최근 3개)
+        g.font = "bold 10.5px sans-serif";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        const seenIdx = new Set();
+        ftdInfo.ftdDates.slice(-3).forEach((dt) => {
+          const idx = mapDateToIdx(dt);
+          if (idx < 0 || idx >= n || seenIdx.has(idx)) return;
+          seenIdx.add(idx);
+          const cx = x.getPixelForValue(idx);
+          const py = y.getPixelForValue(Number(c.low[idx] || c.close[idx] || 0));
+          if (!Number.isFinite(cx) || !Number.isFinite(py)) return;
+          const txt = `🚀 FTD ${dt.slice(5)}`;
+          const tw = g.measureText(txt).width + 10;
+          const th = 17;
+          const bx = Math.max(chartArea.left + 2, Math.min(chartArea.right - tw - 2, cx - tw / 2));
+          const by = Math.min(chartArea.bottom - th - 2, py + 8);
+          g.fillStyle = "#22c55e";
+          if (g.roundRect) {
+            g.beginPath();
+            g.roundRect(bx, by, tw, th, 4);
+            g.fill();
+          } else {
+            g.fillRect(bx, by, tw, th);
+          }
+          g.fillStyle = "#022c22";
+          g.fillText(txt, bx + tw / 2, by + th / 2 + 0.5);
+        });
+        g.restore();
+        return;
+      }
 
       const vols = c.volume || [];
       const volMas = c.vol_ma50 || [];
