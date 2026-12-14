@@ -2518,65 +2518,102 @@ function renderStockChart(item, currency, stopRate) {
     });
   }
 
-  // ✚ HTS/TradingView 스타일 마우스 십자선(가격 + 거래날짜 태그) 플러그인
-  const makeCrosshairPlugin = (datesArr, formatYFn) => ({
+  // ✚ HTS/TradingView 스타일 마우스 십자선(캔들 ↔ 거래량 1:1 양방향 동기화) 플러그인
+  const makeCrosshairPlugin = (datesArr, formatYFn, getPeerChartFn, syncSeriesArr) => ({
     id: "crosshairPlugin",
     afterEvent(chart, args) {
       const ev = args.event;
       if (!ev) return;
+      const peer = typeof getPeerChartFn === "function" ? getPeerChartFn() : null;
+      const clearSync = () => {
+        if (peer && peer._syncIdx != null) {
+          peer._syncIdx = null;
+          peer.draw();
+        }
+      };
       if (ev.type === "mouseout" || ev.type === "touchend") {
         if (chart._xhair) {
           chart._xhair = null;
           args.changed = true;
         }
+        clearSync();
         return;
       }
-      const { chartArea } = chart;
-      if (!chartArea) return;
+      const { chartArea, scales: { x } } = chart;
+      if (!chartArea || !x) return;
       if (ev.x >= chartArea.left && ev.x <= chartArea.right && ev.y >= chartArea.top && ev.y <= chartArea.bottom) {
         chart._xhair = { x: ev.x, y: ev.y };
+        chart._syncIdx = null;
         args.changed = true;
-      } else if (chart._xhair) {
-        chart._xhair = null;
-        args.changed = true;
+        if (peer) {
+          const rawIdx = Math.round(x.getValueForPixel(ev.x));
+          const idx = Math.max(0, Math.min(datesArr.length - 1, Number.isFinite(rawIdx) ? rawIdx : 0));
+          if (peer._syncIdx !== idx) {
+            peer._syncIdx = idx;
+            peer._xhair = null;
+            peer.draw();
+          }
+        }
+      } else {
+        if (chart._xhair) {
+          chart._xhair = null;
+          args.changed = true;
+        }
+        clearSync();
       }
     },
     afterDatasetsDraw(chart) {
       const pos = chart._xhair;
-      if (!pos) return;
+      const syncIdx = chart._syncIdx;
+      if (!pos && (syncIdx === null || syncIdx === undefined)) return;
       const { ctx: g, chartArea, scales: { x, y } } = chart;
       if (!x || !y) return;
 
-      // 가장 가까운 캔들 인덱스에 수직선 스냅 -> 정확한 거래날짜 표시
-      const rawIdx = Math.round(x.getValueForPixel(pos.x));
-      const idx = Math.max(0, Math.min(datesArr.length - 1, Number.isFinite(rawIdx) ? rawIdx : 0));
+      let idx, cy, priceText;
+      if (pos) {
+        const rawIdx = Math.round(x.getValueForPixel(pos.x));
+        idx = Math.max(0, Math.min(datesArr.length - 1, Number.isFinite(rawIdx) ? rawIdx : 0));
+        cy = Math.max(chartArea.top, Math.min(chartArea.bottom, pos.y));
+        const yVal = y.getValueForPixel(cy);
+        priceText = Number.isFinite(yVal) ? formatYFn(yVal) : "";
+      } else {
+        idx = Math.max(0, Math.min(datesArr.length - 1, syncIdx));
+        const sv = Array.isArray(syncSeriesArr) ? Number(syncSeriesArr[idx]) : NaN;
+        if (Number.isFinite(sv) && sv > 0) {
+          cy = Math.max(chartArea.top, Math.min(chartArea.bottom, y.getPixelForValue(sv)));
+          priceText = formatYFn(sv);
+        } else {
+          cy = null;
+          priceText = "";
+        }
+      }
+
       const cx = x.getPixelForValue(idx);
-      const cy = Math.max(chartArea.top, Math.min(chartArea.bottom, pos.y));
       const dateText = datesArr[idx] || "";
-      const yVal = y.getValueForPixel(cy);
-      const priceText = Number.isFinite(yVal) ? formatYFn(yVal) : "";
 
       g.save();
       g.strokeStyle = "rgba(148, 163, 184, 0.78)";
       g.lineWidth = 1;
       g.setLineDash([4, 4]);
-      // 수직 점선
+      // 수직 점선 (양 차트 동일 날짜로 수직 관통!)
       g.beginPath();
       g.moveTo(cx, chartArea.top);
       g.lineTo(cx, chartArea.bottom);
       g.stroke();
       // 수평 점선
-      g.beginPath();
-      g.moveTo(chartArea.left, cy);
-      g.lineTo(chartArea.right, cy);
-      g.stroke();
+      if (cy !== null) {
+        g.beginPath();
+        g.moveTo(chartArea.left, cy);
+        g.lineTo(chartArea.right, cy);
+        g.stroke();
+      }
       g.setLineDash([]);
 
       g.font = "bold 11px sans-serif";
       g.textBaseline = "middle";
 
-      // 좌측 Y축 가격 라벨 박스
-      if (priceText) {
+      // 좌측 Y축 가격/거래량 라벨 박스
+      if (priceText && cy !== null) {
         const pw = g.measureText(priceText).width + 12;
         const ph = 19;
         const px = Math.max(2, chartArea.left - pw - 4);
@@ -2902,9 +2939,12 @@ function renderStockChart(item, currency, stopRate) {
     },
   };
 
-  const priceCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) => formatMoney(v, currency));
-  const volCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) =>
-    v >= 1_000_000 ? `${(v / 1_000_000).toFixed(2)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : `${Math.round(v)}`
+  const priceCrosshairPlugin = makeCrosshairPlugin(c.dates, (v) => formatMoney(v, currency), () => volumeChart, c.close);
+  const volCrosshairPlugin = makeCrosshairPlugin(
+    c.dates,
+    (v) => (v >= 1_000_000 ? `${(v / 1_000_000).toFixed(2)}M` : v >= 1_000 ? `${Math.round(v / 1_000)}K` : `${Math.round(v)}`),
+    () => stockChart,
+    c.volume
   );
 
   stockChart = new Chart(ctx, {
