@@ -1,5 +1,5 @@
 window.ONEIL_DASHBOARD_DATA = {
-  "updated_at": "2026-12-16 22:16:17 KST",
+  "updated_at": "2026-12-16 22:31:05 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -64525,7 +64525,7 @@ window.ONEIL_DASHBOARD_DATA = {
       "close": 23448.5,
       "change": 342.07,
       "pct": 1.48,
-      "vol_pct": -12.1,
+      "vol_pct": -11.7,
       "date": "2026-12-16",
       "chart": {
         "dates": [
@@ -66231,7 +66231,7 @@ window.ONEIL_DASHBOARD_DATA = {
           10774480000.0,
           8671120000.0,
           9724170000.0,
-          8543821000.0
+          8589333000.0
         ],
         "vol_ma50": [
           9018260200.0,
@@ -66383,7 +66383,7 @@ window.ONEIL_DASHBOARD_DATA = {
           9015365400.0,
           9029699200.0,
           9067613000.0,
-          9069460020.0
+          9070370260.0
         ],
         "up_day": [
           true,
