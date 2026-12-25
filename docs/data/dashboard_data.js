@@ -1,5 +1,5 @@
 window.ONEIL_DASHBOARD_DATA = {
-  "updated_at": "2026-12-25 17:31:21 KST",
+  "updated_at": "2026-12-25 19:59:26 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -51845,7 +51845,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "AVGO",
         "name": "Broadcom",
         "exchange": "NASD",
-        "rs_rating": 71.1,
+        "rs_rating": 71.0,
         "current_price": 398.38,
         "pivot_price": 403.0,
         "stop_loss_price": 372.78,
@@ -56331,7 +56331,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 259.64,
         "pivot_price": 278.37,
         "stop_loss_price": 257.49,
-        "rs_rating": 97.2,
+        "rs_rating": 97.1,
         "volume_ratio": 0.3,
         "grade": "PIVOT_READY"
       },
@@ -56531,7 +56531,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 158.55,
         "pivot_price": 167.69,
         "stop_loss_price": 155.11,
-        "rs_rating": 93.5,
+        "rs_rating": 93.4,
         "volume_ratio": 0.29,
         "grade": "PIVOT_READY"
       },
@@ -56601,7 +56601,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 317.59,
         "pivot_price": 325.25,
         "stop_loss_price": 300.86,
-        "rs_rating": 92.2,
+        "rs_rating": 92.1,
         "volume_ratio": 0.34,
         "grade": "PIVOT_READY"
       },
@@ -56671,7 +56671,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 271.21,
         "pivot_price": 274.88,
         "stop_loss_price": 254.26,
-        "rs_rating": 90.9,
+        "rs_rating": 90.8,
         "volume_ratio": 0.22,
         "grade": "PIVOT_READY"
       },
@@ -56731,7 +56731,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 185.35,
         "pivot_price": 188.99,
         "stop_loss_price": 174.82,
-        "rs_rating": 89.8,
+        "rs_rating": 89.7,
         "volume_ratio": 0.26,
         "grade": "PIVOT_READY"
       },
@@ -56801,7 +56801,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 486.12,
         "pivot_price": 492.17,
         "stop_loss_price": 455.26,
-        "rs_rating": 88.5,
+        "rs_rating": 88.4,
         "volume_ratio": 0.14,
         "grade": "PIVOT_READY"
       },
@@ -56861,7 +56861,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 184.47,
         "pivot_price": 186.62,
         "stop_loss_price": 172.62,
-        "rs_rating": 87.4,
+        "rs_rating": 87.3,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -56871,7 +56871,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 184.62,
         "pivot_price": 197.87,
         "stop_loss_price": 183.03,
-        "rs_rating": 87.2,
+        "rs_rating": 87.1,
         "volume_ratio": 0.23,
         "grade": "PIVOT_READY"
       },
@@ -56931,7 +56931,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 310.44,
         "pivot_price": 346.75,
         "stop_loss_price": 320.74,
-        "rs_rating": 86.1,
+        "rs_rating": 86.0,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -56941,7 +56941,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 505.65,
         "pivot_price": 503.66,
         "stop_loss_price": 465.89,
-        "rs_rating": 85.9,
+        "rs_rating": 85.8,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -57001,7 +57001,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 244.86,
         "pivot_price": 250.53,
         "stop_loss_price": 231.74,
-        "rs_rating": 84.8,
+        "rs_rating": 84.7,
         "volume_ratio": 0.42,
         "grade": "PIVOT_READY"
       },
@@ -57061,7 +57061,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 92.65,
         "pivot_price": 106.44,
         "stop_loss_price": 98.46,
-        "rs_rating": 83.7,
+        "rs_rating": 83.6,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -57071,7 +57071,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 228.32,
         "pivot_price": 232.93,
         "stop_loss_price": 215.46,
-        "rs_rating": 83.5,
+        "rs_rating": 83.4,
         "volume_ratio": 0.27,
         "grade": "PIVOT_READY"
       },
@@ -57131,7 +57131,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 181.88,
         "pivot_price": 184.4,
         "stop_loss_price": 170.57,
-        "rs_rating": 82.4,
+        "rs_rating": 82.3,
         "volume_ratio": 0.39,
         "grade": "PIVOT_READY"
       },
@@ -57141,7 +57141,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 106.12,
         "pivot_price": 108.94,
         "stop_loss_price": 100.77,
-        "rs_rating": 82.2,
+        "rs_rating": 82.1,
         "volume_ratio": 0.23,
         "grade": "PIVOT_READY"
       },
@@ -57201,7 +57201,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 74.13,
         "pivot_price": 73.73,
         "stop_loss_price": 68.2,
-        "rs_rating": 81.1,
+        "rs_rating": 81.0,
         "volume_ratio": 0.19,
         "grade": "PRICE_BREAKOUT"
       },
@@ -57211,7 +57211,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 783.73,
         "pivot_price": 797.55,
         "stop_loss_price": 737.73,
-        "rs_rating": 80.9,
+        "rs_rating": 80.8,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -57261,7 +57261,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 197.5,
         "pivot_price": 197.56,
         "stop_loss_price": 182.74,
-        "rs_rating": 80.0,
+        "rs_rating": 79.9,
         "volume_ratio": 0.25,
         "grade": "PIVOT_READY"
       },
@@ -57271,7 +57271,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 129.93,
         "pivot_price": 138.68,
         "stop_loss_price": 128.28,
-        "rs_rating": 79.8,
+        "rs_rating": 79.7,
         "volume_ratio": 0.52,
         "grade": "PIVOT_READY"
       },
@@ -57281,7 +57281,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 1435.27,
         "pivot_price": 1545.93,
         "stop_loss_price": 1429.99,
-        "rs_rating": 79.6,
+        "rs_rating": 79.5,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -57331,7 +57331,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 159.13,
         "pivot_price": 162.03,
         "stop_loss_price": 149.88,
-        "rs_rating": 78.7,
+        "rs_rating": 78.6,
         "volume_ratio": 0.39,
         "grade": "PIVOT_READY"
       },
@@ -57341,7 +57341,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 198.3,
         "pivot_price": 199.9,
         "stop_loss_price": 184.91,
-        "rs_rating": 78.5,
+        "rs_rating": 78.4,
         "volume_ratio": 0.25,
         "grade": "PIVOT_READY"
       },
@@ -57391,7 +57391,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 264.27,
         "pivot_price": 280.0,
         "stop_loss_price": 259.0,
-        "rs_rating": 77.6,
+        "rs_rating": 77.5,
         "volume_ratio": 0.37,
         "grade": "PIVOT_READY"
       },
@@ -57401,7 +57401,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 163.33,
         "pivot_price": 178.76,
         "stop_loss_price": 165.35,
-        "rs_rating": 77.4,
+        "rs_rating": 77.3,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -57411,7 +57411,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 136.24,
         "pivot_price": 143.55,
         "stop_loss_price": 132.78,
-        "rs_rating": 77.2,
+        "rs_rating": 77.1,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -57461,7 +57461,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 325.92,
         "pivot_price": 340.35,
         "stop_loss_price": 314.82,
-        "rs_rating": 76.3,
+        "rs_rating": 76.2,
         "volume_ratio": 0.17,
         "grade": "WATCH"
       },
@@ -57471,7 +57471,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 94.07,
         "pivot_price": 100.0,
         "stop_loss_price": 92.5,
-        "rs_rating": 76.1,
+        "rs_rating": 76.0,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -57481,7 +57481,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 77.42,
         "pivot_price": 80.31,
         "stop_loss_price": 74.29,
-        "rs_rating": 75.9,
+        "rs_rating": 75.8,
         "volume_ratio": 0.39,
         "grade": "PIVOT_READY"
       },
@@ -57531,7 +57531,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 106.63,
         "pivot_price": 112.55,
         "stop_loss_price": 104.11,
-        "rs_rating": 75.0,
+        "rs_rating": 74.9,
         "volume_ratio": 0.3,
         "grade": "PIVOT_READY"
       },
@@ -57541,7 +57541,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 215.45,
         "pivot_price": 215.91,
         "stop_loss_price": 199.72,
-        "rs_rating": 74.8,
+        "rs_rating": 74.7,
         "volume_ratio": 0.17,
         "grade": "PIVOT_READY"
       },
@@ -57551,7 +57551,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 105.84,
         "pivot_price": 115.67,
         "stop_loss_price": 106.99,
-        "rs_rating": 74.6,
+        "rs_rating": 74.5,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -57591,7 +57591,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 23.99,
         "pivot_price": 26.21,
         "stop_loss_price": 24.24,
-        "rs_rating": 73.9,
+        "rs_rating": 73.8,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -57601,7 +57601,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 274.21,
         "pivot_price": 275.34,
         "stop_loss_price": 254.69,
-        "rs_rating": 73.7,
+        "rs_rating": 73.6,
         "volume_ratio": 0.3,
         "grade": "PIVOT_READY"
       },
@@ -57611,7 +57611,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 378.61,
         "pivot_price": 374.0,
         "stop_loss_price": 345.95,
-        "rs_rating": 73.5,
+        "rs_rating": 73.4,
         "volume_ratio": 0.46,
         "grade": "WATCH"
       },
@@ -57621,7 +57621,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 363.28,
         "pivot_price": 365.51,
         "stop_loss_price": 338.1,
-        "rs_rating": 73.3,
+        "rs_rating": 73.2,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -57661,7 +57661,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 285.71,
         "pivot_price": 296.38,
         "stop_loss_price": 274.15,
-        "rs_rating": 72.6,
+        "rs_rating": 72.5,
         "volume_ratio": 0.35,
         "grade": "PIVOT_READY"
       },
@@ -57671,7 +57671,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 90.33,
         "pivot_price": 102.63,
         "stop_loss_price": 94.93,
-        "rs_rating": 72.4,
+        "rs_rating": 72.3,
         "volume_ratio": 0.23,
         "grade": "STAGE2_LEADER"
       },
@@ -57681,7 +57681,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 248.44,
         "pivot_price": 256.79,
         "stop_loss_price": 237.53,
-        "rs_rating": 72.2,
+        "rs_rating": 72.1,
         "volume_ratio": 0.32,
         "grade": "PIVOT_READY"
       },
@@ -57731,7 +57731,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 63.68,
         "pivot_price": 65.21,
         "stop_loss_price": 60.32,
-        "rs_rating": 71.3,
+        "rs_rating": 71.2,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -57741,7 +57741,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 398.38,
         "pivot_price": 403.0,
         "stop_loss_price": 372.78,
-        "rs_rating": 71.1,
+        "rs_rating": 71.0,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -57751,7 +57751,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 49.51,
         "pivot_price": 53.31,
         "stop_loss_price": 49.31,
-        "rs_rating": 70.9,
+        "rs_rating": 70.8,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -57791,7 +57791,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 667.85,
         "pivot_price": 701.33,
         "stop_loss_price": 648.73,
-        "rs_rating": 70.2,
+        "rs_rating": 70.1,
         "volume_ratio": 0.23,
         "grade": "WATCH"
       },
@@ -57801,9 +57801,9 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 164.39,
         "pivot_price": 172.29,
         "stop_loss_price": 159.37,
-        "rs_rating": 70.0,
+        "rs_rating": 69.9,
         "volume_ratio": 0.26,
-        "grade": "PIVOT_READY"
+        "grade": "WATCH"
       },
       {
         "symbol": "SBUX",
@@ -57811,7 +57811,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 106.66,
         "pivot_price": 112.12,
         "stop_loss_price": 103.71,
-        "rs_rating": 69.8,
+        "rs_rating": 69.7,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -57821,7 +57821,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 77.62,
         "pivot_price": 88.6,
         "stop_loss_price": 81.95,
-        "rs_rating": 69.6,
+        "rs_rating": 69.5,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -57861,7 +57861,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 357.28,
         "pivot_price": 381.18,
         "stop_loss_price": 352.59,
-        "rs_rating": 68.9,
+        "rs_rating": 68.8,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -57871,7 +57871,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 736.89,
         "pivot_price": 737.0,
         "stop_loss_price": 681.73,
-        "rs_rating": 68.7,
+        "rs_rating": 68.6,
         "volume_ratio": 0.29,
         "grade": "WATCH"
       },
@@ -57881,7 +57881,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 65.05,
         "pivot_price": 68.88,
         "stop_loss_price": 63.71,
-        "rs_rating": 68.5,
+        "rs_rating": 68.4,
         "volume_ratio": 0.2,
         "grade": "WATCH"
       },
@@ -57891,7 +57891,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 91.67,
         "pivot_price": 93.49,
         "stop_loss_price": 86.48,
-        "rs_rating": 68.3,
+        "rs_rating": 68.2,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -57921,7 +57921,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 470.15,
         "pivot_price": 484.95,
         "stop_loss_price": 448.58,
-        "rs_rating": 67.8,
+        "rs_rating": 67.7,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -57931,7 +57931,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 223.62,
         "pivot_price": 234.92,
         "stop_loss_price": 217.3,
-        "rs_rating": 67.6,
+        "rs_rating": 67.5,
         "volume_ratio": 0.23,
         "grade": "WATCH"
       },
@@ -57941,7 +57941,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 290.1,
         "pivot_price": 308.4,
         "stop_loss_price": 285.27,
-        "rs_rating": 67.4,
+        "rs_rating": 67.3,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -57951,7 +57951,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 167.88,
         "pivot_price": 171.65,
         "stop_loss_price": 158.78,
-        "rs_rating": 67.2,
+        "rs_rating": 67.1,
         "volume_ratio": 0.2,
         "grade": "WATCH"
       },
@@ -57991,7 +57991,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 326.45,
         "pivot_price": 339.7,
         "stop_loss_price": 314.22,
-        "rs_rating": 66.5,
+        "rs_rating": 66.4,
         "volume_ratio": 0.63,
         "grade": "WATCH"
       },
@@ -58001,7 +58001,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 1072.96,
         "pivot_price": 1073.75,
         "stop_loss_price": 993.22,
-        "rs_rating": 66.3,
+        "rs_rating": 66.2,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -58011,7 +58011,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 69.17,
         "pivot_price": 72.31,
         "stop_loss_price": 66.89,
-        "rs_rating": 66.1,
+        "rs_rating": 66.0,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -58021,7 +58021,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 239.49,
         "pivot_price": 240.01,
         "stop_loss_price": 222.01,
-        "rs_rating": 65.9,
+        "rs_rating": 65.8,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -58061,7 +58061,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 612.46,
         "pivot_price": 687.52,
         "stop_loss_price": 635.96,
-        "rs_rating": 65.2,
+        "rs_rating": 65.1,
         "volume_ratio": 0.77,
         "grade": "WATCH"
       },
@@ -58071,7 +58071,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 128.68,
         "pivot_price": 195.58,
         "stop_loss_price": 180.91,
-        "rs_rating": 65.0,
+        "rs_rating": 64.9,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -58081,7 +58081,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 112.92,
         "pivot_price": 122.72,
         "stop_loss_price": 113.52,
-        "rs_rating": 64.8,
+        "rs_rating": 64.7,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -58091,7 +58091,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 52.43,
         "pivot_price": 56.27,
         "stop_loss_price": 52.05,
-        "rs_rating": 64.6,
+        "rs_rating": 64.5,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -58121,7 +58121,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 90.23,
         "pivot_price": 93.1,
         "stop_loss_price": 86.12,
-        "rs_rating": 64.1,
+        "rs_rating": 64.0,
         "volume_ratio": 0.29,
         "grade": "WATCH"
       },
@@ -58131,7 +58131,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 94.9,
         "pivot_price": 94.54,
         "stop_loss_price": 87.45,
-        "rs_rating": 63.9,
+        "rs_rating": 63.8,
         "volume_ratio": 0.3,
         "grade": "PRICE_BREAKOUT"
       },
@@ -58141,7 +58141,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 33.41,
         "pivot_price": 38.29,
         "stop_loss_price": 35.42,
-        "rs_rating": 63.7,
+        "rs_rating": 63.6,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -58151,7 +58151,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 115.56,
         "pivot_price": 118.02,
         "stop_loss_price": 109.17,
-        "rs_rating": 63.5,
+        "rs_rating": 63.4,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -58161,7 +58161,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 68.72,
         "pivot_price": 67.67,
         "stop_loss_price": 62.59,
-        "rs_rating": 63.3,
+        "rs_rating": 63.2,
         "volume_ratio": 0.21,
         "grade": "WATCH"
       },
@@ -58191,7 +58191,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 57.17,
         "pivot_price": 60.72,
         "stop_loss_price": 56.17,
-        "rs_rating": 62.8,
+        "rs_rating": 62.7,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -58201,7 +58201,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 37.17,
         "pivot_price": 41.03,
         "stop_loss_price": 37.95,
-        "rs_rating": 62.6,
+        "rs_rating": 62.5,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -58211,7 +58211,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 31.39,
         "pivot_price": 36.79,
         "stop_loss_price": 34.03,
-        "rs_rating": 62.4,
+        "rs_rating": 62.3,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -58221,7 +58221,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 290.83,
         "pivot_price": 307.63,
         "stop_loss_price": 284.56,
-        "rs_rating": 62.2,
+        "rs_rating": 62.1,
         "volume_ratio": 0.23,
         "grade": "WATCH"
       },
@@ -58231,7 +58231,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 667.25,
         "pivot_price": 687.45,
         "stop_loss_price": 635.89,
-        "rs_rating": 62.0,
+        "rs_rating": 61.9,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -58261,7 +58261,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 38.71,
         "pivot_price": 38.05,
         "stop_loss_price": 35.2,
-        "rs_rating": 61.5,
+        "rs_rating": 61.4,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -58271,7 +58271,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 192.57,
         "pivot_price": 199.41,
         "stop_loss_price": 184.45,
-        "rs_rating": 61.3,
+        "rs_rating": 61.2,
         "volume_ratio": 0.29,
         "grade": "WATCH"
       },
@@ -58281,7 +58281,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 381.32,
         "pivot_price": 382.46,
         "stop_loss_price": 353.78,
-        "rs_rating": 61.1,
+        "rs_rating": 61.0,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -58291,7 +58291,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 34.06,
         "pivot_price": 33.8,
         "stop_loss_price": 31.27,
-        "rs_rating": 60.9,
+        "rs_rating": 60.8,
         "volume_ratio": 0.27,
         "grade": "PRICE_BREAKOUT"
       },
@@ -58321,7 +58321,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 1142.03,
         "pivot_price": 1235.84,
         "stop_loss_price": 1143.15,
-        "rs_rating": 60.4,
+        "rs_rating": 60.3,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -58331,7 +58331,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 231.42,
         "pivot_price": 242.05,
         "stop_loss_price": 223.9,
-        "rs_rating": 60.2,
+        "rs_rating": 60.1,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -58341,7 +58341,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 93.13,
         "pivot_price": 92.17,
         "stop_loss_price": 85.26,
-        "rs_rating": 60.0,
+        "rs_rating": 59.9,
         "volume_ratio": 0.18,
         "grade": "PRICE_BREAKOUT"
       },
@@ -58351,7 +58351,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 117.86,
         "pivot_price": 121.5,
         "stop_loss_price": 112.39,
-        "rs_rating": 59.8,
+        "rs_rating": 59.7,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -58361,7 +58361,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 63.89,
         "pivot_price": 68.92,
         "stop_loss_price": 63.75,
-        "rs_rating": 59.6,
+        "rs_rating": 59.5,
         "volume_ratio": 0.62,
         "grade": "WATCH"
       },
@@ -58391,7 +58391,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 124.71,
         "pivot_price": 132.92,
         "stop_loss_price": 122.95,
-        "rs_rating": 59.1,
+        "rs_rating": 59.0,
         "volume_ratio": 0.61,
         "grade": "WATCH"
       },
@@ -58401,7 +58401,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 362.98,
         "pivot_price": 383.19,
         "stop_loss_price": 354.45,
-        "rs_rating": 58.9,
+        "rs_rating": 58.8,
         "volume_ratio": 0.22,
         "grade": "WATCH"
       },
@@ -58411,7 +58411,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 332.45,
         "pivot_price": 344.47,
         "stop_loss_price": 318.63,
-        "rs_rating": 58.7,
+        "rs_rating": 58.6,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -58421,7 +58421,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 78.44,
         "pivot_price": 93.24,
         "stop_loss_price": 86.25,
-        "rs_rating": 58.5,
+        "rs_rating": 58.4,
         "volume_ratio": 0.16,
         "grade": "WATCH"
       },
@@ -58431,7 +58431,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 66.98,
         "pivot_price": 70.41,
         "stop_loss_price": 65.13,
-        "rs_rating": 58.3,
+        "rs_rating": 58.2,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -58451,7 +58451,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 198.05,
         "pivot_price": 204.53,
         "stop_loss_price": 189.19,
-        "rs_rating": 58.0,
+        "rs_rating": 57.9,
         "volume_ratio": 0.89,
         "grade": "WATCH"
       },
@@ -58461,7 +58461,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 243.21,
         "pivot_price": 247.49,
         "stop_loss_price": 228.93,
-        "rs_rating": 57.8,
+        "rs_rating": 57.7,
         "volume_ratio": 0.14,
         "grade": "WATCH"
       },
@@ -58471,7 +58471,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 105.16,
         "pivot_price": 123.29,
         "stop_loss_price": 114.04,
-        "rs_rating": 57.6,
+        "rs_rating": 57.5,
         "volume_ratio": 0.18,
         "grade": "WATCH"
       },
@@ -58481,7 +58481,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 138.86,
         "pivot_price": 152.4,
         "stop_loss_price": 140.97,
-        "rs_rating": 57.4,
+        "rs_rating": 57.3,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -58491,7 +58491,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 132.31,
         "pivot_price": 140.34,
         "stop_loss_price": 129.81,
-        "rs_rating": 57.2,
+        "rs_rating": 57.1,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -58501,7 +58501,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 81.62,
         "pivot_price": 90.25,
         "stop_loss_price": 83.48,
-        "rs_rating": 57.0,
+        "rs_rating": 56.9,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -58521,7 +58521,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 92.18,
         "pivot_price": 106.72,
         "stop_loss_price": 98.72,
-        "rs_rating": 56.7,
+        "rs_rating": 56.6,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -58531,7 +58531,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 34.14,
         "pivot_price": 34.22,
         "stop_loss_price": 31.65,
-        "rs_rating": 56.5,
+        "rs_rating": 56.4,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -58541,7 +58541,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 129.14,
         "pivot_price": 133.12,
         "stop_loss_price": 123.14,
-        "rs_rating": 56.3,
+        "rs_rating": 56.2,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -58551,7 +58551,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 24.57,
         "pivot_price": 26.3,
         "stop_loss_price": 24.33,
-        "rs_rating": 56.1,
+        "rs_rating": 56.0,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -58561,7 +58561,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 230.46,
         "pivot_price": 241.02,
         "stop_loss_price": 222.94,
-        "rs_rating": 55.9,
+        "rs_rating": 55.8,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -58591,7 +58591,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 118.59,
         "pivot_price": 121.44,
         "stop_loss_price": 112.33,
-        "rs_rating": 55.4,
+        "rs_rating": 55.3,
         "volume_ratio": 0.18,
         "grade": "WATCH"
       },
@@ -58601,7 +58601,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 296.16,
         "pivot_price": 325.29,
         "stop_loss_price": 300.89,
-        "rs_rating": 55.2,
+        "rs_rating": 55.1,
         "volume_ratio": 0.2,
         "grade": "WATCH"
       },
@@ -58611,7 +58611,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 84.62,
         "pivot_price": 89.08,
         "stop_loss_price": 82.4,
-        "rs_rating": 55.0,
+        "rs_rating": 54.9,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -58621,7 +58621,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 116.98,
         "pivot_price": 128.11,
         "stop_loss_price": 118.5,
-        "rs_rating": 54.8,
+        "rs_rating": 54.7,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -58631,7 +58631,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 80.22,
         "pivot_price": 82.96,
         "stop_loss_price": 76.74,
-        "rs_rating": 54.6,
+        "rs_rating": 54.5,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -58651,7 +58651,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 387.53,
         "pivot_price": 446.55,
         "stop_loss_price": 413.06,
-        "rs_rating": 54.3,
+        "rs_rating": 54.2,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -58661,7 +58661,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 94.38,
         "pivot_price": 97.02,
         "stop_loss_price": 89.74,
-        "rs_rating": 54.1,
+        "rs_rating": 54.0,
         "volume_ratio": 0.23,
         "grade": "WATCH"
       },
@@ -58671,7 +58671,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 1298.29,
         "pivot_price": 1304.02,
         "stop_loss_price": 1206.22,
-        "rs_rating": 53.9,
+        "rs_rating": 53.8,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -58681,7 +58681,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 287.03,
         "pivot_price": 288.88,
         "stop_loss_price": 267.21,
-        "rs_rating": 53.7,
+        "rs_rating": 53.6,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -58691,7 +58691,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 641.24,
         "pivot_price": 698.91,
         "stop_loss_price": 646.49,
-        "rs_rating": 53.5,
+        "rs_rating": 53.4,
         "volume_ratio": 0.22,
         "grade": "WATCH"
       },
@@ -58701,7 +58701,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 103.32,
         "pivot_price": 113.63,
         "stop_loss_price": 105.11,
-        "rs_rating": 53.3,
+        "rs_rating": 53.2,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -58721,7 +58721,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 508.25,
         "pivot_price": 532.9,
         "stop_loss_price": 492.93,
-        "rs_rating": 53.0,
+        "rs_rating": 52.9,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -58731,7 +58731,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 85.41,
         "pivot_price": 89.66,
         "stop_loss_price": 82.94,
-        "rs_rating": 52.8,
+        "rs_rating": 52.7,
         "volume_ratio": 0.14,
         "grade": "WATCH"
       },
@@ -58741,7 +58741,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 70.31,
         "pivot_price": 72.55,
         "stop_loss_price": 67.11,
-        "rs_rating": 52.6,
+        "rs_rating": 52.5,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -58751,7 +58751,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 282.1,
         "pivot_price": 281.83,
         "stop_loss_price": 260.69,
-        "rs_rating": 52.4,
+        "rs_rating": 52.3,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -58761,7 +58761,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 241.89,
         "pivot_price": 266.21,
         "stop_loss_price": 246.24,
-        "rs_rating": 52.2,
+        "rs_rating": 52.1,
         "volume_ratio": 0.21,
         "grade": "WATCH"
       },
@@ -58771,7 +58771,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 84.25,
         "pivot_price": 92.52,
         "stop_loss_price": 85.58,
-        "rs_rating": 52.0,
+        "rs_rating": 51.9,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -58791,7 +58791,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 322.18,
         "pivot_price": 322.09,
         "stop_loss_price": 297.93,
-        "rs_rating": 51.7,
+        "rs_rating": 51.6,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -58801,7 +58801,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 44.52,
         "pivot_price": 49.5,
         "stop_loss_price": 45.79,
-        "rs_rating": 51.5,
+        "rs_rating": 51.4,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -58811,7 +58811,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 525.41,
         "pivot_price": 571.75,
         "stop_loss_price": 528.87,
-        "rs_rating": 51.3,
+        "rs_rating": 51.2,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -58821,7 +58821,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 281.11,
         "pivot_price": 297.17,
         "stop_loss_price": 274.88,
-        "rs_rating": 51.1,
+        "rs_rating": 51.0,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -58831,7 +58831,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 142.04,
         "pivot_price": 155.05,
         "stop_loss_price": 143.42,
-        "rs_rating": 50.9,
+        "rs_rating": 50.8,
         "volume_ratio": 0.2,
         "grade": "WATCH"
       },
@@ -58841,7 +58841,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 71.31,
         "pivot_price": 75.12,
         "stop_loss_price": 69.49,
-        "rs_rating": 50.7,
+        "rs_rating": 50.6,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -58851,7 +58851,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 249.84,
         "pivot_price": 248.17,
         "stop_loss_price": 229.56,
-        "rs_rating": 50.6,
+        "rs_rating": 50.5,
         "volume_ratio": 0.17,
         "grade": "WATCH"
       },
@@ -58861,7 +58861,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 184.37,
         "pivot_price": 212.4,
         "stop_loss_price": 196.47,
-        "rs_rating": 50.4,
+        "rs_rating": 50.3,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -58871,7 +58871,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 254.04,
         "pivot_price": 294.07,
         "stop_loss_price": 272.01,
-        "rs_rating": 50.2,
+        "rs_rating": 50.1,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -58881,7 +58881,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 106.73,
         "pivot_price": 112.3,
         "stop_loss_price": 103.88,
-        "rs_rating": 50.0,
+        "rs_rating": 49.9,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -58891,7 +58891,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 234.48,
         "pivot_price": 238.45,
         "stop_loss_price": 220.57,
-        "rs_rating": 49.8,
+        "rs_rating": 49.7,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -58901,7 +58901,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 99.77,
         "pivot_price": 109.0,
         "stop_loss_price": 100.83,
-        "rs_rating": 49.6,
+        "rs_rating": 49.5,
         "volume_ratio": 0.56,
         "grade": "WATCH"
       },
@@ -58921,7 +58921,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 328.8,
         "pivot_price": 351.34,
         "stop_loss_price": 324.99,
-        "rs_rating": 49.3,
+        "rs_rating": 49.2,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -58931,7 +58931,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 59.93,
         "pivot_price": 60.83,
         "stop_loss_price": 56.27,
-        "rs_rating": 49.1,
+        "rs_rating": 49.0,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -58941,7 +58941,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 109.73,
         "pivot_price": 115.16,
         "stop_loss_price": 106.52,
-        "rs_rating": 48.9,
+        "rs_rating": 48.8,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -58951,7 +58951,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 27.75,
         "pivot_price": 31.39,
         "stop_loss_price": 29.04,
-        "rs_rating": 48.7,
+        "rs_rating": 48.6,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -58961,7 +58961,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 286.24,
         "pivot_price": 302.55,
         "stop_loss_price": 279.86,
-        "rs_rating": 48.5,
+        "rs_rating": 48.4,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -58971,7 +58971,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 86.53,
         "pivot_price": 89.83,
         "stop_loss_price": 83.09,
-        "rs_rating": 48.3,
+        "rs_rating": 48.2,
         "volume_ratio": 0.18,
         "grade": "WATCH"
       },
@@ -58981,7 +58981,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 28.29,
         "pivot_price": 28.06,
         "stop_loss_price": 25.96,
-        "rs_rating": 48.2,
+        "rs_rating": 48.1,
         "volume_ratio": 0.29,
         "grade": "WATCH"
       },
@@ -58991,7 +58991,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 466.63,
         "pivot_price": 558.07,
         "stop_loss_price": 516.21,
-        "rs_rating": 48.0,
+        "rs_rating": 47.9,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -59001,7 +59001,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 160.61,
         "pivot_price": 176.92,
         "stop_loss_price": 163.65,
-        "rs_rating": 47.8,
+        "rs_rating": 47.7,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -59011,7 +59011,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 257.76,
         "pivot_price": 288.81,
         "stop_loss_price": 267.15,
-        "rs_rating": 47.6,
+        "rs_rating": 47.5,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -59021,7 +59021,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 82.87,
         "pivot_price": 83.74,
         "stop_loss_price": 77.46,
-        "rs_rating": 47.4,
+        "rs_rating": 47.3,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -59031,7 +59031,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 139.63,
         "pivot_price": 145.52,
         "stop_loss_price": 134.61,
-        "rs_rating": 47.2,
+        "rs_rating": 47.1,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -59041,7 +59041,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 346.83,
         "pivot_price": 370.37,
         "stop_loss_price": 342.59,
-        "rs_rating": 47.0,
+        "rs_rating": 46.9,
         "volume_ratio": 0.21,
         "grade": "WATCH"
       },
@@ -59051,7 +59051,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 74.35,
         "pivot_price": 89.39,
         "stop_loss_price": 82.69,
-        "rs_rating": 46.9,
+        "rs_rating": 46.8,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -59061,7 +59061,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 110.72,
         "pivot_price": 125.68,
         "stop_loss_price": 116.25,
-        "rs_rating": 46.7,
+        "rs_rating": 46.6,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -59071,7 +59071,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 137.79,
         "pivot_price": 139.99,
         "stop_loss_price": 129.49,
-        "rs_rating": 46.5,
+        "rs_rating": 46.4,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -59081,7 +59081,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 380.82,
         "pivot_price": 412.5,
         "stop_loss_price": 381.56,
-        "rs_rating": 46.3,
+        "rs_rating": 46.2,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -59091,7 +59091,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 332.4,
         "pivot_price": 363.36,
         "stop_loss_price": 336.11,
-        "rs_rating": 46.1,
+        "rs_rating": 46.0,
         "volume_ratio": 0.23,
         "grade": "WATCH"
       },
@@ -59101,7 +59101,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 196.83,
         "pivot_price": 208.55,
         "stop_loss_price": 192.91,
-        "rs_rating": 45.9,
+        "rs_rating": 45.8,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -59111,7 +59111,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 78.47,
         "pivot_price": 84.75,
         "stop_loss_price": 78.39,
-        "rs_rating": 45.7,
+        "rs_rating": 45.6,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -59121,7 +59121,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 103.35,
         "pivot_price": 111.71,
         "stop_loss_price": 103.33,
-        "rs_rating": 45.6,
+        "rs_rating": 45.5,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -59131,7 +59131,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 241.45,
         "pivot_price": 250.29,
         "stop_loss_price": 231.52,
-        "rs_rating": 45.4,
+        "rs_rating": 45.3,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -59141,7 +59141,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 141.93,
         "pivot_price": 146.68,
         "stop_loss_price": 135.68,
-        "rs_rating": 45.2,
+        "rs_rating": 45.1,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -59151,7 +59151,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 108.03,
         "pivot_price": 117.07,
         "stop_loss_price": 108.29,
-        "rs_rating": 45.0,
+        "rs_rating": 44.9,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -59161,7 +59161,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 114.94,
         "pivot_price": 125.41,
         "stop_loss_price": 116.0,
-        "rs_rating": 44.8,
+        "rs_rating": 44.7,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -59171,7 +59171,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 158.82,
         "pivot_price": 175.9,
         "stop_loss_price": 162.71,
-        "rs_rating": 44.6,
+        "rs_rating": 44.5,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -59181,7 +59181,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 173.16,
         "pivot_price": 196.4,
         "stop_loss_price": 181.67,
-        "rs_rating": 44.5,
+        "rs_rating": 44.3,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -59191,7 +59191,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 485.5,
         "pivot_price": 531.84,
         "stop_loss_price": 491.95,
-        "rs_rating": 44.3,
+        "rs_rating": 44.2,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -59201,7 +59201,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 359.32,
         "pivot_price": 423.65,
         "stop_loss_price": 391.88,
-        "rs_rating": 44.1,
+        "rs_rating": 44.0,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -59211,7 +59211,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 158.8,
         "pivot_price": 184.32,
         "stop_loss_price": 170.5,
-        "rs_rating": 43.9,
+        "rs_rating": 43.8,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -59221,7 +59221,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 40.84,
         "pivot_price": 42.44,
         "stop_loss_price": 39.26,
-        "rs_rating": 43.7,
+        "rs_rating": 43.6,
         "volume_ratio": 0.13,
         "grade": "WATCH"
       },
@@ -59231,7 +59231,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 102.89,
         "pivot_price": 105.03,
         "stop_loss_price": 97.15,
-        "rs_rating": 43.5,
+        "rs_rating": 43.4,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -59241,7 +59241,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 307.63,
         "pivot_price": 335.37,
         "stop_loss_price": 310.22,
-        "rs_rating": 43.3,
+        "rs_rating": 43.2,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -59251,7 +59251,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 78.81,
         "pivot_price": 89.51,
         "stop_loss_price": 82.8,
-        "rs_rating": 43.2,
+        "rs_rating": 43.1,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -59261,18 +59261,8 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 126.73,
         "pivot_price": 131.55,
         "stop_loss_price": 121.68,
-        "rs_rating": 43.0,
+        "rs_rating": 42.9,
         "volume_ratio": 0.25,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BXP",
-        "name": "BXP, Inc.",
-        "current_price": 63.85,
-        "pivot_price": 67.02,
-        "stop_loss_price": 61.99,
-        "rs_rating": 42.8,
-        "volume_ratio": 0.23,
         "grade": "WATCH"
       },
       {
@@ -59281,7 +59271,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 28.3,
         "pivot_price": 30.14,
         "stop_loss_price": 27.88,
-        "rs_rating": 42.6,
+        "rs_rating": 42.7,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -59291,7 +59281,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 142.37,
         "pivot_price": 149.92,
         "stop_loss_price": 138.68,
-        "rs_rating": 42.4,
+        "rs_rating": 42.5,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -59301,7 +59291,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 83.95,
         "pivot_price": 89.38,
         "stop_loss_price": 82.68,
-        "rs_rating": 42.2,
+        "rs_rating": 42.3,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -59311,7 +59301,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 176.04,
         "pivot_price": 194.29,
         "stop_loss_price": 179.72,
-        "rs_rating": 42.0,
+        "rs_rating": 42.1,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -59331,7 +59321,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 220.36,
         "pivot_price": 223.1,
         "stop_loss_price": 206.37,
-        "rs_rating": 41.7,
+        "rs_rating": 41.8,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -59341,7 +59331,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 219.4,
         "pivot_price": 243.48,
         "stop_loss_price": 225.22,
-        "rs_rating": 41.5,
+        "rs_rating": 41.6,
         "volume_ratio": 0.23,
         "grade": "WATCH"
       },
@@ -59351,7 +59341,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 90.13,
         "pivot_price": 93.03,
         "stop_loss_price": 86.05,
-        "rs_rating": 41.3,
+        "rs_rating": 41.4,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -59361,7 +59351,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 116.3,
         "pivot_price": 130.56,
         "stop_loss_price": 120.77,
-        "rs_rating": 41.1,
+        "rs_rating": 41.2,
         "volume_ratio": 0.62,
         "grade": "WATCH"
       },
@@ -59371,7 +59361,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 232.89,
         "pivot_price": 262.59,
         "stop_loss_price": 242.9,
-        "rs_rating": 40.9,
+        "rs_rating": 41.0,
         "volume_ratio": 0.29,
         "grade": "WATCH"
       },
@@ -59401,7 +59391,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 26.71,
         "pivot_price": 30.99,
         "stop_loss_price": 28.67,
-        "rs_rating": 40.4,
+        "rs_rating": 40.5,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -59411,7 +59401,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 70.95,
         "pivot_price": 72.04,
         "stop_loss_price": 66.64,
-        "rs_rating": 40.2,
+        "rs_rating": 40.3,
         "volume_ratio": 0.2,
         "grade": "WATCH"
       },
@@ -59421,7 +59411,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 111.3,
         "pivot_price": 127.27,
         "stop_loss_price": 117.72,
-        "rs_rating": 40.0,
+        "rs_rating": 40.1,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -59431,7 +59421,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 300.94,
         "pivot_price": 316.87,
         "stop_loss_price": 293.1,
-        "rs_rating": 39.8,
+        "rs_rating": 39.9,
         "volume_ratio": 0.2,
         "grade": "WATCH"
       },
@@ -59441,7 +59431,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 110.4,
         "pivot_price": 115.99,
         "stop_loss_price": 107.29,
-        "rs_rating": 39.6,
+        "rs_rating": 39.7,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -59471,7 +59461,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 87.46,
         "pivot_price": 140.03,
         "stop_loss_price": 129.53,
-        "rs_rating": 39.1,
+        "rs_rating": 39.2,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -59481,7 +59471,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 44.05,
         "pivot_price": 46.62,
         "stop_loss_price": 43.12,
-        "rs_rating": 38.9,
+        "rs_rating": 39.0,
         "volume_ratio": 0.29,
         "grade": "WATCH"
       },
@@ -59491,7 +59481,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 566.03,
         "pivot_price": 570.75,
         "stop_loss_price": 527.94,
-        "rs_rating": 38.7,
+        "rs_rating": 38.8,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -59501,7 +59491,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 75.58,
         "pivot_price": 76.66,
         "stop_loss_price": 70.91,
-        "rs_rating": 38.5,
+        "rs_rating": 38.6,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -59531,7 +59521,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 77.43,
         "pivot_price": 83.33,
         "stop_loss_price": 77.08,
-        "rs_rating": 38.0,
+        "rs_rating": 38.1,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -59541,7 +59531,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 18.45,
         "pivot_price": 19.65,
         "stop_loss_price": 18.18,
-        "rs_rating": 37.8,
+        "rs_rating": 37.9,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -59551,7 +59541,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 41.39,
         "pivot_price": 48.98,
         "stop_loss_price": 45.31,
-        "rs_rating": 37.6,
+        "rs_rating": 37.7,
         "volume_ratio": 0.56,
         "grade": "WATCH"
       },
@@ -59561,7 +59551,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 45.8,
         "pivot_price": 48.01,
         "stop_loss_price": 44.41,
-        "rs_rating": 37.4,
+        "rs_rating": 37.5,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -59571,7 +59561,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 133.04,
         "pivot_price": 131.92,
         "stop_loss_price": 122.03,
-        "rs_rating": 37.2,
+        "rs_rating": 37.3,
         "volume_ratio": 0.23,
         "grade": "WATCH"
       },
@@ -59601,7 +59591,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 955.7,
         "pivot_price": 978.05,
         "stop_loss_price": 904.7,
-        "rs_rating": 36.7,
+        "rs_rating": 36.8,
         "volume_ratio": 0.2,
         "grade": "WATCH"
       },
@@ -59611,7 +59601,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 12.75,
         "pivot_price": 12.72,
         "stop_loss_price": 11.77,
-        "rs_rating": 36.5,
+        "rs_rating": 36.6,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -59621,7 +59611,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 43.65,
         "pivot_price": 47.49,
         "stop_loss_price": 43.93,
-        "rs_rating": 36.3,
+        "rs_rating": 36.4,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -59631,7 +59621,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 101.76,
         "pivot_price": 105.45,
         "stop_loss_price": 97.54,
-        "rs_rating": 36.1,
+        "rs_rating": 36.2,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -59641,7 +59631,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 26.87,
         "pivot_price": 30.63,
         "stop_loss_price": 28.33,
-        "rs_rating": 35.9,
+        "rs_rating": 36.0,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -59671,7 +59661,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 174.65,
         "pivot_price": 184.72,
         "stop_loss_price": 170.87,
-        "rs_rating": 35.4,
+        "rs_rating": 35.5,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -59681,7 +59671,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 119.51,
         "pivot_price": 130.46,
         "stop_loss_price": 120.68,
-        "rs_rating": 35.2,
+        "rs_rating": 35.3,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -59691,7 +59681,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 108.69,
         "pivot_price": 126.95,
         "stop_loss_price": 117.43,
-        "rs_rating": 35.0,
+        "rs_rating": 35.1,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -59701,7 +59691,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 98.54,
         "pivot_price": 127.37,
         "stop_loss_price": 117.82,
-        "rs_rating": 34.8,
+        "rs_rating": 34.9,
         "volume_ratio": 0.62,
         "grade": "WATCH"
       },
@@ -59741,7 +59731,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 224.32,
         "pivot_price": 242.06,
         "stop_loss_price": 223.91,
-        "rs_rating": 34.1,
+        "rs_rating": 34.2,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -59751,7 +59741,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 89.67,
         "pivot_price": 97.37,
         "stop_loss_price": 90.07,
-        "rs_rating": 33.9,
+        "rs_rating": 34.0,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -59761,7 +59751,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 47.03,
         "pivot_price": 52.2,
         "stop_loss_price": 48.29,
-        "rs_rating": 33.7,
+        "rs_rating": 33.8,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -59771,7 +59761,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 393.52,
         "pivot_price": 430.5,
         "stop_loss_price": 398.21,
-        "rs_rating": 33.5,
+        "rs_rating": 33.6,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -59811,7 +59801,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 61.64,
         "pivot_price": 68.25,
         "stop_loss_price": 63.13,
-        "rs_rating": 32.8,
+        "rs_rating": 32.9,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -59821,7 +59811,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 36.53,
         "pivot_price": 40.53,
         "stop_loss_price": 37.49,
-        "rs_rating": 32.6,
+        "rs_rating": 32.7,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -59831,7 +59821,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 274.75,
         "pivot_price": 278.4,
         "stop_loss_price": 257.52,
-        "rs_rating": 32.4,
+        "rs_rating": 32.5,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -59841,7 +59831,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 156.54,
         "pivot_price": 182.4,
         "stop_loss_price": 168.72,
-        "rs_rating": 32.2,
+        "rs_rating": 32.3,
         "volume_ratio": 0.58,
         "grade": "WATCH"
       },
@@ -59871,7 +59861,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 175.25,
         "pivot_price": 213.43,
         "stop_loss_price": 197.42,
-        "rs_rating": 31.7,
+        "rs_rating": 31.8,
         "volume_ratio": 0.16,
         "grade": "WATCH"
       },
@@ -59881,7 +59871,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 99.48,
         "pivot_price": 118.2,
         "stop_loss_price": 109.34,
-        "rs_rating": 31.5,
+        "rs_rating": 31.6,
         "volume_ratio": 0.2,
         "grade": "WATCH"
       },
@@ -59891,7 +59881,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 95.54,
         "pivot_price": 95.69,
         "stop_loss_price": 88.51,
-        "rs_rating": 31.3,
+        "rs_rating": 31.4,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -59901,7 +59891,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 24.44,
         "pivot_price": 24.28,
         "stop_loss_price": 22.46,
-        "rs_rating": 31.1,
+        "rs_rating": 31.2,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -59941,7 +59931,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 84.35,
         "pivot_price": 89.29,
         "stop_loss_price": 82.59,
-        "rs_rating": 30.4,
+        "rs_rating": 30.5,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -59951,7 +59941,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 174.74,
         "pivot_price": 184.5,
         "stop_loss_price": 170.66,
-        "rs_rating": 30.2,
+        "rs_rating": 30.3,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -59961,7 +59951,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 438.28,
         "pivot_price": 485.85,
         "stop_loss_price": 449.41,
-        "rs_rating": 30.0,
+        "rs_rating": 30.1,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -59971,7 +59961,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 280.65,
         "pivot_price": 284.54,
         "stop_loss_price": 263.2,
-        "rs_rating": 29.8,
+        "rs_rating": 29.9,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -60011,7 +60001,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 211.25,
         "pivot_price": 244.81,
         "stop_loss_price": 226.45,
-        "rs_rating": 29.1,
+        "rs_rating": 29.2,
         "volume_ratio": 0.21,
         "grade": "WATCH"
       },
@@ -60021,7 +60011,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 404.33,
         "pivot_price": 447.05,
         "stop_loss_price": 413.52,
-        "rs_rating": 28.9,
+        "rs_rating": 29.0,
         "volume_ratio": 0.19,
         "grade": "WATCH"
       },
@@ -60031,7 +60021,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 82.41,
         "pivot_price": 89.15,
         "stop_loss_price": 82.46,
-        "rs_rating": 28.7,
+        "rs_rating": 28.8,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -60081,7 +60071,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 38.67,
         "pivot_price": 39.5,
         "stop_loss_price": 36.54,
-        "rs_rating": 27.8,
+        "rs_rating": 27.9,
         "volume_ratio": 0.22,
         "grade": "WATCH"
       },
@@ -60091,7 +60081,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 24.09,
         "pivot_price": 25.23,
         "stop_loss_price": 23.34,
-        "rs_rating": 27.6,
+        "rs_rating": 27.7,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -60101,7 +60091,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 22.42,
         "pivot_price": 23.49,
         "stop_loss_price": 21.73,
-        "rs_rating": 27.4,
+        "rs_rating": 27.5,
         "volume_ratio": 0.21,
         "grade": "WATCH"
       },
@@ -60141,7 +60131,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 196.19,
         "pivot_price": 217.14,
         "stop_loss_price": 200.85,
-        "rs_rating": 26.7,
+        "rs_rating": 26.8,
         "volume_ratio": 0.21,
         "grade": "WATCH"
       },
@@ -60151,7 +60141,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 115.67,
         "pivot_price": 127.67,
         "stop_loss_price": 118.09,
-        "rs_rating": 26.5,
+        "rs_rating": 26.6,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -60161,7 +60151,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 218.67,
         "pivot_price": 279.24,
         "stop_loss_price": 258.3,
-        "rs_rating": 26.3,
+        "rs_rating": 26.4,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -60171,7 +60161,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 176.22,
         "pivot_price": 225.84,
         "stop_loss_price": 208.9,
-        "rs_rating": 26.1,
+        "rs_rating": 26.2,
         "volume_ratio": 0.25,
         "grade": "WATCH"
       },
@@ -60211,7 +60201,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 39.61,
         "pivot_price": 43.24,
         "stop_loss_price": 40.0,
-        "rs_rating": 25.4,
+        "rs_rating": 25.5,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -60221,7 +60211,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 108.29,
         "pivot_price": 122.08,
         "stop_loss_price": 112.92,
-        "rs_rating": 25.2,
+        "rs_rating": 25.3,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -60231,7 +60221,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 80.43,
         "pivot_price": 90.71,
         "stop_loss_price": 83.91,
-        "rs_rating": 25.0,
+        "rs_rating": 25.1,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -60281,7 +60271,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 172.2,
         "pivot_price": 188.14,
         "stop_loss_price": 174.03,
-        "rs_rating": 24.1,
+        "rs_rating": 24.2,
         "volume_ratio": 0.21,
         "grade": "WATCH"
       },
@@ -60291,7 +60281,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 79.84,
         "pivot_price": 89.05,
         "stop_loss_price": 82.37,
-        "rs_rating": 23.9,
+        "rs_rating": 24.0,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -60301,7 +60291,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 172.89,
         "pivot_price": 174.36,
         "stop_loss_price": 161.28,
-        "rs_rating": 23.7,
+        "rs_rating": 23.8,
         "volume_ratio": 0.29,
         "grade": "WATCH"
       },
@@ -60351,7 +60341,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 47.27,
         "pivot_price": 56.39,
         "stop_loss_price": 52.16,
-        "rs_rating": 22.8,
+        "rs_rating": 22.9,
         "volume_ratio": 0.21,
         "grade": "WATCH"
       },
@@ -60361,7 +60351,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 31.01,
         "pivot_price": 33.83,
         "stop_loss_price": 31.29,
-        "rs_rating": 22.6,
+        "rs_rating": 22.7,
         "volume_ratio": 0.22,
         "grade": "WATCH"
       },
@@ -60371,7 +60361,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 13.41,
         "pivot_price": 13.52,
         "stop_loss_price": 12.51,
-        "rs_rating": 22.4,
+        "rs_rating": 22.5,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -60421,7 +60411,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 440.53,
         "pivot_price": 458.67,
         "stop_loss_price": 424.27,
-        "rs_rating": 21.5,
+        "rs_rating": 21.6,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -60431,7 +60421,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 444.82,
         "pivot_price": 456.79,
         "stop_loss_price": 422.53,
-        "rs_rating": 21.3,
+        "rs_rating": 21.4,
         "volume_ratio": 0.18,
         "grade": "WATCH"
       },
@@ -60481,7 +60471,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 632.33,
         "pivot_price": 705.3,
         "stop_loss_price": 652.4,
-        "rs_rating": 20.4,
+        "rs_rating": 20.5,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -60491,7 +60481,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 107.67,
         "pivot_price": 129.92,
         "stop_loss_price": 120.18,
-        "rs_rating": 20.2,
+        "rs_rating": 20.3,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -60501,7 +60491,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 203.0,
         "pivot_price": 239.59,
         "stop_loss_price": 221.62,
-        "rs_rating": 20.0,
+        "rs_rating": 20.1,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -60551,7 +60541,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 348.11,
         "pivot_price": 415.51,
         "stop_loss_price": 384.35,
-        "rs_rating": 19.1,
+        "rs_rating": 19.2,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -60561,7 +60551,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 39.17,
         "pivot_price": 45.72,
         "stop_loss_price": 42.29,
-        "rs_rating": 18.9,
+        "rs_rating": 19.0,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -60621,7 +60611,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 86.14,
         "pivot_price": 89.87,
         "stop_loss_price": 83.13,
-        "rs_rating": 17.8,
+        "rs_rating": 17.9,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -60631,7 +60621,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 174.0,
         "pivot_price": 175.42,
         "stop_loss_price": 162.26,
-        "rs_rating": 17.6,
+        "rs_rating": 17.7,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -60691,7 +60681,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 193.74,
         "pivot_price": 248.74,
         "stop_loss_price": 230.08,
-        "rs_rating": 16.5,
+        "rs_rating": 16.6,
         "volume_ratio": 0.56,
         "grade": "WATCH"
       },
@@ -60701,7 +60691,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 168.66,
         "pivot_price": 196.97,
         "stop_loss_price": 182.2,
-        "rs_rating": 16.3,
+        "rs_rating": 16.4,
         "volume_ratio": 0.22,
         "grade": "WATCH"
       },
@@ -60761,7 +60751,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 48.75,
         "pivot_price": 54.25,
         "stop_loss_price": 50.18,
-        "rs_rating": 15.2,
+        "rs_rating": 15.3,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -60821,7 +60811,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 19.36,
         "pivot_price": 22.03,
         "stop_loss_price": 20.38,
-        "rs_rating": 14.1,
+        "rs_rating": 14.2,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -60831,7 +60821,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 50.98,
         "pivot_price": 57.22,
         "stop_loss_price": 52.93,
-        "rs_rating": 13.9,
+        "rs_rating": 14.0,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -60891,7 +60881,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 47.05,
         "pivot_price": 46.97,
         "stop_loss_price": 43.45,
-        "rs_rating": 12.8,
+        "rs_rating": 12.9,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -60901,7 +60891,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 1529.8,
         "pivot_price": 1767.98,
         "stop_loss_price": 1635.38,
-        "rs_rating": 12.6,
+        "rs_rating": 12.7,
         "volume_ratio": 0.26,
         "grade": "WATCH"
       },
@@ -60961,7 +60951,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 18.73,
         "pivot_price": 23.94,
         "stop_loss_price": 22.14,
-        "rs_rating": 11.5,
+        "rs_rating": 11.6,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -61031,7 +61021,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 13.59,
         "pivot_price": 16.28,
         "stop_loss_price": 15.06,
-        "rs_rating": 10.2,
+        "rs_rating": 10.3,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -61091,7 +61081,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 61.67,
         "pivot_price": 72.5,
         "stop_loss_price": 67.06,
-        "rs_rating": 9.1,
+        "rs_rating": 9.2,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -61161,7 +61151,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 87.81,
         "pivot_price": 102.4,
         "stop_loss_price": 94.72,
-        "rs_rating": 7.8,
+        "rs_rating": 7.9,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
@@ -61231,7 +61221,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 120.04,
         "pivot_price": 130.77,
         "stop_loss_price": 120.96,
-        "rs_rating": 6.5,
+        "rs_rating": 6.6,
         "volume_ratio": 0.24,
         "grade": "WATCH"
       },
@@ -61431,7 +61421,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 179.05,
         "pivot_price": 241.22,
         "stop_loss_price": 223.13,
-        "rs_rating": 2.8,
+        "rs_rating": 2.9,
         "volume_ratio": 0.28,
         "grade": "WATCH"
       },
