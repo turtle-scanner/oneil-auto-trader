@@ -1,5 +1,5 @@
 window.ONEIL_DASHBOARD_DATA = {
-  "updated_at": "2026-12-28 04:54:52 KST",
+  "updated_at": "2026-12-28 13:56:21 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -36556,7 +36556,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "ca_label": "EPS +44% · ROE 2%",
         "dividend_rate": null,
         "dividend_yield_pct": null,
-        "inst_own_pct": 84.4,
+        "inst_own_pct": 84.3,
         "sector": "테크/반도체",
         "earnings_date": null,
         "earnings_days_left": null,
@@ -38748,7 +38748,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "ca_label": "EPS +181% · ROE 5%",
         "dividend_rate": null,
         "dividend_yield_pct": null,
-        "inst_own_pct": 96.7,
+        "inst_own_pct": 96.8,
         "sector": "테크/반도체",
         "earnings_date": null,
         "earnings_days_left": null,
@@ -54024,7 +54024,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "inst_own_pct": 79.6,
         "sector": "테크/반도체",
         "earnings_date": "2027-03-03",
-        "earnings_days_left": 68,
+        "earnings_days_left": 65,
         "acc_dis_grade": "A",
         "inst_pass": true,
         "inst_label": "기관 80% · 매집 A"
@@ -61511,10 +61511,10 @@ window.ONEIL_DASHBOARD_DATA = {
     "kospi": {
       "label": "🇰🇷 코스피",
       "symbol": "^KS11",
-      "close": 5167.95,
-      "change": -78.48,
-      "pct": -1.5,
-      "vol_pct": -30.2,
+      "close": 5139.09,
+      "change": -107.34,
+      "pct": -2.05,
+      "vol_pct": 20.6,
       "date": "2026-12-28",
       "chart": {
         "dates": [
@@ -61693,7 +61693,7 @@ window.ONEIL_DASHBOARD_DATA = {
               },
               {
                 "i": 149,
-                "price": 5167.95
+                "price": 5139.09
               }
             ],
             "pivot": 5682.55,
@@ -62154,7 +62154,7 @@ window.ONEIL_DASHBOARD_DATA = {
           5152.49,
           5177.49,
           5230.48,
-          5159.74
+          5125.49
         ],
         "close": [
           7208.95,
@@ -62306,7 +62306,7 @@ window.ONEIL_DASHBOARD_DATA = {
           5173.41,
           5223.44,
           5246.43,
-          5167.95
+          5139.09
         ],
         "bb_upper": [
           8199.82,
@@ -62458,7 +62458,7 @@ window.ONEIL_DASHBOARD_DATA = {
           5568.25,
           5534.15,
           5482.92,
-          5459.58
+          5459.85
         ],
         "bb_mid": [
           7119.7,
@@ -62610,7 +62610,7 @@ window.ONEIL_DASHBOARD_DATA = {
           5155.82,
           5182.11,
           5208.87,
-          5221.49
+          5220.04
         ],
         "bb_lower": [
           6039.57,
@@ -62762,7 +62762,7 @@ window.ONEIL_DASHBOARD_DATA = {
           4743.38,
           4830.07,
           4934.83,
-          4983.4
+          4980.24
         ],
         "ma50": [
           6242.94,
@@ -62914,7 +62914,7 @@ window.ONEIL_DASHBOARD_DATA = {
           5320.74,
           5305.04,
           5298.88,
-          5288.88
+          5288.3
         ],
         "ma200": [
           4633.01,
@@ -63066,7 +63066,7 @@ window.ONEIL_DASHBOARD_DATA = {
           6482.69,
           6483.34,
           6481.65,
-          6479.57
+          6479.42
         ],
         "rs_line": [],
         "rs_new_high": false,
@@ -63220,7 +63220,7 @@ window.ONEIL_DASHBOARD_DATA = {
           169500.0,
           207100.0,
           166500.0,
-          116184.0
+          200860.0
         ],
         "vol_ma50": [
           926054.0,
@@ -63372,7 +63372,7 @@ window.ONEIL_DASHBOARD_DATA = {
           238296.0,
           234982.0,
           230596.0,
-          226942.0
+          228635.0
         ],
         "up_day": [
           false,
@@ -63531,10 +63531,10 @@ window.ONEIL_DASHBOARD_DATA = {
     "kosdaq": {
       "label": "🇰🇷 코스닥",
       "symbol": "^KQ11",
-      "close": 738.37,
-      "change": 1.14,
-      "pct": 0.15,
-      "vol_pct": -37.6,
+      "close": 737.7,
+      "change": 0.47,
+      "pct": 0.06,
+      "vol_pct": -6.4,
       "date": "2026-12-28",
       "chart": {
         "dates": [
@@ -63713,7 +63713,7 @@ window.ONEIL_DASHBOARD_DATA = {
               },
               {
                 "i": 149,
-                "price": 738.37
+                "price": 737.7
               }
             ],
             "pivot": 808.92,
@@ -64326,7 +64326,7 @@ window.ONEIL_DASHBOARD_DATA = {
           744.27,
           740.53,
           737.23,
-          738.37
+          737.7
         ],
         "bb_upper": [
           1271.48,
@@ -64478,7 +64478,7 @@ window.ONEIL_DASHBOARD_DATA = {
           781.34,
           774.36,
           762.74,
-          762.06
+          762.01
         ],
         "bb_mid": [
           1177.97,
@@ -64630,7 +64630,7 @@ window.ONEIL_DASHBOARD_DATA = {
           724.37,
           728.87,
           732.94,
-          734.41
+          734.38
         ],
         "bb_lower": [
           1084.47,
@@ -64782,7 +64782,7 @@ window.ONEIL_DASHBOARD_DATA = {
           667.41,
           683.37,
           703.15,
-          706.77
+          706.75
         ],
         "ma50": [
           1143.15,
@@ -64934,7 +64934,7 @@ window.ONEIL_DASHBOARD_DATA = {
           719.62,
           717.95,
           717.48,
-          716.35
+          716.34
         ],
         "ma200": [
           975.24,
@@ -65086,7 +65086,7 @@ window.ONEIL_DASHBOARD_DATA = {
           905.3,
           904.11,
           902.22,
-          900.14
+          900.13
         ],
         "rs_line": [],
         "rs_new_high": false,
@@ -65240,7 +65240,7 @@ window.ONEIL_DASHBOARD_DATA = {
           611000.0,
           544400.0,
           537500.0,
-          335664.0
+          503093.0
         ],
         "vol_ma50": [
           1303424.0,
@@ -65392,7 +65392,7 @@ window.ONEIL_DASHBOARD_DATA = {
           509406.0,
           510932.0,
           511654.0,
-          509039.0
+          512388.0
         ],
         "up_day": [
           false,
