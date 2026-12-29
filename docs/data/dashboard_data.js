@@ -1,5 +1,5 @@
 window.ONEIL_DASHBOARD_DATA = {
-  "updated_at": "2026-12-29 18:37:52 KST",
+  "updated_at": "2026-12-29 21:25:58 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -30013,9 +30013,9 @@ window.ONEIL_DASHBOARD_DATA = {
       "distribution_days": 6,
       "above_ma50": true,
       "above_ma200": false,
-      "latest_close": 24908.87,
-      "ma50": 24800.33,
-      "ma200": 25347.69,
+      "latest_close": 24936.33,
+      "ma50": 24800.88,
+      "ma200": 25347.83,
       "ftd_detected": false,
       "ftd_date": "",
       "rally_day_count": 22,
@@ -30029,16 +30029,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Moderna",
         "exchange": "NASD",
         "rs_rating": 99.0,
-        "current_price": 250.9,
+        "current_price": 251.0,
         "pivot_price": 282.5,
         "stop_loss_price": 261.31,
-        "gap_to_pivot_pct": -11.19,
-        "volume_ratio": 0.48,
+        "gap_to_pivot_pct": -11.15,
+        "volume_ratio": 0.69,
         "distance_52w_pct": -11.2,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "STAGE2_LEADER",
-        "reason": "피벗(282.50) 미돌파 / 거래량 부족(48%)",
+        "reason": "피벗(282.50) 미돌파 / 거래량 부족(69%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -30343,7 +30343,7 @@ window.ONEIL_DASHBOARD_DATA = {
             248.43,
             254.81,
             242.25,
-            235.01
+            235.3
           ],
           "high": [
             49.08,
@@ -30495,7 +30495,7 @@ window.ONEIL_DASHBOARD_DATA = {
             252.43,
             255.08,
             242.26,
-            252.44
+            253.4
           ],
           "low": [
             46.87,
@@ -30799,7 +30799,7 @@ window.ONEIL_DASHBOARD_DATA = {
             252.12,
             250.86,
             234.82,
-            250.9
+            251.0
           ],
           "bb_upper": [
             53.61,
@@ -30951,7 +30951,7 @@ window.ONEIL_DASHBOARD_DATA = {
             265.58,
             265.53,
             265.21,
-            265.86
+            265.87
           ],
           "bb_mid": [
             48.45,
@@ -31103,7 +31103,7 @@ window.ONEIL_DASHBOARD_DATA = {
             240.98,
             242.48,
             242.79,
-            243.14
+            243.15
           ],
           "bb_lower": [
             43.3,
@@ -31711,7 +31711,7 @@ window.ONEIL_DASHBOARD_DATA = {
             564.37,
             558.03,
             524.35,
-            564.34
+            563.95
           ],
           "rs_new_high": false,
           "volume": [
@@ -31863,8 +31863,8 @@ window.ONEIL_DASHBOARD_DATA = {
             9716800.0,
             5592900.0,
             4088900.0,
-            8805300.0,
-            5755127.0
+            8823200.0,
+            8361799.0
           ],
           "vol_ma50": [
             6758910.0,
@@ -32015,8 +32015,8 @@ window.ONEIL_DASHBOARD_DATA = {
             12654668.0,
             12498740.0,
             12248010.0,
-            12077846.0,
-            11764883.0
+            12078204.0,
+            11817374.0
           ],
           "up_day": [
             true,
@@ -32191,16 +32191,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Tenable Holdings",
         "exchange": "NASD",
         "rs_rating": 98.8,
-        "current_price": 59.6,
+        "current_price": 59.51,
         "pivot_price": 58.72,
         "stop_loss_price": 54.32,
-        "gap_to_pivot_pct": 1.5,
-        "volume_ratio": 0.49,
-        "distance_52w_pct": -0.2,
+        "gap_to_pivot_pct": 1.35,
+        "volume_ratio": 0.94,
+        "distance_52w_pct": -0.8,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PRICE_BREAKOUT",
-        "reason": "베이스 깊이 부적합(35.4%) / 거래량 부족(49%)",
+        "reason": "베이스 깊이 부적합(35.4%) / 거래량 부족(94%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -32369,15 +32369,15 @@ window.ONEIL_DASHBOARD_DATA = {
               },
               "r": {
                 "i": 149,
-                "price": 59.7
+                "price": 60.0
               },
               "h": null,
               "last": {
                 "i": 149,
-                "price": 59.6
+                "price": 59.51
               },
               "has_handle": false,
-              "pivot": 59.7,
+              "pivot": 60.0,
               "depth_pct": 28.7,
               "weeks": 8.0
             }
@@ -32684,7 +32684,7 @@ window.ONEIL_DASHBOARD_DATA = {
             55.85,
             57.48,
             58.02,
-            59.7
+            60.0
           ],
           "low": [
             24.3,
@@ -32988,7 +32988,7 @@ window.ONEIL_DASHBOARD_DATA = {
             55.27,
             56.62,
             57.96,
-            59.6
+            59.51
           ],
           "bb_upper": [
             26.41,
@@ -33140,7 +33140,7 @@ window.ONEIL_DASHBOARD_DATA = {
             59.59,
             59.41,
             59.5,
-            60.04
+            60.01
           ],
           "bb_mid": [
             22.48,
@@ -33292,7 +33292,7 @@ window.ONEIL_DASHBOARD_DATA = {
             52.9,
             53.44,
             53.98,
-            54.52
+            54.51
           ],
           "bb_lower": [
             18.54,
@@ -33444,7 +33444,7 @@ window.ONEIL_DASHBOARD_DATA = {
             46.2,
             47.48,
             48.46,
-            49.0
+            49.01
           ],
           "ma50": [
             20.22,
@@ -33596,7 +33596,7 @@ window.ONEIL_DASHBOARD_DATA = {
             47.32,
             47.69,
             48.06,
-            48.51
+            48.5
           ],
           "ma200": [
             24.59,
@@ -33900,7 +33900,7 @@ window.ONEIL_DASHBOARD_DATA = {
             240.92,
             245.25,
             252.02,
-            261.04
+            260.36
           ],
           "rs_new_high": true,
           "volume": [
@@ -34053,7 +34053,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1381500.0,
             990100.0,
             2026900.0,
-            1721883.0
+            3287218.0
           ],
           "vol_ma50": [
             3518618.0,
@@ -34205,7 +34205,7 @@ window.ONEIL_DASHBOARD_DATA = {
             3569258.0,
             3540838.0,
             3483900.0,
-            3351446.0
+            3382752.0
           ],
           "up_day": [
             false,
@@ -34380,16 +34380,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Okta, Inc.",
         "exchange": "NYSE",
         "rs_rating": 98.6,
-        "current_price": 242.57,
+        "current_price": 242.5,
         "pivot_price": 244.99,
         "stop_loss_price": 226.62,
-        "gap_to_pivot_pct": -0.99,
-        "volume_ratio": 0.34,
+        "gap_to_pivot_pct": -1.02,
+        "volume_ratio": 0.63,
         "distance_52w_pct": -1.0,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(244.99) 미돌파 / 거래량 부족(34%)",
+        "reason": "피벗(244.99) 미돌파 / 거래량 부족(63%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -34567,7 +34567,7 @@ window.ONEIL_DASHBOARD_DATA = {
                 },
                 {
                   "i": 149,
-                  "price": 242.57
+                  "price": 242.5
                 }
               ],
               "pivot": 228.72,
@@ -34724,7 +34724,7 @@ window.ONEIL_DASHBOARD_DATA = {
             226.27,
             231.55,
             230.47,
-            233.68
+            234.64
           ],
           "high": [
             91.36,
@@ -35180,7 +35180,7 @@ window.ONEIL_DASHBOARD_DATA = {
             231.07,
             230.47,
             230.97,
-            242.57
+            242.5
           ],
           "bb_upper": [
             94.5,
@@ -35332,7 +35332,7 @@ window.ONEIL_DASHBOARD_DATA = {
             236.79,
             238.76,
             240.73,
-            244.77
+            244.75
           ],
           "bb_mid": [
             82.62,
@@ -35636,7 +35636,7 @@ window.ONEIL_DASHBOARD_DATA = {
             189.76,
             190.65,
             191.04,
-            189.64
+            189.65
           ],
           "ma50": [
             78.3,
@@ -36092,7 +36092,7 @@ window.ONEIL_DASHBOARD_DATA = {
             275.16,
             272.72,
             274.36,
-            290.24
+            289.84
           ],
           "rs_new_high": true,
           "volume": [
@@ -36245,7 +36245,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1943300.0,
             978800.0,
             1244700.0,
-            1422766.0
+            2675801.0
           ],
           "vol_ma50": [
             3544064.0,
@@ -36397,7 +36397,7 @@ window.ONEIL_DASHBOARD_DATA = {
             4343580.0,
             4270154.0,
             4223144.0,
-            4103759.0
+            4128820.0
           ],
           "up_day": [
             false,
@@ -36572,16 +36572,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Palo Alto",
         "exchange": "NASD",
         "rs_rating": 98.4,
-        "current_price": 507.69,
+        "current_price": 507.71,
         "pivot_price": 506.91,
         "stop_loss_price": 468.89,
-        "gap_to_pivot_pct": 0.15,
-        "volume_ratio": 0.4,
+        "gap_to_pivot_pct": 0.16,
+        "volume_ratio": 0.68,
         "distance_52w_pct": -1.2,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PRICE_BREAKOUT",
-        "reason": "베이스 깊이 부적합(40.6%) / 거래량 부족(40%)",
+        "reason": "베이스 깊이 부적합(40.6%) / 거래량 부족(68%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -36755,7 +36755,7 @@ window.ONEIL_DASHBOARD_DATA = {
               "h": null,
               "last": {
                 "i": 149,
-                "price": 507.69
+                "price": 507.71
               },
               "has_handle": false,
               "pivot": 513.68,
@@ -37369,7 +37369,7 @@ window.ONEIL_DASHBOARD_DATA = {
             496.6,
             500.95,
             500.11,
-            507.69
+            507.71
           ],
           "bb_upper": [
             279.23,
@@ -37521,7 +37521,7 @@ window.ONEIL_DASHBOARD_DATA = {
             524.99,
             524.7,
             522.8,
-            526.39
+            526.4
           ],
           "bb_mid": [
             219.49,
@@ -37825,7 +37825,7 @@ window.ONEIL_DASHBOARD_DATA = {
             362.99,
             377.76,
             393.0,
-            399.78
+            399.77
           ],
           "ma50": [
             187.39,
@@ -38281,7 +38281,7 @@ window.ONEIL_DASHBOARD_DATA = {
             213.01,
             213.52,
             213.98,
-            218.81
+            218.58
           ],
           "rs_new_high": true,
           "volume": [
@@ -38434,7 +38434,7 @@ window.ONEIL_DASHBOARD_DATA = {
             4219300.0,
             2876200.0,
             3521100.0,
-            3098999.0
+            5227348.0
           ],
           "vol_ma50": [
             7928778.0,
@@ -38586,7 +38586,7 @@ window.ONEIL_DASHBOARD_DATA = {
             7786862.0,
             7701230.0,
             7659570.0,
-            7546046.0
+            7588613.0
           ],
           "up_day": [
             true,
@@ -38761,16 +38761,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Kiniksa Pharma",
         "exchange": "NASD",
         "rs_rating": 98.3,
-        "current_price": 105.73,
+        "current_price": 105.5,
         "pivot_price": 111.38,
         "stop_loss_price": 103.03,
-        "gap_to_pivot_pct": -5.07,
-        "volume_ratio": 0.12,
-        "distance_52w_pct": -5.1,
+        "gap_to_pivot_pct": -5.28,
+        "volume_ratio": 0.32,
+        "distance_52w_pct": -5.3,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(111.38) 미돌파 / 거래량 부족(12%)",
+        "reason": "피벗(111.38) 미돌파 / 거래량 부족(32%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -39240,7 +39240,7 @@ window.ONEIL_DASHBOARD_DATA = {
             106.67,
             106.97,
             106.4,
-            105.83
+            105.9
           ],
           "low": [
             51.5,
@@ -39544,7 +39544,7 @@ window.ONEIL_DASHBOARD_DATA = {
             104.98,
             105.38,
             103.92,
-            105.73
+            105.5
           ],
           "bb_upper": [
             60.76,
@@ -39696,7 +39696,7 @@ window.ONEIL_DASHBOARD_DATA = {
             110.28,
             110.22,
             110.22,
-            110.25
+            110.23
           ],
           "bb_mid": [
             55.75,
@@ -39848,7 +39848,7 @@ window.ONEIL_DASHBOARD_DATA = {
             104.68,
             104.9,
             104.94,
-            105.11
+            105.1
           ],
           "bb_lower": [
             50.74,
@@ -40000,7 +40000,7 @@ window.ONEIL_DASHBOARD_DATA = {
             99.09,
             99.58,
             99.65,
-            99.98
+            99.97
           ],
           "ma50": [
             50.01,
@@ -40152,7 +40152,7 @@ window.ONEIL_DASHBOARD_DATA = {
             95.92,
             96.45,
             96.93,
-            97.47
+            97.46
           ],
           "ma200": [
             42.63,
@@ -40456,7 +40456,7 @@ window.ONEIL_DASHBOARD_DATA = {
             215.82,
             215.29,
             213.12,
-            218.42
+            217.7
           ],
           "rs_new_high": false,
           "volume": [
@@ -40609,7 +40609,7 @@ window.ONEIL_DASHBOARD_DATA = {
             318200.0,
             137400.0,
             235700.0,
-            88292.0
+            232386.0
           ],
           "vol_ma50": [
             696018.0,
@@ -40761,7 +40761,7 @@ window.ONEIL_DASHBOARD_DATA = {
             758866.0,
             750084.0,
             725100.0,
-            716370.0
+            719252.0
           ],
           "up_day": [
             false,
@@ -40936,16 +40936,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "SharkNinja",
         "exchange": "NYSE",
         "rs_rating": 98.1,
-        "current_price": 247.95,
+        "current_price": 247.06,
         "pivot_price": 269.33,
         "stop_loss_price": 249.13,
-        "gap_to_pivot_pct": -7.94,
-        "volume_ratio": 0.17,
-        "distance_52w_pct": -7.9,
+        "gap_to_pivot_pct": -8.27,
+        "volume_ratio": 0.49,
+        "distance_52w_pct": -8.3,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "STAGE2_LEADER",
-        "reason": "피벗(269.33) 미돌파 / 거래량 부족(17%)",
+        "reason": "피벗(269.33) 미돌파 / 거래량 부족(49%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -41554,7 +41554,7 @@ window.ONEIL_DASHBOARD_DATA = {
             231.68,
             244.68,
             246.02,
-            247.09
+            246.89
           ],
           "close": [
             116.95,
@@ -41706,7 +41706,7 @@ window.ONEIL_DASHBOARD_DATA = {
             244.66,
             245.93,
             248.53,
-            247.95
+            247.06
           ],
           "bb_upper": [
             120.54,
@@ -41858,7 +41858,7 @@ window.ONEIL_DASHBOARD_DATA = {
             265.48,
             264.88,
             264.71,
-            264.25
+            264.22
           ],
           "bb_mid": [
             111.0,
@@ -42010,7 +42010,7 @@ window.ONEIL_DASHBOARD_DATA = {
             246.95,
             247.62,
             248.2,
-            248.81
+            248.77
           ],
           "bb_lower": [
             101.45,
@@ -42162,7 +42162,7 @@ window.ONEIL_DASHBOARD_DATA = {
             228.42,
             230.37,
             231.69,
-            233.38
+            233.32
           ],
           "ma50": [
             110.5,
@@ -42314,7 +42314,7 @@ window.ONEIL_DASHBOARD_DATA = {
             225.35,
             226.54,
             227.64,
-            228.87
+            228.85
           ],
           "ma200": [
             109.86,
@@ -42618,7 +42618,7 @@ window.ONEIL_DASHBOARD_DATA = {
             222.96,
             222.71,
             225.93,
-            227.04
+            225.98
           ],
           "rs_new_high": false,
           "volume": [
@@ -42771,7 +42771,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1883400.0,
             721800.0,
             923200.0,
-            334111.0
+            967612.0
           ],
           "vol_ma50": [
             2065854.0,
@@ -42923,7 +42923,7 @@ window.ONEIL_DASHBOARD_DATA = {
             2007510.0,
             1999240.0,
             1988496.0,
-            1972424.0
+            1985094.0
           ],
           "up_day": [
             false,
@@ -43075,7 +43075,7 @@ window.ONEIL_DASHBOARD_DATA = {
             true,
             true,
             true,
-            true
+            false
           ]
         },
         "q_eps_growth_pct": 79.3,
@@ -43098,16 +43098,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Fortinet",
         "exchange": "NASD",
         "rs_rating": 97.9,
-        "current_price": 208.68,
+        "current_price": 208.01,
         "pivot_price": 204.5,
         "stop_loss_price": 189.16,
-        "gap_to_pivot_pct": 2.04,
-        "volume_ratio": 0.34,
-        "distance_52w_pct": -0.5,
+        "gap_to_pivot_pct": 1.72,
+        "volume_ratio": 0.69,
+        "distance_52w_pct": -0.8,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 베이스 깊이 부적합(42.0%) / 거래량 부족(34%)",
+        "reason": "50/200일선 정배열 미달 / 베이스 깊이 부적합(42.0%) / 거래량 부족(69%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -43281,7 +43281,7 @@ window.ONEIL_DASHBOARD_DATA = {
               "h": null,
               "last": {
                 "i": 149,
-                "price": 208.68
+                "price": 208.01
               },
               "has_handle": false,
               "pivot": 209.69,
@@ -43895,7 +43895,7 @@ window.ONEIL_DASHBOARD_DATA = {
             199.41,
             202.14,
             202.79,
-            208.68
+            208.01
           ],
           "bb_upper": [
             148.48,
@@ -44047,7 +44047,7 @@ window.ONEIL_DASHBOARD_DATA = {
             208.48,
             210.61,
             212.32,
-            214.87
+            214.72
           ],
           "bb_mid": [
             112.45,
@@ -44199,7 +44199,7 @@ window.ONEIL_DASHBOARD_DATA = {
             170.15,
             173.51,
             176.67,
-            179.89
+            179.85
           ],
           "bb_lower": [
             76.41,
@@ -44351,7 +44351,7 @@ window.ONEIL_DASHBOARD_DATA = {
             131.82,
             136.41,
             141.02,
-            144.9
+            144.98
           ],
           "ma50": [
             94.13,
@@ -44503,7 +44503,7 @@ window.ONEIL_DASHBOARD_DATA = {
             155.61,
             155.97,
             156.38,
-            157.18
+            157.16
           ],
           "ma200": [
             84.65,
@@ -44655,7 +44655,7 @@ window.ONEIL_DASHBOARD_DATA = {
             141.21,
             141.8,
             142.39,
-            143.02
+            143.01
           ],
           "rs_line": [
             100.0,
@@ -44807,7 +44807,7 @@ window.ONEIL_DASHBOARD_DATA = {
             166.12,
             167.34,
             168.52,
-            174.68
+            173.93
           ],
           "rs_new_high": true,
           "volume": [
@@ -44960,7 +44960,7 @@ window.ONEIL_DASHBOARD_DATA = {
             3420900.0,
             2230100.0,
             2739200.0,
-            2107196.0
+            4247364.0
           ],
           "vol_ma50": [
             6133028.0,
@@ -45112,7 +45112,7 @@ window.ONEIL_DASHBOARD_DATA = {
             6191872.0,
             6157394.0,
             6137384.0,
-            6064834.0
+            6107637.0
           ],
           "up_day": [
             false,
@@ -45278,25 +45278,25 @@ window.ONEIL_DASHBOARD_DATA = {
         "sector": "테크/반도체",
         "earnings_date": null,
         "earnings_days_left": null,
-        "acc_dis_grade": "B",
+        "acc_dis_grade": "A",
         "inst_pass": true,
-        "inst_label": "기관 72% · 매집 B"
+        "inst_label": "기관 72% · 매집 A"
       },
       {
         "symbol": "ANF",
         "name": "Abercrombie & Fitch",
         "exchange": "NYSE",
         "rs_rating": 97.7,
-        "current_price": 192.01,
+        "current_price": 189.46,
         "pivot_price": 197.51,
         "stop_loss_price": 182.7,
-        "gap_to_pivot_pct": -2.78,
-        "volume_ratio": 0.23,
-        "distance_52w_pct": -2.8,
+        "gap_to_pivot_pct": -4.08,
+        "volume_ratio": 0.63,
+        "distance_52w_pct": -4.1,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(197.51) 미돌파 / 거래량 부족(23%)",
+        "reason": "피벗(197.51) 미돌파 / 거래량 부족(63%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -45905,7 +45905,7 @@ window.ONEIL_DASHBOARD_DATA = {
             181.71,
             185.11,
             188.59,
-            190.28
+            188.74
           ],
           "close": [
             81.42,
@@ -46057,7 +46057,7 @@ window.ONEIL_DASHBOARD_DATA = {
             188.43,
             186.39,
             193.04,
-            192.01
+            189.46
           ],
           "bb_upper": [
             85.96,
@@ -46209,7 +46209,7 @@ window.ONEIL_DASHBOARD_DATA = {
             190.36,
             190.83,
             192.51,
-            193.58
+            193.05
           ],
           "bb_mid": [
             76.82,
@@ -46361,7 +46361,7 @@ window.ONEIL_DASHBOARD_DATA = {
             181.44,
             181.91,
             182.34,
-            182.64
+            182.51
           ],
           "bb_lower": [
             67.67,
@@ -46513,7 +46513,7 @@ window.ONEIL_DASHBOARD_DATA = {
             172.52,
             172.99,
             172.17,
-            171.69
+            171.97
           ],
           "ma50": [
             85.8,
@@ -46665,7 +46665,7 @@ window.ONEIL_DASHBOARD_DATA = {
             165.68,
             166.41,
             167.23,
-            168.01
+            167.95
           ],
           "ma200": [
             90.93,
@@ -46817,7 +46817,7 @@ window.ONEIL_DASHBOARD_DATA = {
             117.95,
             118.44,
             118.99,
-            119.54
+            119.53
           ],
           "rs_line": [
             100.0,
@@ -46969,7 +46969,7 @@ window.ONEIL_DASHBOARD_DATA = {
             246.65,
             242.44,
             252.06,
-            252.55
+            248.92
           ],
           "rs_new_high": false,
           "volume": [
@@ -47122,7 +47122,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1360800.0,
             779400.0,
             1763000.0,
-            291505.0
+            787491.0
           ],
           "vol_ma50": [
             1304988.0,
@@ -47274,7 +47274,7 @@ window.ONEIL_DASHBOARD_DATA = {
             1263552.0,
             1252006.0,
             1251300.0,
-            1229638.0
+            1239558.0
           ],
           "up_day": [
             true,
@@ -47449,16 +47449,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "Zscaler",
         "exchange": "NASD",
         "rs_rating": 97.5,
-        "current_price": 294.0,
+        "current_price": 293.71,
         "pivot_price": 309.58,
         "stop_loss_price": 286.36,
-        "gap_to_pivot_pct": -5.03,
-        "volume_ratio": 0.21,
-        "distance_52w_pct": -5.0,
+        "gap_to_pivot_pct": -5.13,
+        "volume_ratio": 0.33,
+        "distance_52w_pct": -5.1,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "베이스 깊이 부적합(41.7%) / 피벗(309.58) 미돌파 / 거래량 부족(21%)",
+        "reason": "베이스 깊이 부적합(41.7%) / 피벗(309.58) 미돌파 / 거래량 부족(33%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -48067,7 +48067,7 @@ window.ONEIL_DASHBOARD_DATA = {
             280.91,
             288.24,
             282.86,
-            292.43
+            290.77
           ],
           "close": [
             126.41,
@@ -48219,7 +48219,7 @@ window.ONEIL_DASHBOARD_DATA = {
             287.24,
             289.42,
             289.85,
-            294.0
+            293.71
           ],
           "bb_upper": [
             189.36,
@@ -48371,7 +48371,7 @@ window.ONEIL_DASHBOARD_DATA = {
             306.56,
             305.61,
             305.02,
-            306.99
+            306.94
           ],
           "bb_mid": [
             154.18,
@@ -48523,7 +48523,7 @@ window.ONEIL_DASHBOARD_DATA = {
             269.69,
             272.62,
             275.14,
-            276.81
+            276.8
           ],
           "bb_lower": [
             118.99,
@@ -48675,7 +48675,7 @@ window.ONEIL_DASHBOARD_DATA = {
             232.81,
             239.63,
             245.25,
-            246.63
+            246.65
           ],
           "ma50": [
             144.43,
@@ -48827,7 +48827,7 @@ window.ONEIL_DASHBOARD_DATA = {
             238.79,
             240.16,
             241.55,
-            243.28
+            243.27
           ],
           "ma200": [
             222.92,
@@ -49131,7 +49131,7 @@ window.ONEIL_DASHBOARD_DATA = {
             242.17,
             242.48,
             243.77,
-            249.06
+            248.54
           ],
           "rs_new_high": false,
           "volume": [
@@ -49284,7 +49284,7 @@ window.ONEIL_DASHBOARD_DATA = {
             880900.0,
             559800.0,
             670300.0,
-            614411.0
+            951364.0
           ],
           "vol_ma50": [
             3717946.0,
@@ -49436,7 +49436,7 @@ window.ONEIL_DASHBOARD_DATA = {
             2965406.0,
             2918660.0,
             2883850.0,
-            2840066.0
+            2846805.0
           ],
           "up_day": [
             false,
@@ -49611,16 +49611,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "CrowdStrike",
         "exchange": "NASD",
         "rs_rating": 97.3,
-        "current_price": 263.5,
+        "current_price": 263.13,
         "pivot_price": 278.37,
         "stop_loss_price": 257.49,
-        "gap_to_pivot_pct": -5.34,
-        "volume_ratio": 0.34,
-        "distance_52w_pct": -8.2,
+        "gap_to_pivot_pct": -5.47,
+        "volume_ratio": 0.56,
+        "distance_52w_pct": -8.3,
         "is_breakout": false,
         "stage2_trend": true,
         "grade": "PIVOT_READY",
-        "reason": "피벗(278.37) 미돌파 / 거래량 부족(34%)",
+        "reason": "피벗(278.37) 미돌파 / 거래량 부족(56%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -49798,7 +49798,7 @@ window.ONEIL_DASHBOARD_DATA = {
                 },
                 {
                   "i": 149,
-                  "price": 263.5
+                  "price": 263.13
                 }
               ],
               "pivot": 278.37,
@@ -50259,7 +50259,7 @@ window.ONEIL_DASHBOARD_DATA = {
             250.72,
             258.02,
             252.73,
-            261.5
+            260.42
           ],
           "close": [
             161.34,
@@ -50411,7 +50411,7 @@ window.ONEIL_DASHBOARD_DATA = {
             257.07,
             259.64,
             259.28,
-            263.5
+            263.13
           ],
           "bb_upper": [
             178.68,
@@ -50563,7 +50563,7 @@ window.ONEIL_DASHBOARD_DATA = {
             274.26,
             273.62,
             273.3,
-            275.11
+            275.05
           ],
           "bb_mid": [
             139.26,
@@ -50715,7 +50715,7 @@ window.ONEIL_DASHBOARD_DATA = {
             242.25,
             244.77,
             246.87,
-            248.29
+            248.27
           ],
           "bb_lower": [
             99.84,
@@ -50867,7 +50867,7 @@ window.ONEIL_DASHBOARD_DATA = {
             210.25,
             215.91,
             220.45,
-            221.46
+            221.49
           ],
           "ma50": [
             117.96,
@@ -51019,7 +51019,7 @@ window.ONEIL_DASHBOARD_DATA = {
             238.77,
             238.98,
             239.28,
-            240.0
+            239.99
           ],
           "ma200": [
             116.89,
@@ -51323,7 +51323,7 @@ window.ONEIL_DASHBOARD_DATA = {
             169.81,
             170.43,
             170.85,
-            174.9
+            174.46
           ],
           "rs_new_high": false,
           "volume": [
@@ -51475,8 +51475,8 @@ window.ONEIL_DASHBOARD_DATA = {
             6958300.0,
             5540400.0,
             3407400.0,
-            4845900.0,
-            3797173.0
+            4863300.0,
+            6205551.0
           ],
           "vol_ma50": [
             13607616.0,
@@ -51627,8 +51627,8 @@ window.ONEIL_DASHBOARD_DATA = {
             11280458.0,
             11263804.0,
             11147682.0,
-            11028760.0,
-            10827509.0
+            11029108.0,
+            10876025.0
           ],
           "up_day": [
             true,
@@ -51780,7 +51780,7 @@ window.ONEIL_DASHBOARD_DATA = {
             true,
             true,
             true,
-            true
+            false
           ]
         },
         "q_eps_growth_pct": null,
@@ -51802,17 +51802,17 @@ window.ONEIL_DASHBOARD_DATA = {
         "symbol": "AVGO",
         "name": "Broadcom",
         "exchange": "NASD",
-        "rs_rating": 70.2,
-        "current_price": 398.62,
+        "rs_rating": 69.4,
+        "current_price": 397.98,
         "pivot_price": 404.65,
         "stop_loss_price": 374.3,
-        "gap_to_pivot_pct": -1.49,
-        "volume_ratio": 0.23,
-        "distance_52w_pct": -19.1,
+        "gap_to_pivot_pct": -1.65,
+        "volume_ratio": 0.43,
+        "distance_52w_pct": -19.2,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -19.0% / 피벗(404.65) 미돌파 / 거래량 부족(23%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -19.2% / 피벗(404.65) 미돌파 / 거래량 부족(43%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -51986,7 +51986,7 @@ window.ONEIL_DASHBOARD_DATA = {
               "h": null,
               "last": {
                 "i": 149,
-                "price": 398.62
+                "price": 397.98
               },
               "has_handle": false,
               "pivot": 405.65,
@@ -52016,7 +52016,7 @@ window.ONEIL_DASHBOARD_DATA = {
                 },
                 {
                   "i": 149,
-                  "price": 398.62
+                  "price": 397.98
                 }
               ],
               "pivot": 369.14,
@@ -52477,7 +52477,7 @@ window.ONEIL_DASHBOARD_DATA = {
             384.0,
             396.32,
             393.62,
-            398.34
+            397.58
           ],
           "close": [
             419.65,
@@ -52629,7 +52629,7 @@ window.ONEIL_DASHBOARD_DATA = {
             399.65,
             398.38,
             404.12,
-            398.62
+            397.98
           ],
           "bb_upper": [
             433.5,
@@ -52781,7 +52781,7 @@ window.ONEIL_DASHBOARD_DATA = {
             410.84,
             416.18,
             422.33,
-            427.07
+            426.96
           ],
           "bb_mid": [
             418.18,
@@ -52933,7 +52933,7 @@ window.ONEIL_DASHBOARD_DATA = {
             345.49,
             350.39,
             355.01,
-            358.75
+            358.72
           ],
           "bb_lower": [
             402.87,
@@ -53085,7 +53085,7 @@ window.ONEIL_DASHBOARD_DATA = {
             280.14,
             284.6,
             287.69,
-            290.44
+            290.48
           ],
           "ma50": [
             378.93,
@@ -53237,7 +53237,7 @@ window.ONEIL_DASHBOARD_DATA = {
             336.49,
             337.55,
             338.76,
-            340.17
+            340.15
           ],
           "ma200": [
             348.26,
@@ -53389,7 +53389,7 @@ window.ONEIL_DASHBOARD_DATA = {
             367.72,
             368.02,
             368.37,
-            368.77
+            368.76
           ],
           "rs_line": [
             100.0,
@@ -53541,7 +53541,7 @@ window.ONEIL_DASHBOARD_DATA = {
             101.5,
             100.54,
             102.38,
-            101.72
+            101.45
           ],
           "rs_new_high": false,
           "volume": [
@@ -53693,8 +53693,8 @@ window.ONEIL_DASHBOARD_DATA = {
             25817500.0,
             18213300.0,
             9754900.0,
-            15866900.0,
-            6991692.0
+            15926100.0,
+            13187020.0
           ],
           "vol_ma50": [
             21765042.0,
@@ -53845,8 +53845,8 @@ window.ONEIL_DASHBOARD_DATA = {
             31113094.0,
             31132026.0,
             30864576.0,
-            30612798.0,
-            30155840.0
+            30613982.0,
+            30280930.0
           ],
           "up_day": [
             false,
@@ -54021,16 +54021,16 @@ window.ONEIL_DASHBOARD_DATA = {
         "name": "NVIDIA",
         "exchange": "NASD",
         "rs_rating": 3.2,
-        "current_price": 139.49,
+        "current_price": 140.11,
         "pivot_price": 194.59,
         "stop_loss_price": 180.0,
-        "gap_to_pivot_pct": -28.32,
-        "volume_ratio": 0.34,
-        "distance_52w_pct": -42.6,
+        "gap_to_pivot_pct": -28.0,
+        "volume_ratio": 0.5,
+        "distance_52w_pct": -42.3,
         "is_breakout": false,
         "stage2_trend": false,
         "grade": "WATCH",
-        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -42.6% / 베이스 깊이 부적합(39.2%) / 피벗(194.59) 미돌파 / 거래량 부족(34%)",
+        "reason": "50/200일선 정배열 미달 / 52주 고점 대비 -42.3% / 베이스 깊이 부적합(39.2%) / 피벗(194.59) 미돌파 / 거래량 부족(50%)",
         "chart": {
           "dates": [
             "2026-05-27",
@@ -54335,7 +54335,7 @@ window.ONEIL_DASHBOARD_DATA = {
             133.91,
             140.02,
             138.66,
-            141.85
+            141.86
           ],
           "high": [
             213.32,
@@ -54639,7 +54639,7 @@ window.ONEIL_DASHBOARD_DATA = {
             133.61,
             139.88,
             137.71,
-            139.4
+            139.33
           ],
           "close": [
             211.78,
@@ -54791,7 +54791,7 @@ window.ONEIL_DASHBOARD_DATA = {
             140.81,
             141.83,
             141.85,
-            139.49
+            140.11
           ],
           "bb_upper": [
             234.8,
@@ -54943,7 +54943,7 @@ window.ONEIL_DASHBOARD_DATA = {
             160.32,
             159.43,
             158.29,
-            156.46
+            156.51
           ],
           "bb_mid": [
             213.8,
@@ -55095,7 +55095,7 @@ window.ONEIL_DASHBOARD_DATA = {
             137.9,
             137.54,
             137.12,
-            136.48
+            136.51
           ],
           "bb_lower": [
             192.8,
@@ -55247,7 +55247,7 @@ window.ONEIL_DASHBOARD_DATA = {
             115.49,
             115.66,
             115.95,
-            116.5
+            116.51
           ],
           "ma50": [
             197.32,
@@ -55399,7 +55399,7 @@ window.ONEIL_DASHBOARD_DATA = {
             168.6,
             167.02,
             165.52,
-            164.03
+            164.04
           ],
           "ma200": [
             186.61,
@@ -55703,7 +55703,7 @@ window.ONEIL_DASHBOARD_DATA = {
             70.86,
             70.93,
             71.21,
-            70.54
+            70.77
           ],
           "rs_new_high": false,
           "volume": [
@@ -55855,8 +55855,8 @@ window.ONEIL_DASHBOARD_DATA = {
             206874000.0,
             200314100.0,
             116821500.0,
-            140549200.0,
-            89035078.0
+            141822800.0,
+            133031527.0
           ],
           "vol_ma50": [
             161194702.0,
@@ -56007,8 +56007,8 @@ window.ONEIL_DASHBOARD_DATA = {
             263147714.0,
             265473258.0,
             265435086.0,
-            265704312.0,
-            265059964.0
+            265729784.0,
+            265965365.0
           ],
           "up_day": [
             false,
@@ -56169,7 +56169,7 @@ window.ONEIL_DASHBOARD_DATA = {
         "ca_pass": true,
         "ca_label": "✅ EPS +105% · ROE 117%",
         "dividend_rate": 1.0,
-        "dividend_yield_pct": 0.72,
+        "dividend_yield_pct": 0.71,
         "inst_own_pct": 71.9,
         "sector": "테크/반도체",
         "earnings_date": null,
@@ -56185,2441 +56185,2441 @@ window.ONEIL_DASHBOARD_DATA = {
       {
         "symbol": "MRNA",
         "name": "Moderna",
-        "current_price": 250.9,
+        "current_price": 251.0,
         "pivot_price": 282.5,
         "stop_loss_price": 261.31,
         "rs_rating": 99.0,
-        "volume_ratio": 0.48,
+        "volume_ratio": 0.69,
         "grade": "STAGE2_LEADER"
       },
       {
         "symbol": "TENB",
         "name": "Tenable Holdings",
-        "current_price": 59.6,
+        "current_price": 59.51,
         "pivot_price": 58.72,
         "stop_loss_price": 54.32,
         "rs_rating": 98.8,
-        "volume_ratio": 0.49,
+        "volume_ratio": 0.94,
         "grade": "PRICE_BREAKOUT"
       },
       {
         "symbol": "OKTA",
         "name": "Okta, Inc.",
-        "current_price": 242.57,
+        "current_price": 242.5,
         "pivot_price": 244.99,
         "stop_loss_price": 226.62,
         "rs_rating": 98.6,
-        "volume_ratio": 0.34,
+        "volume_ratio": 0.63,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "PANW",
         "name": "Palo Alto",
-        "current_price": 507.69,
+        "current_price": 507.71,
         "pivot_price": 506.91,
         "stop_loss_price": 468.89,
         "rs_rating": 98.4,
-        "volume_ratio": 0.4,
+        "volume_ratio": 0.68,
         "grade": "PRICE_BREAKOUT"
       },
       {
         "symbol": "KNSA",
         "name": "Kiniksa Pharma",
-        "current_price": 105.73,
+        "current_price": 105.5,
         "pivot_price": 111.38,
         "stop_loss_price": 103.03,
         "rs_rating": 98.3,
-        "volume_ratio": 0.12,
+        "volume_ratio": 0.32,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "SN",
         "name": "SharkNinja",
-        "current_price": 247.95,
+        "current_price": 247.06,
         "pivot_price": 269.33,
         "stop_loss_price": 249.13,
         "rs_rating": 98.1,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.49,
         "grade": "STAGE2_LEADER"
       },
       {
         "symbol": "FTNT",
         "name": "Fortinet",
-        "current_price": 208.68,
+        "current_price": 208.01,
         "pivot_price": 204.5,
         "stop_loss_price": 189.16,
         "rs_rating": 97.9,
-        "volume_ratio": 0.34,
+        "volume_ratio": 0.69,
         "grade": "WATCH"
       },
       {
         "symbol": "ANF",
         "name": "Abercrombie & Fitch",
-        "current_price": 192.01,
+        "current_price": 189.46,
         "pivot_price": 197.51,
         "stop_loss_price": 182.7,
         "rs_rating": 97.7,
-        "volume_ratio": 0.23,
+        "volume_ratio": 0.63,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "ZS",
         "name": "Zscaler",
-        "current_price": 294.0,
+        "current_price": 293.71,
         "pivot_price": 309.58,
         "stop_loss_price": 286.36,
         "rs_rating": 97.5,
-        "volume_ratio": 0.21,
+        "volume_ratio": 0.33,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "CRWD",
         "name": "CrowdStrike",
-        "current_price": 263.5,
+        "current_price": 263.13,
         "pivot_price": 278.37,
         "stop_loss_price": 257.49,
         "rs_rating": 97.3,
-        "volume_ratio": 0.34,
+        "volume_ratio": 0.56,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "P",
         "name": "Everpure",
-        "current_price": 136.27,
+        "current_price": 135.64,
         "pivot_price": 142.59,
         "stop_loss_price": 131.9,
         "rs_rating": 97.2,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.44,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "CRL",
         "name": "Charles River Laboratories",
-        "current_price": 359.58,
+        "current_price": 361.58,
         "pivot_price": 368.82,
         "stop_loss_price": 341.16,
         "rs_rating": 97.0,
-        "volume_ratio": 0.18,
+        "volume_ratio": 0.5,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "STGW",
         "name": "Stagwell",
-        "current_price": 10.75,
+        "current_price": 10.86,
         "pivot_price": 12.26,
         "stop_loss_price": 11.34,
         "rs_rating": 96.8,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.41,
         "grade": "STAGE2_LEADER"
       },
       {
         "symbol": "NET",
         "name": "Cloudflare",
-        "current_price": 400.2,
+        "current_price": 397.54,
         "pivot_price": 400.31,
         "stop_loss_price": 370.29,
         "rs_rating": 96.6,
-        "volume_ratio": 0.24,
+        "volume_ratio": 0.41,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "HUM",
         "name": "Humana",
-        "current_price": 444.05,
+        "current_price": 445.49,
         "pivot_price": 461.93,
         "stop_loss_price": 427.29,
         "rs_rating": 96.4,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.53,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "RBLX",
         "name": "Roblox",
-        "current_price": 78.27,
+        "current_price": 78.98,
         "pivot_price": 79.62,
         "stop_loss_price": 73.65,
         "rs_rating": 96.2,
-        "volume_ratio": 0.24,
+        "volume_ratio": 0.48,
         "grade": "WATCH"
       },
       {
         "symbol": "GEN",
         "name": "Gen Digital",
-        "current_price": 33.03,
+        "current_price": 33.33,
         "pivot_price": 33.07,
         "stop_loss_price": 30.59,
         "rs_rating": 96.0,
-        "volume_ratio": 0.32,
+        "volume_ratio": 0.76,
+        "grade": "PRICE_BREAKOUT"
+      },
+      {
+        "symbol": "BIIB",
+        "name": "Biogen",
+        "current_price": 305.87,
+        "pivot_price": 310.84,
+        "stop_loss_price": 287.53,
+        "rs_rating": 95.9,
+        "volume_ratio": 0.46,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "ANET",
         "name": "Arista Networks",
-        "current_price": 232.92,
+        "current_price": 232.72,
         "pivot_price": 236.23,
         "stop_loss_price": 218.51,
-        "rs_rating": 95.9,
-        "volume_ratio": 0.26,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "BIIB",
-        "name": "Biogen",
-        "current_price": 304.23,
-        "pivot_price": 310.84,
-        "stop_loss_price": 287.53,
         "rs_rating": 95.7,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.6,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "CBOE",
         "name": "Cboe Global Markets",
-        "current_price": 379.49,
+        "current_price": 379.87,
         "pivot_price": 391.37,
         "stop_loss_price": 362.02,
         "rs_rating": 95.5,
-        "volume_ratio": 0.34,
+        "volume_ratio": 0.73,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "MPC",
         "name": "Marathon Petroleum",
-        "current_price": 375.4,
+        "current_price": 376.57,
         "pivot_price": 417.83,
         "stop_loss_price": 386.49,
         "rs_rating": 95.3,
-        "volume_ratio": 0.24,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
         "symbol": "VLO",
         "name": "Valero Energy",
-        "current_price": 376.35,
+        "current_price": 377.71,
         "pivot_price": 379.28,
         "stop_loss_price": 350.83,
         "rs_rating": 95.1,
-        "volume_ratio": 0.32,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "REGN",
-        "name": "Regeneron",
-        "current_price": 1050.48,
-        "pivot_price": 1068.0,
-        "stop_loss_price": 987.9,
-        "rs_rating": 94.9,
-        "volume_ratio": 0.26,
+        "volume_ratio": 0.67,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "CDW",
         "name": "CDW Corp",
-        "current_price": 187.76,
+        "current_price": 188.5,
         "pivot_price": 191.35,
         "stop_loss_price": 177.0,
+        "rs_rating": 94.9,
+        "volume_ratio": 0.48,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "REGN",
+        "name": "Regeneron",
+        "current_price": 1048.05,
+        "pivot_price": 1068.0,
+        "stop_loss_price": 987.9,
         "rs_rating": 94.7,
-        "volume_ratio": 0.16,
+        "volume_ratio": 0.59,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "CSCO",
         "name": "Cisco Systems",
-        "current_price": 134.78,
+        "current_price": 134.95,
         "pivot_price": 133.97,
         "stop_loss_price": 123.92,
         "rs_rating": 94.6,
-        "volume_ratio": 0.27,
+        "volume_ratio": 0.64,
         "grade": "WATCH"
       },
       {
         "symbol": "PSX",
         "name": "Phillips 66",
-        "current_price": 261.08,
+        "current_price": 261.85,
         "pivot_price": 265.17,
         "stop_loss_price": 245.28,
         "rs_rating": 94.4,
-        "volume_ratio": 0.24,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "DELL",
-        "name": "Dell Tech",
-        "current_price": 357.3,
-        "pivot_price": 387.49,
-        "stop_loss_price": 358.43,
-        "rs_rating": 94.2,
-        "volume_ratio": 0.24,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NTAP",
-        "name": "NetApp",
-        "current_price": 202.22,
-        "pivot_price": 208.0,
-        "stop_loss_price": 192.4,
-        "rs_rating": 94.0,
-        "volume_ratio": 0.23,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "PTC",
-        "name": "PTC Inc.",
-        "current_price": 196.97,
-        "pivot_price": 197.15,
-        "stop_loss_price": 182.36,
-        "rs_rating": 93.8,
-        "volume_ratio": 0.11,
+        "volume_ratio": 0.54,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "NUE",
         "name": "Nucor",
-        "current_price": 281.64,
+        "current_price": 283.85,
         "pivot_price": 279.41,
         "stop_loss_price": 258.45,
-        "rs_rating": 93.6,
-        "volume_ratio": 0.2,
+        "rs_rating": 94.2,
+        "volume_ratio": 0.53,
         "grade": "PRICE_BREAKOUT"
+      },
+      {
+        "symbol": "DELL",
+        "name": "Dell Tech",
+        "current_price": 357.18,
+        "pivot_price": 387.49,
+        "stop_loss_price": 358.43,
+        "rs_rating": 94.0,
+        "volume_ratio": 0.4,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PTC",
+        "name": "PTC Inc.",
+        "current_price": 197.19,
+        "pivot_price": 197.15,
+        "stop_loss_price": 182.36,
+        "rs_rating": 93.8,
+        "volume_ratio": 0.34,
+        "grade": "PRICE_BREAKOUT"
+      },
+      {
+        "symbol": "NTAP",
+        "name": "NetApp",
+        "current_price": 201.59,
+        "pivot_price": 208.0,
+        "stop_loss_price": 192.4,
+        "rs_rating": 93.6,
+        "volume_ratio": 0.48,
+        "grade": "PIVOT_READY"
       },
       {
         "symbol": "AMD",
         "name": "AMD",
-        "current_price": 475.82,
+        "current_price": 476.95,
         "pivot_price": 594.0,
         "stop_loss_price": 549.45,
         "rs_rating": 93.5,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.33,
         "grade": "WATCH"
       },
       {
         "symbol": "RVTY",
         "name": "Revvity",
-        "current_price": 157.7,
+        "current_price": 158.08,
         "pivot_price": 163.29,
         "stop_loss_price": 151.04,
         "rs_rating": 93.3,
-        "volume_ratio": 0.13,
+        "volume_ratio": 0.44,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "HPE",
         "name": "HP Enterprise",
-        "current_price": 49.42,
+        "current_price": 49.1,
         "pivot_price": 51.59,
         "stop_loss_price": 47.72,
         "rs_rating": 93.1,
-        "volume_ratio": 0.15,
+        "volume_ratio": 0.34,
         "grade": "WATCH"
-      },
-      {
-        "symbol": "HPQ",
-        "name": "HP Inc.",
-        "current_price": 32.81,
-        "pivot_price": 33.35,
-        "stop_loss_price": 30.85,
-        "rs_rating": 92.9,
-        "volume_ratio": 0.24,
-        "grade": "PIVOT_READY"
       },
       {
         "symbol": "CPAY",
         "name": "Corpay",
-        "current_price": 467.83,
+        "current_price": 468.93,
         "pivot_price": 477.07,
         "stop_loss_price": 441.29,
-        "rs_rating": 92.7,
-        "volume_ratio": 0.15,
+        "rs_rating": 92.9,
+        "volume_ratio": 0.4,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "MSI",
-        "name": "Motorola Solutions",
-        "current_price": 571.67,
-        "pivot_price": 573.98,
-        "stop_loss_price": 530.93,
-        "rs_rating": 92.5,
-        "volume_ratio": 0.12,
+        "symbol": "HPQ",
+        "name": "HP Inc.",
+        "current_price": 32.68,
+        "pivot_price": 33.35,
+        "stop_loss_price": 30.85,
+        "rs_rating": 92.7,
+        "volume_ratio": 0.58,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "LH",
         "name": "Labcorp",
-        "current_price": 381.98,
+        "current_price": 384.04,
         "pivot_price": 388.81,
         "stop_loss_price": 359.65,
+        "rs_rating": 92.5,
+        "volume_ratio": 0.52,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "MSI",
+        "name": "Motorola Solutions",
+        "current_price": 573.73,
+        "pivot_price": 573.98,
+        "stop_loss_price": 530.93,
         "rs_rating": 92.3,
-        "volume_ratio": 0.13,
+        "volume_ratio": 0.38,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "ADP",
         "name": "ADP",
-        "current_price": 319.79,
+        "current_price": 321.36,
         "pivot_price": 325.25,
         "stop_loss_price": 300.86,
         "rs_rating": 92.2,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.5,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "CNC",
         "name": "Centene Corporation",
-        "current_price": 65.07,
+        "current_price": 65.18,
         "pivot_price": 75.97,
         "stop_loss_price": 70.27,
         "rs_rating": 92.0,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ILMN",
-        "name": "Illumina, Inc.",
-        "current_price": 234.88,
-        "pivot_price": 241.14,
-        "stop_loss_price": 223.05,
-        "rs_rating": 91.8,
-        "volume_ratio": 0.18,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "MU",
-        "name": "Micron",
-        "current_price": 714.88,
-        "pivot_price": 876.83,
-        "stop_loss_price": 811.07,
-        "rs_rating": 91.6,
-        "volume_ratio": 0.48,
+        "volume_ratio": 0.34,
         "grade": "WATCH"
       },
       {
         "symbol": "VRSN",
         "name": "Verisign",
-        "current_price": 346.87,
+        "current_price": 349.15,
         "pivot_price": 343.88,
         "stop_loss_price": 318.09,
-        "rs_rating": 91.4,
-        "volume_ratio": 0.14,
+        "rs_rating": 91.8,
+        "volume_ratio": 0.43,
         "grade": "PRICE_BREAKOUT"
+      },
+      {
+        "symbol": "ILMN",
+        "name": "Illumina, Inc.",
+        "current_price": 234.54,
+        "pivot_price": 241.14,
+        "stop_loss_price": 223.05,
+        "rs_rating": 91.6,
+        "volume_ratio": 0.36,
+        "grade": "PIVOT_READY"
       },
       {
         "symbol": "DIS",
         "name": "Walt Disney Company (The)",
-        "current_price": 135.1,
+        "current_price": 135.5,
         "pivot_price": 136.64,
         "stop_loss_price": 126.39,
-        "rs_rating": 91.2,
-        "volume_ratio": 0.17,
+        "rs_rating": 91.4,
+        "volume_ratio": 0.42,
         "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "MU",
+        "name": "Micron",
+        "current_price": 712.35,
+        "pivot_price": 876.83,
+        "stop_loss_price": 811.07,
+        "rs_rating": 91.2,
+        "volume_ratio": 0.8,
+        "grade": "WATCH"
       },
       {
         "symbol": "MCK",
         "name": "McKesson",
-        "current_price": 1103.13,
+        "current_price": 1106.82,
         "pivot_price": 1117.03,
         "stop_loss_price": 1033.25,
         "rs_rating": 91.0,
-        "volume_ratio": 0.18,
+        "volume_ratio": 0.53,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "DGX",
         "name": "Quest Diagnostics",
-        "current_price": 272.09,
+        "current_price": 273.31,
         "pivot_price": 274.88,
         "stop_loss_price": 254.26,
         "rs_rating": 90.9,
-        "volume_ratio": 0.21,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "PLTR",
-        "name": "Palantir",
-        "current_price": 207.67,
-        "pivot_price": 210.97,
-        "stop_loss_price": 195.15,
-        "rs_rating": 90.7,
-        "volume_ratio": 0.31,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "FFIV",
-        "name": "F5, Inc.",
-        "current_price": 460.87,
-        "pivot_price": 478.25,
-        "stop_loss_price": 442.38,
-        "rs_rating": 90.5,
-        "volume_ratio": 0.24,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BDX",
-        "name": "Becton Dickinson",
-        "current_price": 213.52,
-        "pivot_price": 221.66,
-        "stop_loss_price": 205.04,
-        "rs_rating": 90.3,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.55,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "TRGP",
         "name": "Targa Resources",
-        "current_price": 318.2,
+        "current_price": 320.14,
         "pivot_price": 318.63,
         "stop_loss_price": 294.73,
-        "rs_rating": 90.1,
-        "volume_ratio": 0.2,
+        "rs_rating": 90.7,
+        "volume_ratio": 0.59,
+        "grade": "PRICE_BREAKOUT"
+      },
+      {
+        "symbol": "PLTR",
+        "name": "Palantir",
+        "current_price": 208.53,
+        "pivot_price": 210.97,
+        "stop_loss_price": 195.15,
+        "rs_rating": 90.5,
+        "volume_ratio": 0.51,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "DLTR",
-        "name": "Dollar Tree",
-        "current_price": 151.51,
-        "pivot_price": 156.99,
-        "stop_loss_price": 145.22,
-        "rs_rating": 89.9,
-        "volume_ratio": 0.17,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "ACN",
-        "name": "Accenture",
-        "current_price": 228.51,
-        "pivot_price": 265.05,
-        "stop_loss_price": 245.17,
-        "rs_rating": 89.8,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NDAQ",
-        "name": "Nasdaq, Inc.",
-        "current_price": 114.62,
-        "pivot_price": 117.92,
-        "stop_loss_price": 109.08,
-        "rs_rating": 89.6,
-        "volume_ratio": 0.14,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "A",
-        "name": "Agilent Technologies",
-        "current_price": 184.91,
-        "pivot_price": 188.99,
-        "stop_loss_price": 174.82,
-        "rs_rating": 89.4,
-        "volume_ratio": 0.17,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "V",
-        "name": "Visa",
-        "current_price": 446.19,
-        "pivot_price": 448.63,
-        "stop_loss_price": 414.98,
-        "rs_rating": 89.2,
-        "volume_ratio": 0.32,
+        "symbol": "BDX",
+        "name": "Becton Dickinson",
+        "current_price": 214.39,
+        "pivot_price": 221.66,
+        "stop_loss_price": 205.04,
+        "rs_rating": 90.3,
+        "volume_ratio": 0.6,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "DUOL",
         "name": "Duolingo",
-        "current_price": 167.55,
+        "current_price": 170.09,
         "pivot_price": 182.0,
         "stop_loss_price": 168.35,
-        "rs_rating": 89.0,
-        "volume_ratio": 0.13,
-        "grade": "STAGE2_LEADER"
+        "rs_rating": 90.1,
+        "volume_ratio": 0.31,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "ACN",
+        "name": "Accenture",
+        "current_price": 230.71,
+        "pivot_price": 265.05,
+        "stop_loss_price": 245.17,
+        "rs_rating": 89.9,
+        "volume_ratio": 0.36,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NDAQ",
+        "name": "Nasdaq, Inc.",
+        "current_price": 115.51,
+        "pivot_price": 117.92,
+        "stop_loss_price": 109.08,
+        "rs_rating": 89.8,
+        "volume_ratio": 0.5,
+        "grade": "PIVOT_READY"
       },
       {
         "symbol": "SHOP",
         "name": "Shopify",
-        "current_price": 175.29,
+        "current_price": 177.28,
         "pivot_price": 184.5,
         "stop_loss_price": 170.66,
+        "rs_rating": 89.6,
+        "volume_ratio": 0.43,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "DLTR",
+        "name": "Dollar Tree",
+        "current_price": 151.14,
+        "pivot_price": 156.99,
+        "stop_loss_price": 145.22,
+        "rs_rating": 89.4,
+        "volume_ratio": 0.53,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "FFIV",
+        "name": "F5, Inc.",
+        "current_price": 456.97,
+        "pivot_price": 478.25,
+        "stop_loss_price": 442.38,
+        "rs_rating": 89.2,
+        "volume_ratio": 0.52,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "A",
+        "name": "Agilent Technologies",
+        "current_price": 185.13,
+        "pivot_price": 188.99,
+        "stop_loss_price": 174.82,
+        "rs_rating": 89.0,
+        "volume_ratio": 0.45,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "V",
+        "name": "Visa",
+        "current_price": 446.89,
+        "pivot_price": 448.63,
+        "stop_loss_price": 414.98,
         "rs_rating": 88.8,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.61,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "VTRS",
         "name": "Viatris",
-        "current_price": 19.24,
+        "current_price": 19.29,
         "pivot_price": 21.07,
         "stop_loss_price": 19.49,
         "rs_rating": 88.6,
-        "volume_ratio": 0.38,
+        "volume_ratio": 0.94,
         "grade": "WATCH"
       },
       {
         "symbol": "IDXX",
         "name": "IDEXX Labs",
-        "current_price": 727.67,
+        "current_price": 729.25,
         "pivot_price": 735.0,
         "stop_loss_price": 679.88,
         "rs_rating": 88.5,
-        "volume_ratio": 0.1,
+        "volume_ratio": 0.31,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "CAH",
         "name": "Cardinal Health",
-        "current_price": 281.94,
+        "current_price": 282.1,
         "pivot_price": 285.08,
         "stop_loss_price": 263.7,
         "rs_rating": 88.3,
-        "volume_ratio": 0.15,
+        "volume_ratio": 0.61,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "AMGN",
         "name": "Amgen",
-        "current_price": 476.64,
+        "current_price": 476.59,
         "pivot_price": 488.53,
         "stop_loss_price": 451.89,
         "rs_rating": 88.1,
-        "volume_ratio": 0.14,
+        "volume_ratio": 0.45,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "BAX",
-        "name": "Baxter International",
-        "current_price": 26.05,
-        "pivot_price": 27.58,
-        "stop_loss_price": 25.51,
+        "symbol": "DRI",
+        "name": "Darden Restaurants",
+        "current_price": 247.38,
+        "pivot_price": 250.53,
+        "stop_loss_price": 231.74,
         "rs_rating": 87.9,
-        "volume_ratio": 0.18,
+        "volume_ratio": 0.68,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "TGT",
         "name": "Target Corporation",
-        "current_price": 161.42,
+        "current_price": 161.96,
         "pivot_price": 180.86,
         "stop_loss_price": 167.3,
         "rs_rating": 87.7,
-        "volume_ratio": 0.27,
+        "volume_ratio": 0.6,
         "grade": "WATCH"
       },
       {
         "symbol": "BBY",
         "name": "Best Buy",
-        "current_price": 94.6,
+        "current_price": 95.12,
         "pivot_price": 106.44,
         "stop_loss_price": 98.46,
         "rs_rating": 87.5,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
-        "symbol": "DRI",
-        "name": "Darden Restaurants",
-        "current_price": 245.24,
-        "pivot_price": 250.53,
-        "stop_loss_price": 231.74,
+        "symbol": "ABNB",
+        "name": "Airbnb",
+        "current_price": 182.12,
+        "pivot_price": 197.87,
+        "stop_loss_price": 183.03,
         "rs_rating": 87.4,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.38,
+        "grade": "STAGE2_LEADER"
+      },
+      {
+        "symbol": "BAX",
+        "name": "Baxter International",
+        "current_price": 25.89,
+        "pivot_price": 27.58,
+        "stop_loss_price": 25.51,
+        "rs_rating": 87.2,
+        "volume_ratio": 0.53,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "WAT",
         "name": "Waters Corporation",
-        "current_price": 483.5,
+        "current_price": 485.47,
         "pivot_price": 492.17,
         "stop_loss_price": 455.26,
-        "rs_rating": 87.2,
-        "volume_ratio": 0.11,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "ABNB",
-        "name": "Airbnb",
-        "current_price": 181.07,
-        "pivot_price": 197.87,
-        "stop_loss_price": 183.03,
         "rs_rating": 87.0,
-        "volume_ratio": 0.17,
-        "grade": "STAGE2_LEADER"
-      },
-      {
-        "symbol": "CHTR",
-        "name": "Charter Comm",
-        "current_price": 184.76,
-        "pivot_price": 186.62,
-        "stop_loss_price": 172.62,
-        "rs_rating": 86.8,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
+        "volume_ratio": 0.31,
+        "grade": "PIVOT_READY"
       },
       {
         "symbol": "TMO",
         "name": "Thermo Fisher",
-        "current_price": 726.03,
+        "current_price": 729.65,
         "pivot_price": 729.68,
         "stop_loss_price": 674.95,
-        "rs_rating": 86.6,
-        "volume_ratio": 0.16,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "SNOW",
-        "name": "Snowflake",
-        "current_price": 303.3,
-        "pivot_price": 310.24,
-        "stop_loss_price": 286.97,
-        "rs_rating": 86.4,
-        "volume_ratio": 0.25,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "TXN",
-        "name": "Texas Instruments",
-        "current_price": 292.26,
-        "pivot_price": 316.97,
-        "stop_loss_price": 293.2,
-        "rs_rating": 86.2,
-        "volume_ratio": 0.11,
-        "grade": "STAGE2_LEADER"
-      },
-      {
-        "symbol": "SWK",
-        "name": "Stanley Black & Decker",
-        "current_price": 101.58,
-        "pivot_price": 119.4,
-        "stop_loss_price": 110.45,
-        "rs_rating": 86.1,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "VEEV",
-        "name": "Veeva Systems",
-        "current_price": 276.69,
-        "pivot_price": 311.38,
-        "stop_loss_price": 288.03,
-        "rs_rating": 85.9,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MA",
-        "name": "Mastercard",
-        "current_price": 683.26,
-        "pivot_price": 686.0,
-        "stop_loss_price": 634.55,
-        "rs_rating": 85.7,
-        "volume_ratio": 0.25,
+        "rs_rating": 86.8,
+        "volume_ratio": 0.46,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "IQV",
         "name": "IQVIA",
-        "current_price": 274.78,
+        "current_price": 276.31,
         "pivot_price": 281.24,
         "stop_loss_price": 260.15,
-        "rs_rating": 85.5,
-        "volume_ratio": 0.21,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "HAS",
-        "name": "Hasbro",
-        "current_price": 107.11,
-        "pivot_price": 123.88,
-        "stop_loss_price": 114.59,
-        "rs_rating": 85.3,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "VLTO",
-        "name": "Veralto",
-        "current_price": 117.56,
-        "pivot_price": 122.0,
-        "stop_loss_price": 112.85,
-        "rs_rating": 85.1,
-        "volume_ratio": 0.11,
+        "rs_rating": 86.6,
+        "volume_ratio": 0.56,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "FDS",
         "name": "FactSet",
-        "current_price": 306.6,
+        "current_price": 309.96,
         "pivot_price": 341.91,
         "stop_loss_price": 316.27,
-        "rs_rating": 84.9,
-        "volume_ratio": 0.28,
+        "rs_rating": 86.4,
+        "volume_ratio": 0.75,
         "grade": "WATCH"
       },
       {
-        "symbol": "CTAS",
-        "name": "Cintas",
-        "current_price": 230.14,
-        "pivot_price": 230.49,
-        "stop_loss_price": 213.2,
-        "rs_rating": 84.8,
-        "volume_ratio": 0.15,
+        "symbol": "SNOW",
+        "name": "Snowflake",
+        "current_price": 303.62,
+        "pivot_price": 310.24,
+        "stop_loss_price": 286.97,
+        "rs_rating": 86.2,
+        "volume_ratio": 0.48,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "VEEV",
+        "name": "Veeva Systems",
+        "current_price": 277.2,
+        "pivot_price": 311.38,
+        "stop_loss_price": 288.03,
+        "rs_rating": 86.1,
+        "volume_ratio": 0.42,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TXN",
+        "name": "Texas Instruments",
+        "current_price": 292.01,
+        "pivot_price": 316.97,
+        "stop_loss_price": 293.2,
+        "rs_rating": 85.9,
+        "volume_ratio": 0.33,
+        "grade": "STAGE2_LEADER"
+      },
+      {
+        "symbol": "SWK",
+        "name": "Stanley Black & Decker",
+        "current_price": 101.56,
+        "pivot_price": 119.4,
+        "stop_loss_price": 110.45,
+        "rs_rating": 85.7,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MA",
+        "name": "Mastercard",
+        "current_price": 683.18,
+        "pivot_price": 686.0,
+        "stop_loss_price": 634.55,
+        "rs_rating": 85.5,
+        "volume_ratio": 0.79,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "ROP",
         "name": "Roper Tech",
-        "current_price": 454.13,
+        "current_price": 458.84,
         "pivot_price": 505.0,
         "stop_loss_price": 467.12,
-        "rs_rating": 84.6,
-        "volume_ratio": 0.11,
+        "rs_rating": 85.3,
+        "volume_ratio": 0.43,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CTAS",
+        "name": "Cintas",
+        "current_price": 231.82,
+        "pivot_price": 230.49,
+        "stop_loss_price": 213.2,
+        "rs_rating": 85.1,
+        "volume_ratio": 0.5,
+        "grade": "PRICE_BREAKOUT"
+      },
+      {
+        "symbol": "VLTO",
+        "name": "Veralto",
+        "current_price": 117.92,
+        "pivot_price": 122.0,
+        "stop_loss_price": 112.85,
+        "rs_rating": 84.9,
+        "volume_ratio": 0.53,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "CHTR",
+        "name": "Charter Comm",
+        "current_price": 182.95,
+        "pivot_price": 186.62,
+        "stop_loss_price": 172.62,
+        "rs_rating": 84.8,
+        "volume_ratio": 0.48,
         "grade": "WATCH"
       },
       {
         "symbol": "MRSH",
         "name": "Marsh McLennan",
-        "current_price": 214.96,
+        "current_price": 215.53,
         "pivot_price": 219.9,
         "stop_loss_price": 203.41,
-        "rs_rating": 84.4,
-        "volume_ratio": 0.12,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "CME",
-        "name": "CME Group",
-        "current_price": 323.7,
-        "pivot_price": 323.58,
-        "stop_loss_price": 299.31,
-        "rs_rating": 84.2,
-        "volume_ratio": 0.26,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CCI",
-        "name": "Crown Castle",
-        "current_price": 91.09,
-        "pivot_price": 92.03,
-        "stop_loss_price": 85.13,
-        "rs_rating": 84.0,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BE",
-        "name": "Bloom Energy",
-        "current_price": 211.06,
-        "pivot_price": 234.15,
-        "stop_loss_price": 216.59,
-        "rs_rating": 83.8,
-        "volume_ratio": 0.26,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "EXPD",
-        "name": "Expeditors International",
-        "current_price": 204.29,
-        "pivot_price": 209.38,
-        "stop_loss_price": 193.68,
-        "rs_rating": 83.7,
-        "volume_ratio": 0.1,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "AJG",
-        "name": "Arthur J. Gallagher & Co.",
-        "current_price": 287.61,
-        "pivot_price": 297.22,
-        "stop_loss_price": 274.93,
-        "rs_rating": 83.5,
-        "volume_ratio": 0.12,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "COP",
-        "name": "ConocoPhillips",
-        "current_price": 139.39,
-        "pivot_price": 143.55,
-        "stop_loss_price": 132.78,
-        "rs_rating": 83.3,
-        "volume_ratio": 0.31,
+        "rs_rating": 84.6,
+        "volume_ratio": 0.43,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "SPOT",
         "name": "Spotify",
-        "current_price": 620.23,
+        "current_price": 624.92,
         "pivot_price": 657.49,
         "stop_loss_price": 608.18,
-        "rs_rating": 83.1,
-        "volume_ratio": 0.23,
+        "rs_rating": 84.4,
+        "volume_ratio": 0.53,
         "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "HAS",
+        "name": "Hasbro",
+        "current_price": 106.37,
+        "pivot_price": 123.88,
+        "stop_loss_price": 114.59,
+        "rs_rating": 84.2,
+        "volume_ratio": 0.52,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CME",
+        "name": "CME Group",
+        "current_price": 323.66,
+        "pivot_price": 323.58,
+        "stop_loss_price": 299.31,
+        "rs_rating": 84.0,
+        "volume_ratio": 0.61,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "AJG",
+        "name": "Arthur J. Gallagher & Co.",
+        "current_price": 288.36,
+        "pivot_price": 297.22,
+        "stop_loss_price": 274.93,
+        "rs_rating": 83.8,
+        "volume_ratio": 0.37,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "EXPD",
+        "name": "Expeditors International",
+        "current_price": 204.52,
+        "pivot_price": 209.38,
+        "stop_loss_price": 193.68,
+        "rs_rating": 83.7,
+        "volume_ratio": 0.42,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "CCI",
+        "name": "Crown Castle",
+        "current_price": 90.98,
+        "pivot_price": 92.03,
+        "stop_loss_price": 85.13,
+        "rs_rating": 83.5,
+        "volume_ratio": 0.41,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "COP",
+        "name": "ConocoPhillips",
+        "current_price": 139.56,
+        "pivot_price": 143.55,
+        "stop_loss_price": 132.78,
+        "rs_rating": 83.3,
+        "volume_ratio": 0.69,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "APA",
+        "name": "APA Corporation",
+        "current_price": 43.11,
+        "pivot_price": 48.88,
+        "stop_loss_price": 45.21,
+        "rs_rating": 83.1,
+        "volume_ratio": 0.62,
+        "grade": "WATCH"
       },
       {
         "symbol": "WELL",
         "name": "Welltower",
-        "current_price": 263.7,
+        "current_price": 263.08,
         "pivot_price": 267.67,
         "stop_loss_price": 247.59,
         "rs_rating": 82.9,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.66,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "APP",
         "name": "AppLovin",
-        "current_price": 494.55,
+        "current_price": 493.94,
         "pivot_price": 509.68,
         "stop_loss_price": 471.45,
         "rs_rating": 82.7,
-        "volume_ratio": 0.25,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "APA",
-        "name": "APA Corporation",
-        "current_price": 42.98,
-        "pivot_price": 48.88,
-        "stop_loss_price": 45.21,
-        "rs_rating": 82.5,
-        "volume_ratio": 0.3,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "LLY",
-        "name": "Eli Lilly",
-        "current_price": 1348.51,
-        "pivot_price": 1475.25,
-        "stop_loss_price": 1364.61,
-        "rs_rating": 82.4,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "AIZ",
-        "name": "Assurant",
-        "current_price": 305.77,
-        "pivot_price": 329.0,
-        "stop_loss_price": 304.32,
-        "rs_rating": 82.2,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
         "symbol": "URI",
         "name": "United Rentals",
-        "current_price": 1127.53,
+        "current_price": 1131.71,
         "pivot_price": 1171.78,
         "stop_loss_price": 1083.9,
-        "rs_rating": 82.0,
-        "volume_ratio": 0.1,
+        "rs_rating": 82.5,
+        "volume_ratio": 0.45,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "LLY",
+        "name": "Eli Lilly",
+        "current_price": 1350.39,
+        "pivot_price": 1475.25,
+        "stop_loss_price": 1364.61,
+        "rs_rating": 82.4,
+        "volume_ratio": 0.4,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "AIZ",
+        "name": "Assurant",
+        "current_price": 306.09,
+        "pivot_price": 329.0,
+        "stop_loss_price": 304.32,
+        "rs_rating": 82.2,
+        "volume_ratio": 0.59,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "ICE",
         "name": "Intercontinental Exchange",
-        "current_price": 181.93,
+        "current_price": 182.3,
         "pivot_price": 184.4,
         "stop_loss_price": 170.57,
-        "rs_rating": 81.8,
-        "volume_ratio": 0.17,
+        "rs_rating": 82.0,
+        "volume_ratio": 0.45,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "WTW",
         "name": "Willis Towers Watson",
-        "current_price": 356.81,
+        "current_price": 357.67,
         "pivot_price": 361.84,
         "stop_loss_price": 334.7,
+        "rs_rating": 81.8,
+        "volume_ratio": 0.45,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "OMC",
+        "name": "Omnicom Group",
+        "current_price": 91.1,
+        "pivot_price": 95.7,
+        "stop_loss_price": 88.52,
         "rs_rating": 81.6,
-        "volume_ratio": 0.14,
+        "volume_ratio": 0.6,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "ABBV",
         "name": "AbbVie",
-        "current_price": 294.78,
+        "current_price": 295.04,
         "pivot_price": 302.98,
         "stop_loss_price": 280.26,
         "rs_rating": 81.4,
-        "volume_ratio": 0.14,
+        "volume_ratio": 0.42,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "SJM",
-        "name": "J.M. Smucker Company (The)",
-        "current_price": 130.77,
-        "pivot_price": 138.68,
-        "stop_loss_price": 128.28,
+        "symbol": "BE",
+        "name": "Bloom Energy",
+        "current_price": 208.51,
+        "pivot_price": 234.15,
+        "stop_loss_price": 216.59,
         "rs_rating": 81.2,
-        "volume_ratio": 0.21,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "GILD",
-        "name": "Gilead Sciences",
-        "current_price": 166.08,
-        "pivot_price": 178.76,
-        "stop_loss_price": 165.35,
-        "rs_rating": 81.1,
-        "volume_ratio": 0.18,
-        "grade": "STAGE2_LEADER"
-      },
-      {
-        "symbol": "OMC",
-        "name": "Omnicom Group",
-        "current_price": 90.25,
-        "pivot_price": 95.7,
-        "stop_loss_price": 88.52,
-        "rs_rating": 80.9,
-        "volume_ratio": 0.15,
-        "grade": "PIVOT_READY"
+        "volume_ratio": 0.45,
+        "grade": "WATCH"
       },
       {
         "symbol": "TYL",
         "name": "Tyler Technologies",
-        "current_price": 412.19,
+        "current_price": 415.19,
         "pivot_price": 437.36,
         "stop_loss_price": 404.56,
-        "rs_rating": 80.7,
-        "volume_ratio": 0.08,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "UPS",
-        "name": "United Parcel Service",
-        "current_price": 115.82,
-        "pivot_price": 121.3,
-        "stop_loss_price": 112.2,
-        "rs_rating": 80.5,
-        "volume_ratio": 0.22,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "CCEP",
-        "name": "Coca-Cola Europacific",
-        "current_price": 116.67,
-        "pivot_price": 123.02,
-        "stop_loss_price": 113.79,
-        "rs_rating": 80.3,
-        "volume_ratio": 0.11,
+        "rs_rating": 81.1,
+        "volume_ratio": 0.35,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "ALLE",
         "name": "Allegion",
-        "current_price": 182.42,
+        "current_price": 183.6,
         "pivot_price": 194.92,
         "stop_loss_price": 180.3,
-        "rs_rating": 80.1,
-        "volume_ratio": 0.31,
+        "rs_rating": 80.9,
+        "volume_ratio": 0.71,
         "grade": "WATCH"
+      },
+      {
+        "symbol": "GILD",
+        "name": "Gilead Sciences",
+        "current_price": 165.89,
+        "pivot_price": 178.76,
+        "stop_loss_price": 165.35,
+        "rs_rating": 80.7,
+        "volume_ratio": 0.49,
+        "grade": "STAGE2_LEADER"
       },
       {
         "symbol": "GWW",
         "name": "W. W. Grainger",
-        "current_price": 1425.84,
+        "current_price": 1433.09,
         "pivot_price": 1515.34,
         "stop_loss_price": 1401.69,
+        "rs_rating": 80.5,
+        "volume_ratio": 0.66,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "SJM",
+        "name": "J.M. Smucker Company (The)",
+        "current_price": 130.27,
+        "pivot_price": 138.68,
+        "stop_loss_price": 128.28,
+        "rs_rating": 80.3,
+        "volume_ratio": 0.63,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "CCEP",
+        "name": "Coca-Cola Europacific",
+        "current_price": 116.91,
+        "pivot_price": 123.02,
+        "stop_loss_price": 113.79,
+        "rs_rating": 80.1,
+        "volume_ratio": 0.36,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "UPS",
+        "name": "United Parcel Service",
+        "current_price": 115.86,
+        "pivot_price": 121.3,
+        "stop_loss_price": 112.2,
         "rs_rating": 80.0,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.52,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "LMT",
         "name": "Lockheed Martin",
-        "current_price": 626.19,
+        "current_price": 627.32,
         "pivot_price": 634.54,
         "stop_loss_price": 586.95,
         "rs_rating": 79.8,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
         "symbol": "EW",
         "name": "Edwards Lifesciences",
-        "current_price": 105.38,
+        "current_price": 105.3,
         "pivot_price": 108.94,
         "stop_loss_price": 100.77,
         "rs_rating": 79.6,
-        "volume_ratio": 0.13,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "AMT",
-        "name": "American Tower",
-        "current_price": 201.51,
-        "pivot_price": 205.38,
-        "stop_loss_price": 189.98,
-        "rs_rating": 79.4,
-        "volume_ratio": 0.21,
+        "volume_ratio": 0.35,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "MPWR",
         "name": "Monolithic Power",
-        "current_price": 1422.8,
+        "current_price": 1426.06,
         "pivot_price": 1545.93,
         "stop_loss_price": 1429.99,
+        "rs_rating": 79.4,
+        "volume_ratio": 0.4,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "EXR",
+        "name": "Extra Space Storage",
+        "current_price": 158.98,
+        "pivot_price": 162.03,
+        "stop_loss_price": 149.88,
         "rs_rating": 79.2,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
+        "volume_ratio": 0.72,
+        "grade": "PIVOT_READY"
       },
       {
-        "symbol": "CASY",
-        "name": "Casey's",
-        "current_price": 779.97,
-        "pivot_price": 797.55,
-        "stop_loss_price": 737.73,
+        "symbol": "FOXA",
+        "name": "Fox Corporation (Class A)",
+        "current_price": 74.25,
+        "pivot_price": 74.41,
+        "stop_loss_price": 68.83,
         "rs_rating": 79.0,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ALL",
-        "name": "Allstate",
-        "current_price": 264.35,
-        "pivot_price": 276.9,
-        "stop_loss_price": 256.13,
-        "rs_rating": 78.8,
-        "volume_ratio": 0.14,
+        "volume_ratio": 0.44,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "PG",
         "name": "Procter & Gamble",
-        "current_price": 174.83,
+        "current_price": 175.31,
         "pivot_price": 178.24,
         "stop_loss_price": 164.87,
+        "rs_rating": 78.8,
+        "volume_ratio": 0.35,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "ALL",
+        "name": "Allstate",
+        "current_price": 264.74,
+        "pivot_price": 276.9,
+        "stop_loss_price": 256.13,
         "rs_rating": 78.7,
-        "volume_ratio": 0.15,
+        "volume_ratio": 0.43,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "EXR",
-        "name": "Extra Space Storage",
-        "current_price": 158.26,
-        "pivot_price": 162.03,
-        "stop_loss_price": 149.88,
+        "symbol": "AMT",
+        "name": "American Tower",
+        "current_price": 200.89,
+        "pivot_price": 205.38,
+        "stop_loss_price": 189.98,
         "rs_rating": 78.5,
-        "volume_ratio": 0.26,
+        "volume_ratio": 0.56,
         "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "MTD",
-        "name": "Mettler Toledo",
-        "current_price": 1684.14,
-        "pivot_price": 1806.58,
-        "stop_loss_price": 1671.09,
-        "rs_rating": 78.3,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "GNRC",
-        "name": "Generac",
-        "current_price": 238.37,
-        "pivot_price": 244.25,
-        "stop_loss_price": 225.93,
-        "rs_rating": 78.1,
-        "volume_ratio": 0.34,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MO",
-        "name": "Altria",
-        "current_price": 77.45,
-        "pivot_price": 79.16,
-        "stop_loss_price": 73.22,
-        "rs_rating": 77.9,
-        "volume_ratio": 0.21,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "ZBRA",
-        "name": "Zebra Technologies",
-        "current_price": 331.45,
-        "pivot_price": 338.4,
-        "stop_loss_price": 313.02,
-        "rs_rating": 77.7,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FOXA",
-        "name": "Fox Corporation (Class A)",
-        "current_price": 73.64,
-        "pivot_price": 74.41,
-        "stop_loss_price": 68.83,
-        "rs_rating": 77.6,
-        "volume_ratio": 0.16,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "KO",
-        "name": "Coca-Cola Company (The)",
-        "current_price": 94.65,
-        "pivot_price": 100.0,
-        "stop_loss_price": 92.5,
-        "rs_rating": 77.4,
-        "volume_ratio": 0.22,
-        "grade": "WATCH"
       },
       {
         "symbol": "BR",
         "name": "Broadridge Financial Solutions",
-        "current_price": 196.75,
+        "current_price": 198.06,
         "pivot_price": 199.9,
         "stop_loss_price": 184.91,
-        "rs_rating": 77.2,
-        "volume_ratio": 0.14,
+        "rs_rating": 78.3,
+        "volume_ratio": 0.43,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "WST",
-        "name": "West Pharmaceutical Services",
-        "current_price": 379.88,
-        "pivot_price": 420.66,
-        "stop_loss_price": 389.11,
-        "rs_rating": 77.0,
-        "volume_ratio": 0.1,
-        "grade": "WATCH"
+        "symbol": "MO",
+        "name": "Altria",
+        "current_price": 77.78,
+        "pivot_price": 79.16,
+        "stop_loss_price": 73.22,
+        "rs_rating": 78.1,
+        "volume_ratio": 0.61,
+        "grade": "PIVOT_READY"
       },
       {
-        "symbol": "TRV",
-        "name": "Travelers Companies (The)",
-        "current_price": 388.1,
-        "pivot_price": 414.01,
-        "stop_loss_price": 382.96,
-        "rs_rating": 76.8,
-        "volume_ratio": 0.13,
+        "symbol": "GNRC",
+        "name": "Generac",
+        "current_price": 239.06,
+        "pivot_price": 244.25,
+        "stop_loss_price": 225.93,
+        "rs_rating": 77.9,
+        "volume_ratio": 0.62,
         "grade": "WATCH"
       },
       {
         "symbol": "FOX",
         "name": "Fox Corporation (Class B)",
-        "current_price": 65.67,
+        "current_price": 66.26,
         "pivot_price": 66.4,
         "stop_loss_price": 61.42,
-        "rs_rating": 76.6,
-        "volume_ratio": 0.17,
+        "rs_rating": 77.7,
+        "volume_ratio": 0.61,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "MMM",
-        "name": "3M",
-        "current_price": 190.04,
-        "pivot_price": 194.5,
-        "stop_loss_price": 179.91,
-        "rs_rating": 76.4,
-        "volume_ratio": 0.21,
-        "grade": "PIVOT_READY"
+        "symbol": "MTD",
+        "name": "Mettler Toledo",
+        "current_price": 1687.43,
+        "pivot_price": 1806.58,
+        "stop_loss_price": 1671.09,
+        "rs_rating": 77.6,
+        "volume_ratio": 0.44,
+        "grade": "WATCH"
       },
       {
-        "symbol": "CVNA",
-        "name": "Carvana",
-        "current_price": 79.41,
-        "pivot_price": 82.1,
-        "stop_loss_price": 75.94,
-        "rs_rating": 76.3,
-        "volume_ratio": 0.19,
-        "grade": "PIVOT_READY"
+        "symbol": "CASY",
+        "name": "Casey's",
+        "current_price": 777.71,
+        "pivot_price": 797.55,
+        "stop_loss_price": 737.73,
+        "rs_rating": 77.4,
+        "volume_ratio": 0.53,
+        "grade": "WATCH"
       },
       {
-        "symbol": "CVX",
-        "name": "Chevron",
-        "current_price": 214.99,
-        "pivot_price": 218.22,
-        "stop_loss_price": 201.85,
-        "rs_rating": 76.1,
-        "volume_ratio": 0.26,
-        "grade": "PIVOT_READY"
+        "symbol": "ZBRA",
+        "name": "Zebra Technologies",
+        "current_price": 332.21,
+        "pivot_price": 338.4,
+        "stop_loss_price": 313.02,
+        "rs_rating": 77.2,
+        "volume_ratio": 0.4,
+        "grade": "WATCH"
       },
       {
         "symbol": "HST",
         "name": "Host Hotels & Resorts",
-        "current_price": 24.19,
+        "current_price": 24.45,
         "pivot_price": 26.21,
         "stop_loss_price": 24.24,
-        "rs_rating": 75.9,
-        "volume_ratio": 0.16,
+        "rs_rating": 77.0,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
-        "symbol": "VZ",
-        "name": "Verizon",
-        "current_price": 51.51,
-        "pivot_price": 51.68,
-        "stop_loss_price": 47.8,
-        "rs_rating": 75.7,
-        "volume_ratio": 0.18,
+        "symbol": "KO",
+        "name": "Coca-Cola Company (The)",
+        "current_price": 94.7,
+        "pivot_price": 100.0,
+        "stop_loss_price": 92.5,
+        "rs_rating": 76.8,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TRV",
+        "name": "Travelers Companies (The)",
+        "current_price": 388.22,
+        "pivot_price": 414.01,
+        "stop_loss_price": 382.96,
+        "rs_rating": 76.6,
+        "volume_ratio": 0.35,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MMM",
+        "name": "3M",
+        "current_price": 190.66,
+        "pivot_price": 194.5,
+        "stop_loss_price": 179.91,
+        "rs_rating": 76.4,
+        "volume_ratio": 0.56,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "WST",
+        "name": "West Pharmaceutical Services",
+        "current_price": 379.02,
+        "pivot_price": 420.66,
+        "stop_loss_price": 389.11,
+        "rs_rating": 76.3,
+        "volume_ratio": 0.39,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CVNA",
+        "name": "Carvana",
+        "current_price": 79.76,
+        "pivot_price": 82.1,
+        "stop_loss_price": 75.94,
+        "rs_rating": 76.1,
+        "volume_ratio": 0.41,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "MSCI",
         "name": "MSCI",
-        "current_price": 651.82,
+        "current_price": 653.53,
         "pivot_price": 671.46,
         "stop_loss_price": 621.1,
-        "rs_rating": 75.5,
-        "volume_ratio": 0.13,
+        "rs_rating": 75.9,
+        "volume_ratio": 0.4,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "CVX",
+        "name": "Chevron",
+        "current_price": 215.13,
+        "pivot_price": 218.22,
+        "stop_loss_price": 201.85,
+        "rs_rating": 75.7,
+        "volume_ratio": 0.57,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "LYV",
         "name": "Live Nation",
-        "current_price": 194.0,
+        "current_price": 194.38,
         "pivot_price": 198.03,
         "stop_loss_price": 183.18,
-        "rs_rating": 75.3,
-        "volume_ratio": 0.21,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "NXPI",
-        "name": "NXP Semi",
-        "current_price": 270.01,
-        "pivot_price": 286.0,
-        "stop_loss_price": 264.55,
-        "rs_rating": 75.1,
-        "volume_ratio": 0.16,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "COR",
-        "name": "Cencora",
-        "current_price": 365.97,
-        "pivot_price": 367.04,
-        "stop_loss_price": 339.51,
-        "rs_rating": 75.0,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BRK-B",
-        "name": "Berkshire Hathaway",
-        "current_price": 589.44,
-        "pivot_price": 596.92,
-        "stop_loss_price": 552.15,
-        "rs_rating": 74.8,
-        "volume_ratio": 0.17,
+        "rs_rating": 75.5,
+        "volume_ratio": 0.62,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "EL",
         "name": "Estée Lauder Companies (The)",
-        "current_price": 101.69,
+        "current_price": 102.36,
         "pivot_price": 118.58,
         "stop_loss_price": 109.69,
-        "rs_rating": 74.6,
-        "volume_ratio": 0.17,
+        "rs_rating": 75.3,
+        "volume_ratio": 0.49,
         "grade": "WATCH"
       },
       {
-        "symbol": "AAPL",
-        "name": "Apple",
-        "current_price": 342.96,
-        "pivot_price": 360.83,
-        "stop_loss_price": 333.77,
-        "rs_rating": 74.4,
-        "volume_ratio": 0.21,
+        "symbol": "COR",
+        "name": "Cencora",
+        "current_price": 366.76,
+        "pivot_price": 367.04,
+        "stop_loss_price": 339.51,
+        "rs_rating": 75.1,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
-        "symbol": "DD",
-        "name": "DuPont",
-        "current_price": 152.96,
-        "pivot_price": 162.6,
-        "stop_loss_price": 150.41,
-        "rs_rating": 74.2,
-        "volume_ratio": 0.17,
+        "symbol": "BRK-B",
+        "name": "Berkshire Hathaway",
+        "current_price": 590.88,
+        "pivot_price": 596.92,
+        "stop_loss_price": 552.15,
+        "rs_rating": 75.0,
+        "volume_ratio": 0.42,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "MAR",
         "name": "Marriott Intl",
-        "current_price": 405.48,
+        "current_price": 408.67,
         "pivot_price": 435.5,
         "stop_loss_price": 402.84,
-        "rs_rating": 74.0,
-        "volume_ratio": 0.14,
+        "rs_rating": 74.8,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
-        "symbol": "SBUX",
-        "name": "Starbucks",
-        "current_price": 108.0,
-        "pivot_price": 112.12,
-        "stop_loss_price": 103.71,
-        "rs_rating": 73.9,
-        "volume_ratio": 0.21,
+        "symbol": "VZ",
+        "name": "Verizon",
+        "current_price": 51.45,
+        "pivot_price": 51.68,
+        "stop_loss_price": 47.8,
+        "rs_rating": 74.6,
+        "volume_ratio": 0.47,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "VRSK",
         "name": "Verisk Analytics",
-        "current_price": 213.78,
+        "current_price": 214.82,
         "pivot_price": 216.36,
         "stop_loss_price": 200.13,
-        "rs_rating": 73.7,
-        "volume_ratio": 0.12,
+        "rs_rating": 74.4,
+        "volume_ratio": 0.39,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "RSG",
-        "name": "Republic Services",
-        "current_price": 251.48,
-        "pivot_price": 256.79,
-        "stop_loss_price": 237.53,
-        "rs_rating": 73.5,
-        "volume_ratio": 0.19,
+        "symbol": "NXPI",
+        "name": "NXP Semi",
+        "current_price": 269.14,
+        "pivot_price": 286.0,
+        "stop_loss_price": 264.55,
+        "rs_rating": 74.2,
+        "volume_ratio": 0.39,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "HCA",
-        "name": "HCA Healthcare",
-        "current_price": 514.29,
-        "pivot_price": 518.98,
-        "stop_loss_price": 480.06,
-        "rs_rating": 73.3,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ZBH",
-        "name": "Zimmer Biomet",
-        "current_price": 105.08,
-        "pivot_price": 111.2,
-        "stop_loss_price": 102.86,
-        "rs_rating": 73.1,
-        "volume_ratio": 0.12,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "PSA",
-        "name": "Public Storage",
-        "current_price": 324.63,
-        "pivot_price": 340.46,
-        "stop_loss_price": 314.93,
-        "rs_rating": 72.9,
-        "volume_ratio": 0.13,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "CHD",
-        "name": "Church & Dwight",
-        "current_price": 108.8,
-        "pivot_price": 115.5,
-        "stop_loss_price": 106.84,
-        "rs_rating": 72.7,
-        "volume_ratio": 0.26,
+        "symbol": "AAPL",
+        "name": "Apple",
+        "current_price": 343.4,
+        "pivot_price": 360.83,
+        "stop_loss_price": 333.77,
+        "rs_rating": 74.0,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
         "symbol": "DG",
         "name": "Dollar General",
-        "current_price": 142.93,
+        "current_price": 143.97,
         "pivot_price": 145.08,
         "stop_loss_price": 134.2,
-        "rs_rating": 72.6,
-        "volume_ratio": 0.54,
+        "rs_rating": 73.9,
+        "volume_ratio": 1.04,
         "grade": "WATCH"
       },
       {
-        "symbol": "AMZN",
-        "name": "Amazon",
-        "current_price": 272.58,
-        "pivot_price": 275.6,
-        "stop_loss_price": 254.93,
-        "rs_rating": 72.4,
-        "volume_ratio": 0.21,
+        "symbol": "DD",
+        "name": "DuPont",
+        "current_price": 153.12,
+        "pivot_price": 162.6,
+        "stop_loss_price": 150.41,
+        "rs_rating": 73.7,
+        "volume_ratio": 0.42,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "RSG",
+        "name": "Republic Services",
+        "current_price": 251.84,
+        "pivot_price": 256.79,
+        "stop_loss_price": 237.53,
+        "rs_rating": 73.5,
+        "volume_ratio": 1.22,
         "grade": "PIVOT_READY"
       },
       {
         "symbol": "AWK",
         "name": "American Water Works",
-        "current_price": 153.03,
+        "current_price": 153.97,
         "pivot_price": 160.49,
         "stop_loss_price": 148.45,
-        "rs_rating": 72.2,
-        "volume_ratio": 0.23,
+        "rs_rating": 73.3,
+        "volume_ratio": 0.62,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "DPZ",
-        "name": "Domino's",
-        "current_price": 382.11,
-        "pivot_price": 383.97,
-        "stop_loss_price": 355.17,
-        "rs_rating": 72.0,
-        "volume_ratio": 0.3,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "EG",
-        "name": "Everest Group",
-        "current_price": 406.36,
-        "pivot_price": 435.67,
-        "stop_loss_price": 402.99,
-        "rs_rating": 71.8,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "EOG",
-        "name": "EOG Resources",
-        "current_price": 150.32,
-        "pivot_price": 158.4,
-        "stop_loss_price": 146.52,
-        "rs_rating": 71.6,
-        "volume_ratio": 0.23,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "TSN",
-        "name": "Tyson Foods",
-        "current_price": 64.37,
-        "pivot_price": 65.21,
-        "stop_loss_price": 60.32,
-        "rs_rating": 71.4,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "COST",
-        "name": "Costco",
-        "current_price": 1055.74,
-        "pivot_price": 1118.45,
-        "stop_loss_price": 1034.57,
-        "rs_rating": 71.3,
-        "volume_ratio": 0.18,
+        "symbol": "AMZN",
+        "name": "Amazon",
+        "current_price": 273.99,
+        "pivot_price": 275.6,
+        "stop_loss_price": 254.93,
+        "rs_rating": 73.1,
+        "volume_ratio": 0.4,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "GRMN",
-        "name": "Garmin",
-        "current_price": 284.51,
-        "pivot_price": 296.38,
-        "stop_loss_price": 274.15,
-        "rs_rating": 71.1,
-        "volume_ratio": 0.42,
+        "symbol": "ZBH",
+        "name": "Zimmer Biomet",
+        "current_price": 105.34,
+        "pivot_price": 111.2,
+        "stop_loss_price": 102.86,
+        "rs_rating": 72.9,
+        "volume_ratio": 0.51,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "GPN",
-        "name": "Global Payments",
-        "current_price": 88.85,
-        "pivot_price": 102.63,
-        "stop_loss_price": 94.93,
-        "rs_rating": 70.9,
-        "volume_ratio": 0.08,
+        "symbol": "SBUX",
+        "name": "Starbucks",
+        "current_price": 107.82,
+        "pivot_price": 112.12,
+        "stop_loss_price": 103.71,
+        "rs_rating": 72.7,
+        "volume_ratio": 0.56,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "PSA",
+        "name": "Public Storage",
+        "current_price": 325.34,
+        "pivot_price": 340.46,
+        "stop_loss_price": 314.93,
+        "rs_rating": 72.6,
+        "volume_ratio": 0.47,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "CHD",
+        "name": "Church & Dwight",
+        "current_price": 108.99,
+        "pivot_price": 115.5,
+        "stop_loss_price": 106.84,
+        "rs_rating": 72.4,
+        "volume_ratio": 0.6,
         "grade": "WATCH"
       },
       {
         "symbol": "CLX",
         "name": "Clorox",
-        "current_price": 103.35,
+        "current_price": 104.24,
         "pivot_price": 115.67,
         "stop_loss_price": 106.99,
+        "rs_rating": 72.2,
+        "volume_ratio": 0.71,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "GRMN",
+        "name": "Garmin",
+        "current_price": 285.73,
+        "pivot_price": 296.38,
+        "stop_loss_price": 274.15,
+        "rs_rating": 72.0,
+        "volume_ratio": 0.87,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "TSN",
+        "name": "Tyson Foods",
+        "current_price": 64.55,
+        "pivot_price": 65.21,
+        "stop_loss_price": 60.32,
+        "rs_rating": 71.8,
+        "volume_ratio": 0.56,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HCA",
+        "name": "HCA Healthcare",
+        "current_price": 512.33,
+        "pivot_price": 518.98,
+        "stop_loss_price": 480.06,
+        "rs_rating": 71.6,
+        "volume_ratio": 0.54,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "EG",
+        "name": "Everest Group",
+        "current_price": 406.83,
+        "pivot_price": 435.67,
+        "stop_loss_price": 402.99,
+        "rs_rating": 71.4,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DPZ",
+        "name": "Domino's",
+        "current_price": 382.02,
+        "pivot_price": 383.97,
+        "stop_loss_price": 355.17,
+        "rs_rating": 71.3,
+        "volume_ratio": 0.71,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "EOG",
+        "name": "EOG Resources",
+        "current_price": 150.44,
+        "pivot_price": 158.4,
+        "stop_loss_price": 146.52,
+        "rs_rating": 71.1,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "COST",
+        "name": "Costco",
+        "current_price": 1056.83,
+        "pivot_price": 1118.45,
+        "stop_loss_price": 1034.57,
+        "rs_rating": 70.9,
+        "volume_ratio": 0.48,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "GPN",
+        "name": "Global Payments",
+        "current_price": 89.14,
+        "pivot_price": 102.63,
+        "stop_loss_price": 94.93,
         "rs_rating": 70.7,
-        "volume_ratio": 0.34,
+        "volume_ratio": 0.29,
         "grade": "WATCH"
       },
       {
         "symbol": "CSX",
         "name": "CSX Corp",
-        "current_price": 49.88,
+        "current_price": 50.13,
         "pivot_price": 53.31,
         "stop_loss_price": 49.31,
         "rs_rating": 70.5,
-        "volume_ratio": 0.13,
+        "volume_ratio": 0.38,
         "grade": "WATCH"
       },
       {
         "symbol": "EMR",
         "name": "Emerson Electric",
-        "current_price": 164.22,
+        "current_price": 164.95,
         "pivot_price": 172.29,
         "stop_loss_price": 159.37,
         "rs_rating": 70.3,
-        "volume_ratio": 0.12,
+        "volume_ratio": 0.4,
         "grade": "PIVOT_READY"
       },
       {
-        "symbol": "AVGO",
-        "name": "Broadcom",
-        "current_price": 398.62,
-        "pivot_price": 404.65,
-        "stop_loss_price": 374.3,
+        "symbol": "TEAM",
+        "name": "Atlassian",
+        "current_price": 129.16,
+        "pivot_price": 165.32,
+        "stop_loss_price": 152.92,
         "rs_rating": 70.2,
-        "volume_ratio": 0.23,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "GM",
-        "name": "General Motors",
-        "current_price": 90.75,
-        "pivot_price": 92.35,
-        "stop_loss_price": 85.42,
-        "rs_rating": 70.0,
-        "volume_ratio": 0.14,
-        "grade": "PIVOT_READY"
-      },
-      {
-        "symbol": "DOC",
-        "name": "Healthpeak Properties",
-        "current_price": 20.82,
-        "pivot_price": 21.11,
-        "stop_loss_price": 19.53,
-        "rs_rating": 69.8,
-        "volume_ratio": 0.32,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "TKO",
-        "name": "TKO Group Holdings",
-        "current_price": 221.5,
-        "pivot_price": 227.64,
-        "stop_loss_price": 210.57,
-        "rs_rating": 69.6,
-        "volume_ratio": 0.22,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "IBM",
-        "name": "IBM",
-        "current_price": 283.48,
-        "pivot_price": 290.34,
-        "stop_loss_price": 268.56,
-        "rs_rating": 69.4,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.34,
         "grade": "WATCH"
       },
       {
         "symbol": "PAYX",
         "name": "Paychex",
-        "current_price": 113.59,
+        "current_price": 114.23,
         "pivot_price": 119.52,
         "stop_loss_price": 110.56,
-        "rs_rating": 69.2,
-        "volume_ratio": 0.18,
+        "rs_rating": 70.0,
+        "volume_ratio": 0.55,
+        "grade": "PIVOT_READY"
+      },
+      {
+        "symbol": "IBM",
+        "name": "IBM",
+        "current_price": 284.51,
+        "pivot_price": 290.34,
+        "stop_loss_price": 268.56,
+        "rs_rating": 69.8,
+        "volume_ratio": 0.41,
         "grade": "WATCH"
       },
       {
-        "symbol": "TEAM",
-        "name": "Atlassian",
-        "current_price": 127.78,
-        "pivot_price": 165.32,
-        "stop_loss_price": 152.92,
-        "rs_rating": 69.0,
-        "volume_ratio": 0.17,
+        "symbol": "TKO",
+        "name": "TKO Group Holdings",
+        "current_price": 222.17,
+        "pivot_price": 227.64,
+        "stop_loss_price": 210.57,
+        "rs_rating": 69.6,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
-        "symbol": "CMCSA",
-        "name": "Comcast",
-        "current_price": 27.57,
-        "pivot_price": 27.69,
-        "stop_loss_price": 25.61,
-        "rs_rating": 68.9,
-        "volume_ratio": 0.17,
+        "symbol": "AVGO",
+        "name": "Broadcom",
+        "current_price": 397.98,
+        "pivot_price": 404.65,
+        "stop_loss_price": 374.3,
+        "rs_rating": 69.4,
+        "volume_ratio": 0.43,
         "grade": "WATCH"
       },
       {
         "symbol": "FTV",
         "name": "Fortive",
-        "current_price": 64.74,
+        "current_price": 64.97,
         "pivot_price": 68.88,
         "stop_loss_price": 63.71,
-        "rs_rating": 68.7,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "OKE",
-        "name": "Oneok",
-        "current_price": 95.36,
-        "pivot_price": 95.84,
-        "stop_loss_price": 88.65,
-        "rs_rating": 68.5,
-        "volume_ratio": 0.22,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PWR",
-        "name": "Quanta Services",
-        "current_price": 668.38,
-        "pivot_price": 701.33,
-        "stop_loss_price": 648.73,
-        "rs_rating": 68.3,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SPGI",
-        "name": "S&P Global",
-        "current_price": 469.94,
-        "pivot_price": 481.19,
-        "stop_loss_price": 445.1,
-        "rs_rating": 68.1,
-        "volume_ratio": 0.25,
+        "rs_rating": 69.2,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
         "symbol": "BALL",
         "name": "Ball Corporation",
-        "current_price": 65.42,
+        "current_price": 65.77,
         "pivot_price": 67.93,
         "stop_loss_price": 62.84,
-        "rs_rating": 67.9,
-        "volume_ratio": 0.26,
+        "rs_rating": 69.0,
+        "volume_ratio": 0.67,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "GM",
+        "name": "General Motors",
+        "current_price": 90.62,
+        "pivot_price": 92.35,
+        "stop_loss_price": 85.42,
+        "rs_rating": 68.9,
+        "volume_ratio": 0.39,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PWR",
+        "name": "Quanta Services",
+        "current_price": 669.21,
+        "pivot_price": 701.33,
+        "stop_loss_price": 648.73,
+        "rs_rating": 68.7,
+        "volume_ratio": 0.31,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DOC",
+        "name": "Healthpeak Properties",
+        "current_price": 20.77,
+        "pivot_price": 21.11,
+        "stop_loss_price": 19.53,
+        "rs_rating": 68.5,
+        "volume_ratio": 0.99,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SPGI",
+        "name": "S&P Global",
+        "current_price": 471.05,
+        "pivot_price": 481.19,
+        "stop_loss_price": 445.1,
+        "rs_rating": 68.3,
+        "volume_ratio": 0.59,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "OKE",
+        "name": "Oneok",
+        "current_price": 95.4,
+        "pivot_price": 95.84,
+        "stop_loss_price": 88.65,
+        "rs_rating": 68.1,
+        "volume_ratio": 0.66,
         "grade": "WATCH"
       },
       {
         "symbol": "GEHC",
         "name": "GE HealthCare",
-        "current_price": 79.66,
+        "current_price": 79.96,
         "pivot_price": 85.32,
         "stop_loss_price": 78.92,
-        "rs_rating": 67.8,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "STX",
-        "name": "Seagate Technology",
-        "current_price": 605.59,
-        "pivot_price": 634.0,
-        "stop_loss_price": 586.45,
-        "rs_rating": 67.6,
-        "volume_ratio": 0.32,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "UNP",
-        "name": "Union Pacific Corporation",
-        "current_price": 292.57,
-        "pivot_price": 306.05,
-        "stop_loss_price": 283.1,
-        "rs_rating": 67.4,
-        "volume_ratio": 0.18,
+        "rs_rating": 67.9,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
         "symbol": "SPG",
         "name": "Simon Property Group",
-        "current_price": 223.81,
+        "current_price": 225.13,
         "pivot_price": 234.92,
         "stop_loss_price": 217.3,
-        "rs_rating": 67.2,
-        "volume_ratio": 0.14,
+        "rs_rating": 67.8,
+        "volume_ratio": 0.5,
         "grade": "WATCH"
       },
       {
-        "symbol": "DHR",
-        "name": "Danaher",
-        "current_price": 239.03,
-        "pivot_price": 240.13,
-        "stop_loss_price": 222.12,
-        "rs_rating": 67.0,
-        "volume_ratio": 0.14,
+        "symbol": "CMCSA",
+        "name": "Comcast",
+        "current_price": 27.51,
+        "pivot_price": 27.69,
+        "stop_loss_price": 25.61,
+        "rs_rating": 67.6,
+        "volume_ratio": 0.67,
         "grade": "WATCH"
       },
       {
         "symbol": "AKAM",
         "name": "Akamai Technologies",
-        "current_price": 121.13,
+        "current_price": 122.0,
         "pivot_price": 121.44,
         "stop_loss_price": 112.33,
-        "rs_rating": 66.8,
-        "volume_ratio": 0.26,
+        "rs_rating": 67.4,
+        "volume_ratio": 0.62,
         "grade": "WATCH"
       },
       {
-        "symbol": "KIM",
-        "name": "Kimco Realty",
-        "current_price": 25.08,
-        "pivot_price": 25.94,
-        "stop_loss_price": 23.99,
-        "rs_rating": 66.6,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MAS",
-        "name": "Masco",
-        "current_price": 76.56,
-        "pivot_price": 88.6,
-        "stop_loss_price": 81.95,
-        "rs_rating": 66.5,
-        "volume_ratio": 0.22,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "EQIX",
-        "name": "Equinix",
-        "current_price": 1072.13,
-        "pivot_price": 1078.0,
-        "stop_loss_price": 997.15,
-        "rs_rating": 66.3,
-        "volume_ratio": 0.15,
+        "symbol": "UNP",
+        "name": "Union Pacific Corporation",
+        "current_price": 293.47,
+        "pivot_price": 306.05,
+        "stop_loss_price": 283.1,
+        "rs_rating": 67.2,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       },
       {
         "symbol": "ULTA",
         "name": "Ulta Beauty",
-        "current_price": 603.7,
+        "current_price": 608.28,
         "pivot_price": 687.52,
         "stop_loss_price": 635.96,
-        "rs_rating": 66.1,
-        "volume_ratio": 0.26,
+        "rs_rating": 67.0,
+        "volume_ratio": 0.68,
         "grade": "WATCH"
       },
       {
-        "symbol": "SWKS",
-        "name": "Skyworks Solutions",
-        "current_price": 78.63,
-        "pivot_price": 93.24,
-        "stop_loss_price": 86.25,
-        "rs_rating": 65.9,
-        "volume_ratio": 0.1,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HLT",
-        "name": "Hilton Worldwide",
-        "current_price": 356.01,
-        "pivot_price": 379.83,
-        "stop_loss_price": 351.34,
-        "rs_rating": 65.7,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "STE",
-        "name": "Steris",
-        "current_price": 249.36,
-        "pivot_price": 266.68,
-        "stop_loss_price": 246.68,
-        "rs_rating": 65.5,
-        "volume_ratio": 0.12,
+        "symbol": "MAS",
+        "name": "Masco",
+        "current_price": 77.06,
+        "pivot_price": 88.6,
+        "stop_loss_price": 81.95,
+        "rs_rating": 66.8,
+        "volume_ratio": 0.6,
         "grade": "WATCH"
       },
       {
         "symbol": "STLD",
         "name": "Steel Dynamics",
-        "current_price": 227.63,
+        "current_price": 229.78,
         "pivot_price": 241.61,
         "stop_loss_price": 223.49,
-        "rs_rating": 65.3,
-        "volume_ratio": 0.23,
+        "rs_rating": 66.6,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
-        "symbol": "FDX",
-        "name": "FedEx",
-        "current_price": 314.86,
-        "pivot_price": 328.77,
-        "stop_loss_price": 304.11,
-        "rs_rating": 65.2,
-        "volume_ratio": 0.17,
+        "symbol": "DHR",
+        "name": "Danaher",
+        "current_price": 239.68,
+        "pivot_price": 240.13,
+        "stop_loss_price": 222.12,
+        "rs_rating": 66.5,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
-        "symbol": "META",
-        "name": "Meta Platforms",
-        "current_price": 722.23,
-        "pivot_price": 744.64,
-        "stop_loss_price": 688.79,
-        "rs_rating": 65.0,
-        "volume_ratio": 0.16,
+        "symbol": "KIM",
+        "name": "Kimco Realty",
+        "current_price": 25.18,
+        "pivot_price": 25.94,
+        "stop_loss_price": 23.99,
+        "rs_rating": 66.3,
+        "volume_ratio": 0.64,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HLT",
+        "name": "Hilton Worldwide",
+        "current_price": 358.21,
+        "pivot_price": 379.83,
+        "stop_loss_price": 351.34,
+        "rs_rating": 66.1,
+        "volume_ratio": 0.4,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "STX",
+        "name": "Seagate Technology",
+        "current_price": 602.76,
+        "pivot_price": 634.0,
+        "stop_loss_price": 586.45,
+        "rs_rating": 65.9,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "EQIX",
+        "name": "Equinix",
+        "current_price": 1072.01,
+        "pivot_price": 1078.0,
+        "stop_loss_price": 997.15,
+        "rs_rating": 65.7,
+        "volume_ratio": 0.35,
         "grade": "WATCH"
       },
       {
         "symbol": "KDP",
         "name": "Keurig Dr Pepper",
-        "current_price": 33.37,
+        "current_price": 33.5,
         "pivot_price": 38.29,
         "stop_loss_price": 35.42,
-        "rs_rating": 64.8,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BRO",
-        "name": "Brown & Brown",
-        "current_price": 74.04,
-        "pivot_price": 78.88,
-        "stop_loss_price": 72.96,
-        "rs_rating": 64.6,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MDLZ",
-        "name": "Mondelez",
-        "current_price": 64.35,
-        "pivot_price": 68.92,
-        "stop_loss_price": 63.75,
-        "rs_rating": 64.4,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FAST",
-        "name": "Fastenal",
-        "current_price": 52.24,
-        "pivot_price": 56.27,
-        "stop_loss_price": 52.05,
-        "rs_rating": 64.2,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BEN",
-        "name": "Franklin Resources",
-        "current_price": 31.31,
-        "pivot_price": 36.79,
-        "stop_loss_price": 34.03,
-        "rs_rating": 64.1,
-        "volume_ratio": 0.28,
+        "rs_rating": 65.5,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
         "symbol": "CCL",
         "name": "Carnival Corporation",
-        "current_price": 29.61,
+        "current_price": 29.85,
         "pivot_price": 31.77,
         "stop_loss_price": 29.39,
-        "rs_rating": 63.9,
+        "rs_rating": 65.3,
+        "volume_ratio": 0.71,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "STE",
+        "name": "Steris",
+        "current_price": 249.59,
+        "pivot_price": 266.68,
+        "stop_loss_price": 246.68,
+        "rs_rating": 65.2,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
       {
-        "symbol": "KMI",
-        "name": "Kinder Morgan",
-        "current_price": 33.92,
-        "pivot_price": 34.25,
-        "stop_loss_price": 31.68,
-        "rs_rating": 63.7,
-        "volume_ratio": 0.24,
+        "symbol": "SWKS",
+        "name": "Skyworks Solutions",
+        "current_price": 78.53,
+        "pivot_price": 93.24,
+        "stop_loss_price": 86.25,
+        "rs_rating": 65.0,
+        "volume_ratio": 0.32,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BRO",
+        "name": "Brown & Brown",
+        "current_price": 74.23,
+        "pivot_price": 78.88,
+        "stop_loss_price": 72.96,
+        "rs_rating": 64.8,
+        "volume_ratio": 0.52,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BEN",
+        "name": "Franklin Resources",
+        "current_price": 31.49,
+        "pivot_price": 36.79,
+        "stop_loss_price": 34.03,
+        "rs_rating": 64.6,
+        "volume_ratio": 0.62,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "FDX",
+        "name": "FedEx",
+        "current_price": 315.19,
+        "pivot_price": 328.77,
+        "stop_loss_price": 304.11,
+        "rs_rating": 64.4,
+        "volume_ratio": 0.75,
         "grade": "WATCH"
       },
       {
         "symbol": "NDSN",
         "name": "Nordson Corporation",
-        "current_price": 323.23,
+        "current_price": 325.11,
         "pivot_price": 339.7,
         "stop_loss_price": 314.22,
-        "rs_rating": 63.5,
-        "volume_ratio": 0.16,
+        "rs_rating": 64.2,
+        "volume_ratio": 0.6,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "KMI",
+        "name": "Kinder Morgan",
+        "current_price": 34.1,
+        "pivot_price": 34.25,
+        "stop_loss_price": 31.68,
+        "rs_rating": 64.1,
+        "volume_ratio": 0.53,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "META",
+        "name": "Meta Platforms",
+        "current_price": 722.07,
+        "pivot_price": 744.64,
+        "stop_loss_price": 688.79,
+        "rs_rating": 63.9,
+        "volume_ratio": 0.34,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "FAST",
+        "name": "Fastenal",
+        "current_price": 52.4,
+        "pivot_price": 56.27,
+        "stop_loss_price": 52.05,
+        "rs_rating": 63.7,
+        "volume_ratio": 0.6,
         "grade": "WATCH"
       },
       {
         "symbol": "ED",
         "name": "Consolidated Edison",
-        "current_price": 117.55,
+        "current_price": 117.88,
         "pivot_price": 122.64,
         "stop_loss_price": 113.44,
+        "rs_rating": 63.5,
+        "volume_ratio": 0.32,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MDLZ",
+        "name": "Mondelez",
+        "current_price": 64.4,
+        "pivot_price": 68.92,
+        "stop_loss_price": 63.75,
         "rs_rating": 63.3,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "WM",
-        "name": "Waste Management",
-        "current_price": 243.1,
-        "pivot_price": 248.94,
-        "stop_loss_price": 230.27,
-        "rs_rating": 63.1,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PYPL",
-        "name": "PayPal",
-        "current_price": 56.47,
-        "pivot_price": 60.5,
-        "stop_loss_price": 55.96,
-        "rs_rating": 62.9,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MET",
-        "name": "MetLife",
-        "current_price": 92.7,
-        "pivot_price": 104.08,
-        "stop_loss_price": 96.27,
-        "rs_rating": 62.8,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "GD",
-        "name": "General Dynamics",
-        "current_price": 379.73,
-        "pivot_price": 384.89,
-        "stop_loss_price": 356.02,
-        "rs_rating": 62.6,
-        "volume_ratio": 0.27,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
         "symbol": "ECL",
         "name": "Ecolab",
-        "current_price": 305.16,
+        "current_price": 306.71,
         "pivot_price": 316.05,
         "stop_loss_price": 292.35,
-        "rs_rating": 62.4,
-        "volume_ratio": 0.12,
+        "rs_rating": 63.1,
+        "volume_ratio": 0.39,
         "grade": "WATCH"
       },
       {
         "symbol": "SOLV",
         "name": "Solventum",
-        "current_price": 88.68,
+        "current_price": 89.08,
         "pivot_price": 93.1,
         "stop_loss_price": 86.12,
-        "rs_rating": 62.2,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "IRM",
-        "name": "Iron Mountain",
-        "current_price": 114.25,
-        "pivot_price": 116.31,
-        "stop_loss_price": 107.59,
-        "rs_rating": 62.0,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CL",
-        "name": "Colgate-Palmolive",
-        "current_price": 95.36,
-        "pivot_price": 101.81,
-        "stop_loss_price": 94.17,
-        "rs_rating": 61.8,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DXCM",
-        "name": "DexCom",
-        "current_price": 81.68,
-        "pivot_price": 86.19,
-        "stop_loss_price": 79.73,
-        "rs_rating": 61.6,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BLK",
-        "name": "BlackRock",
-        "current_price": 1133.74,
-        "pivot_price": 1230.68,
-        "stop_loss_price": 1138.38,
-        "rs_rating": 61.5,
-        "volume_ratio": 0.18,
+        "rs_rating": 62.9,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
         "symbol": "YUM",
         "name": "Yum! Brands",
-        "current_price": 164.77,
+        "current_price": 165.91,
         "pivot_price": 171.65,
         "stop_loss_price": 158.78,
-        "rs_rating": 61.3,
-        "volume_ratio": 0.15,
+        "rs_rating": 62.8,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       },
       {
-        "symbol": "XOM",
-        "name": "Exxon Mobil",
-        "current_price": 163.03,
-        "pivot_price": 170.63,
-        "stop_loss_price": 157.83,
-        "rs_rating": 61.1,
-        "volume_ratio": 0.27,
+        "symbol": "DXCM",
+        "name": "DexCom",
+        "current_price": 82.13,
+        "pivot_price": 86.19,
+        "stop_loss_price": 79.73,
+        "rs_rating": 62.6,
+        "volume_ratio": 0.35,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CL",
+        "name": "Colgate-Palmolive",
+        "current_price": 95.8,
+        "pivot_price": 101.81,
+        "stop_loss_price": 94.17,
+        "rs_rating": 62.4,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "WM",
+        "name": "Waste Management",
+        "current_price": 243.42,
+        "pivot_price": 248.94,
+        "stop_loss_price": 230.27,
+        "rs_rating": 62.2,
+        "volume_ratio": 0.51,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MET",
+        "name": "MetLife",
+        "current_price": 92.88,
+        "pivot_price": 104.08,
+        "stop_loss_price": 96.27,
+        "rs_rating": 62.0,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "GD",
+        "name": "General Dynamics",
+        "current_price": 380.47,
+        "pivot_price": 384.89,
+        "stop_loss_price": 356.02,
+        "rs_rating": 61.8,
+        "volume_ratio": 0.67,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BLK",
+        "name": "BlackRock",
+        "current_price": 1138.94,
+        "pivot_price": 1230.68,
+        "stop_loss_price": 1138.38,
+        "rs_rating": 61.6,
+        "volume_ratio": 0.62,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PYPL",
+        "name": "PayPal",
+        "current_price": 56.49,
+        "pivot_price": 60.5,
+        "stop_loss_price": 55.96,
+        "rs_rating": 61.5,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "IRM",
+        "name": "Iron Mountain",
+        "current_price": 114.44,
+        "pivot_price": 116.31,
+        "stop_loss_price": 107.59,
+        "rs_rating": 61.3,
+        "volume_ratio": 0.36,
         "grade": "WATCH"
       },
       {
         "symbol": "CPRT",
         "name": "Copart",
-        "current_price": 33.97,
+        "current_price": 34.09,
         "pivot_price": 34.22,
         "stop_loss_price": 31.65,
-        "rs_rating": 60.9,
-        "volume_ratio": 0.3,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "RTX",
-        "name": "RTX Corp",
-        "current_price": 208.32,
-        "pivot_price": 213.3,
-        "stop_loss_price": 197.3,
-        "rs_rating": 60.7,
-        "volume_ratio": 0.29,
+        "rs_rating": 61.1,
+        "volume_ratio": 0.76,
         "grade": "WATCH"
       },
       {
         "symbol": "TDY",
         "name": "Teledyne Technologies",
-        "current_price": 663.67,
+        "current_price": 666.83,
         "pivot_price": 687.45,
         "stop_loss_price": 635.89,
-        "rs_rating": 60.5,
-        "volume_ratio": 0.11,
+        "rs_rating": 60.9,
+        "volume_ratio": 0.39,
         "grade": "WATCH"
       },
       {
-        "symbol": "IEX",
-        "name": "IDEX Corporation",
-        "current_price": 230.74,
-        "pivot_price": 242.05,
-        "stop_loss_price": 223.9,
-        "rs_rating": 60.4,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "GE",
-        "name": "GE Aerospace",
-        "current_price": 352.65,
-        "pivot_price": 361.14,
-        "stop_loss_price": 334.05,
-        "rs_rating": 60.2,
-        "volume_ratio": 0.23,
+        "symbol": "RTX",
+        "name": "RTX Corp",
+        "current_price": 208.96,
+        "pivot_price": 213.3,
+        "stop_loss_price": 197.3,
+        "rs_rating": 60.7,
+        "volume_ratio": 0.67,
         "grade": "WATCH"
       },
       {
         "symbol": "WAB",
         "name": "Wabtec",
-        "current_price": 288.28,
+        "current_price": 289.93,
         "pivot_price": 307.63,
         "stop_loss_price": 284.56,
-        "rs_rating": 60.0,
-        "volume_ratio": 0.19,
+        "rs_rating": 60.5,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
-        "symbol": "SBAC",
-        "name": "SBA Communications",
-        "current_price": 189.85,
-        "pivot_price": 193.6,
-        "stop_loss_price": 179.08,
-        "rs_rating": 59.8,
-        "volume_ratio": 0.11,
+        "symbol": "GE",
+        "name": "GE Aerospace",
+        "current_price": 354.47,
+        "pivot_price": 361.14,
+        "stop_loss_price": 334.05,
+        "rs_rating": 60.4,
+        "volume_ratio": 0.48,
         "grade": "WATCH"
       },
       {
-        "symbol": "NSC",
-        "name": "Norfolk Southern",
-        "current_price": 334.5,
-        "pivot_price": 343.34,
-        "stop_loss_price": 317.59,
-        "rs_rating": 59.6,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CB",
-        "name": "Chubb Limited",
-        "current_price": 364.64,
-        "pivot_price": 382.54,
-        "stop_loss_price": 353.85,
-        "rs_rating": 59.4,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "VMRK",
-        "name": "Vivmark Residential",
-        "current_price": 68.14,
-        "pivot_price": 68.79,
-        "stop_loss_price": 63.63,
-        "rs_rating": 59.2,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ELV",
-        "name": "Elevance Health",
-        "current_price": 393.24,
-        "pivot_price": 445.43,
-        "stop_loss_price": 412.02,
-        "rs_rating": 59.1,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "KR",
-        "name": "Kroger",
-        "current_price": 68.61,
-        "pivot_price": 72.31,
-        "stop_loss_price": 66.89,
-        "rs_rating": 58.9,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "WMT",
-        "name": "Walmart",
-        "current_price": 124.4,
-        "pivot_price": 132.92,
-        "stop_loss_price": 122.95,
-        "rs_rating": 58.7,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "WRB",
-        "name": "W. R. Berkley Corporation",
-        "current_price": 75.07,
-        "pivot_price": 78.58,
-        "stop_loss_price": 72.69,
-        "rs_rating": 58.5,
-        "volume_ratio": 0.09,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "UDR",
-        "name": "UDR, Inc.",
-        "current_price": 38.35,
-        "pivot_price": 38.83,
-        "stop_loss_price": 35.92,
-        "rs_rating": 58.3,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "J",
-        "name": "Jacobs Solutions",
-        "current_price": 145.28,
-        "pivot_price": 161.27,
-        "stop_loss_price": 149.17,
-        "rs_rating": 58.1,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CINF",
-        "name": "Cincinnati Financial",
-        "current_price": 180.98,
-        "pivot_price": 192.99,
-        "stop_loss_price": 178.52,
-        "rs_rating": 58.0,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "GDDY",
-        "name": "GoDaddy",
-        "current_price": 104.31,
-        "pivot_price": 118.79,
-        "stop_loss_price": 109.88,
-        "rs_rating": 57.8,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "UHS",
-        "name": "Universal Health Services",
-        "current_price": 197.56,
-        "pivot_price": 201.3,
-        "stop_loss_price": 186.2,
-        "rs_rating": 57.6,
-        "volume_ratio": 0.4,
+        "symbol": "IEX",
+        "name": "IDEX Corporation",
+        "current_price": 231.72,
+        "pivot_price": 242.05,
+        "stop_loss_price": 223.9,
+        "rs_rating": 60.2,
+        "volume_ratio": 0.58,
         "grade": "WATCH"
       },
       {
         "symbol": "CMG",
         "name": "Chipotle",
-        "current_price": 36.77,
+        "current_price": 37.26,
         "pivot_price": 41.03,
         "stop_loss_price": 37.95,
-        "rs_rating": 57.4,
-        "volume_ratio": 0.15,
+        "rs_rating": 60.0,
+        "volume_ratio": 0.35,
         "grade": "WATCH"
       },
       {
-        "symbol": "D",
-        "name": "Dominion Energy",
-        "current_price": 66.92,
-        "pivot_price": 70.07,
-        "stop_loss_price": 64.81,
-        "rs_rating": 57.2,
-        "volume_ratio": 0.13,
+        "symbol": "XOM",
+        "name": "Exxon Mobil",
+        "current_price": 162.84,
+        "pivot_price": 170.63,
+        "stop_loss_price": 157.83,
+        "rs_rating": 59.8,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
-        "symbol": "WEC",
-        "name": "WEC Energy Group",
-        "current_price": 117.17,
-        "pivot_price": 121.5,
-        "stop_loss_price": 112.39,
-        "rs_rating": 57.0,
-        "volume_ratio": 0.12,
+        "symbol": "ELV",
+        "name": "Elevance Health",
+        "current_price": 394.92,
+        "pivot_price": 445.43,
+        "stop_loss_price": 412.02,
+        "rs_rating": 59.6,
+        "volume_ratio": 0.58,
         "grade": "WATCH"
       },
       {
-        "symbol": "WMB",
-        "name": "Williams Companies",
-        "current_price": 74.1,
-        "pivot_price": 75.11,
-        "stop_loss_price": 69.48,
-        "rs_rating": 56.8,
-        "volume_ratio": 0.23,
+        "symbol": "GDDY",
+        "name": "GoDaddy",
+        "current_price": 105.38,
+        "pivot_price": 118.79,
+        "stop_loss_price": 109.88,
+        "rs_rating": 59.4,
+        "volume_ratio": 0.29,
         "grade": "WATCH"
       },
       {
-        "symbol": "VTR",
-        "name": "Ventas",
-        "current_price": 92.07,
-        "pivot_price": 93.48,
-        "stop_loss_price": 86.47,
-        "rs_rating": 56.7,
-        "volume_ratio": 0.11,
+        "symbol": "CB",
+        "name": "Chubb Limited",
+        "current_price": 365.1,
+        "pivot_price": 382.54,
+        "stop_loss_price": 353.85,
+        "rs_rating": 59.2,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NSC",
+        "name": "Norfolk Southern",
+        "current_price": 334.79,
+        "pivot_price": 343.34,
+        "stop_loss_price": 317.59,
+        "rs_rating": 59.1,
+        "volume_ratio": 0.31,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "WMT",
+        "name": "Walmart",
+        "current_price": 124.61,
+        "pivot_price": 132.92,
+        "stop_loss_price": 122.95,
+        "rs_rating": 58.9,
+        "volume_ratio": 0.43,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "WRB",
+        "name": "W. R. Berkley Corporation",
+        "current_price": 75.17,
+        "pivot_price": 78.58,
+        "stop_loss_price": 72.69,
+        "rs_rating": 58.7,
+        "volume_ratio": 0.38,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "VMRK",
+        "name": "Vivmark Residential",
+        "current_price": 68.08,
+        "pivot_price": 68.79,
+        "stop_loss_price": 63.63,
+        "rs_rating": 58.5,
+        "volume_ratio": 0.41,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SBAC",
+        "name": "SBA Communications",
+        "current_price": 189.2,
+        "pivot_price": 193.6,
+        "stop_loss_price": 179.08,
+        "rs_rating": 58.3,
+        "volume_ratio": 0.4,
         "grade": "WATCH"
       },
       {
         "symbol": "RCL",
         "name": "Royal Caribbean",
-        "current_price": 300.02,
+        "current_price": 303.38,
         "pivot_price": 344.13,
         "stop_loss_price": 318.32,
-        "rs_rating": 56.5,
-        "volume_ratio": 0.23,
+        "rs_rating": 58.1,
+        "volume_ratio": 0.59,
         "grade": "WATCH"
       },
       {
-        "symbol": "PGR",
-        "name": "Progressive",
-        "current_price": 231.55,
-        "pivot_price": 240.29,
-        "stop_loss_price": 222.27,
-        "rs_rating": 56.3,
-        "volume_ratio": 0.14,
+        "symbol": "KR",
+        "name": "Kroger",
+        "current_price": 68.46,
+        "pivot_price": 72.31,
+        "stop_loss_price": 66.89,
+        "rs_rating": 58.0,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "UHS",
+        "name": "Universal Health Services",
+        "current_price": 198.31,
+        "pivot_price": 201.3,
+        "stop_loss_price": 186.2,
+        "rs_rating": 57.8,
+        "volume_ratio": 0.97,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "J",
+        "name": "Jacobs Solutions",
+        "current_price": 145.29,
+        "pivot_price": 161.27,
+        "stop_loss_price": 149.17,
+        "rs_rating": 57.6,
+        "volume_ratio": 0.61,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CINF",
+        "name": "Cincinnati Financial",
+        "current_price": 181.17,
+        "pivot_price": 192.99,
+        "stop_loss_price": 178.52,
+        "rs_rating": 57.4,
+        "volume_ratio": 0.51,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "UDR",
+        "name": "UDR, Inc.",
+        "current_price": 38.3,
+        "pivot_price": 38.83,
+        "stop_loss_price": 35.92,
+        "rs_rating": 57.2,
+        "volume_ratio": 0.47,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "WMB",
+        "name": "Williams Companies",
+        "current_price": 74.47,
+        "pivot_price": 75.11,
+        "stop_loss_price": 69.48,
+        "rs_rating": 57.0,
+        "volume_ratio": 0.54,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "WEC",
+        "name": "WEC Energy Group",
+        "current_price": 117.61,
+        "pivot_price": 121.5,
+        "stop_loss_price": 112.39,
+        "rs_rating": 56.8,
+        "volume_ratio": 0.37,
         "grade": "WATCH"
       },
       {
         "symbol": "CTSH",
         "name": "Cognizant",
-        "current_price": 61.0,
+        "current_price": 61.41,
         "pivot_price": 67.79,
         "stop_loss_price": 62.71,
+        "rs_rating": 56.7,
+        "volume_ratio": 0.35,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "D",
+        "name": "Dominion Energy",
+        "current_price": 67.07,
+        "pivot_price": 70.07,
+        "stop_loss_price": 64.81,
+        "rs_rating": 56.5,
+        "volume_ratio": 0.43,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "VTR",
+        "name": "Ventas",
+        "current_price": 92.23,
+        "pivot_price": 93.48,
+        "stop_loss_price": 86.47,
+        "rs_rating": 56.3,
+        "volume_ratio": 0.36,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PGR",
+        "name": "Progressive",
+        "current_price": 232.33,
+        "pivot_price": 240.29,
+        "stop_loss_price": 222.27,
         "rs_rating": 56.1,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ARES",
-        "name": "Ares Management",
-        "current_price": 130.8,
-        "pivot_price": 140.34,
-        "stop_loss_price": 129.81,
-        "rs_rating": 55.9,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MDT",
-        "name": "Medtronic",
-        "current_price": 93.22,
-        "pivot_price": 103.68,
-        "stop_loss_price": 95.9,
-        "rs_rating": 55.7,
-        "volume_ratio": 0.14,
+        "volume_ratio": 0.8,
         "grade": "WATCH"
       },
       {
         "symbol": "PPG",
         "name": "PPG Industries",
-        "current_price": 116.7,
+        "current_price": 117.35,
         "pivot_price": 126.92,
         "stop_loss_price": 117.4,
-        "rs_rating": 55.5,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MRK",
-        "name": "Merck & Co.",
-        "current_price": 138.3,
-        "pivot_price": 148.36,
-        "stop_loss_price": 137.23,
-        "rs_rating": 55.4,
-        "volume_ratio": 0.15,
+        "rs_rating": 55.9,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
         "symbol": "MCD",
         "name": "McDonald's",
-        "current_price": 288.63,
+        "current_price": 290.14,
         "pivot_price": 289.63,
         "stop_loss_price": 267.91,
-        "rs_rating": 55.2,
-        "volume_ratio": 0.16,
+        "rs_rating": 55.7,
+        "volume_ratio": 0.41,
         "grade": "WATCH"
       },
       {
-        "symbol": "WDC",
-        "name": "Western Digital",
-        "current_price": 353.86,
-        "pivot_price": 383.55,
-        "stop_loss_price": 354.78,
-        "rs_rating": 55.0,
-        "volume_ratio": 0.28,
+        "symbol": "ARES",
+        "name": "Ares Management",
+        "current_price": 131.14,
+        "pivot_price": 140.34,
+        "stop_loss_price": 129.81,
+        "rs_rating": 55.5,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
         "symbol": "HON",
         "name": "Honeywell",
-        "current_price": 235.17,
+        "current_price": 236.18,
         "pivot_price": 238.45,
         "stop_loss_price": 220.57,
-        "rs_rating": 54.8,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "TDG",
-        "name": "TransDigm",
-        "current_price": 1296.96,
-        "pivot_price": 1307.31,
-        "stop_loss_price": 1209.26,
-        "rs_rating": 54.6,
-        "volume_ratio": 0.2,
+        "rs_rating": 55.4,
+        "volume_ratio": 0.41,
         "grade": "WATCH"
       },
       {
         "symbol": "HII",
         "name": "Huntington Ingalls Industries",
-        "current_price": 321.71,
+        "current_price": 323.45,
         "pivot_price": 325.5,
         "stop_loss_price": 301.09,
-        "rs_rating": 54.4,
-        "volume_ratio": 0.17,
+        "rs_rating": 55.2,
+        "volume_ratio": 0.7,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MDT",
+        "name": "Medtronic",
+        "current_price": 93.36,
+        "pivot_price": 103.68,
+        "stop_loss_price": 95.9,
+        "rs_rating": 55.0,
+        "volume_ratio": 0.41,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TDG",
+        "name": "TransDigm",
+        "current_price": 1302.0,
+        "pivot_price": 1307.31,
+        "stop_loss_price": 1209.26,
+        "rs_rating": 54.8,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
         "symbol": "RMD",
         "name": "ResMed",
-        "current_price": 238.66,
+        "current_price": 239.62,
         "pivot_price": 247.49,
         "stop_loss_price": 228.93,
-        "rs_rating": 54.3,
-        "volume_ratio": 0.11,
+        "rs_rating": 54.6,
+        "volume_ratio": 0.36,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MRK",
+        "name": "Merck & Co.",
+        "current_price": 138.08,
+        "pivot_price": 148.36,
+        "stop_loss_price": 137.23,
+        "rs_rating": 54.4,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
         "symbol": "KHC",
         "name": "Kraft Heinz",
-        "current_price": 24.6,
+        "current_price": 24.64,
         "pivot_price": 26.3,
         "stop_loss_price": 24.33,
+        "rs_rating": 54.3,
+        "volume_ratio": 0.52,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DUK",
+        "name": "Duke Energy",
+        "current_price": 128.91,
+        "pivot_price": 133.12,
+        "stop_loss_price": 123.14,
         "rs_rating": 54.1,
-        "volume_ratio": 0.21,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       },
       {
@@ -58629,1527 +58629,1547 @@ window.ONEIL_DASHBOARD_DATA = {
         "pivot_price": 65.29,
         "stop_loss_price": 60.39,
         "rs_rating": 53.9,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DUK",
-        "name": "Duke Energy",
-        "current_price": 128.67,
-        "pivot_price": 133.12,
-        "stop_loss_price": 123.14,
-        "rs_rating": 53.7,
-        "volume_ratio": 0.21,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
         "symbol": "APD",
         "name": "Air Products",
-        "current_price": 296.87,
+        "current_price": 297.07,
         "pivot_price": 325.29,
         "stop_loss_price": 300.89,
-        "rs_rating": 53.5,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ITW",
-        "name": "Illinois Tool Works",
-        "current_price": 280.73,
-        "pivot_price": 293.86,
-        "stop_loss_price": 271.82,
-        "rs_rating": 53.3,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "VMC",
-        "name": "Vulcan Materials Company",
-        "current_price": 287.27,
-        "pivot_price": 295.37,
-        "stop_loss_price": 273.22,
-        "rs_rating": 53.1,
-        "volume_ratio": 0.23,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "XEL",
-        "name": "Xcel Energy",
-        "current_price": 79.52,
-        "pivot_price": 82.35,
-        "stop_loss_price": 76.17,
-        "rs_rating": 53.0,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DE",
-        "name": "Deere & Company",
-        "current_price": 636.39,
-        "pivot_price": 698.91,
-        "stop_loss_price": 646.49,
-        "rs_rating": 52.8,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "LIN",
-        "name": "Linde",
-        "current_price": 510.89,
-        "pivot_price": 532.9,
-        "stop_loss_price": 492.93,
-        "rs_rating": 52.6,
-        "volume_ratio": 0.13,
+        "rs_rating": 53.7,
+        "volume_ratio": 0.59,
         "grade": "WATCH"
       },
       {
         "symbol": "MNST",
         "name": "Monster Beverage",
-        "current_price": 44.08,
+        "current_price": 44.31,
         "pivot_price": 47.33,
         "stop_loss_price": 43.78,
-        "rs_rating": 52.4,
-        "volume_ratio": 0.22,
+        "rs_rating": 53.5,
+        "volume_ratio": 0.64,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ITW",
+        "name": "Illinois Tool Works",
+        "current_price": 281.54,
+        "pivot_price": 293.86,
+        "stop_loss_price": 271.82,
+        "rs_rating": 53.3,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "WDC",
+        "name": "Western Digital",
+        "current_price": 350.88,
+        "pivot_price": 383.55,
+        "stop_loss_price": 354.78,
+        "rs_rating": 53.1,
+        "volume_ratio": 0.46,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "XEL",
+        "name": "Xcel Energy",
+        "current_price": 79.73,
+        "pivot_price": 82.35,
+        "stop_loss_price": 76.17,
+        "rs_rating": 53.0,
+        "volume_ratio": 0.45,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "VMC",
+        "name": "Vulcan Materials Company",
+        "current_price": 287.69,
+        "pivot_price": 295.37,
+        "stop_loss_price": 273.22,
+        "rs_rating": 52.8,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
         "symbol": "MRVL",
         "name": "Marvell Tech",
-        "current_price": 159.18,
+        "current_price": 159.62,
         "pivot_price": 176.92,
         "stop_loss_price": 163.65,
-        "rs_rating": 52.2,
-        "volume_ratio": 0.18,
+        "rs_rating": 52.6,
+        "volume_ratio": 0.41,
         "grade": "WATCH"
       },
       {
-        "symbol": "ACGL",
-        "name": "Arch Capital Group",
-        "current_price": 103.48,
-        "pivot_price": 111.92,
-        "stop_loss_price": 103.53,
-        "rs_rating": 52.0,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "EVRG",
-        "name": "Evergy",
-        "current_price": 84.07,
-        "pivot_price": 89.08,
-        "stop_loss_price": 82.4,
-        "rs_rating": 51.8,
-        "volume_ratio": 0.25,
+        "symbol": "LIN",
+        "name": "Linde",
+        "current_price": 511.96,
+        "pivot_price": 532.9,
+        "stop_loss_price": 492.93,
+        "rs_rating": 52.4,
+        "volume_ratio": 0.38,
         "grade": "WATCH"
       },
       {
         "symbol": "IR",
         "name": "Ingersoll Rand",
-        "current_price": 84.62,
+        "current_price": 85.06,
         "pivot_price": 89.66,
         "stop_loss_price": 82.94,
+        "rs_rating": 52.2,
+        "volume_ratio": 0.27,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "EVRG",
+        "name": "Evergy",
+        "current_price": 84.37,
+        "pivot_price": 89.08,
+        "stop_loss_price": 82.4,
+        "rs_rating": 52.0,
+        "volume_ratio": 0.6,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ACGL",
+        "name": "Arch Capital Group",
+        "current_price": 103.58,
+        "pivot_price": 111.92,
+        "stop_loss_price": 103.53,
+        "rs_rating": 51.8,
+        "volume_ratio": 0.46,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DE",
+        "name": "Deere & Company",
+        "current_price": 636.11,
+        "pivot_price": 698.91,
+        "stop_loss_price": 646.49,
         "rs_rating": 51.7,
-        "volume_ratio": 0.1,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
         "symbol": "BNY",
         "name": "BNY Mellon",
-        "current_price": 141.44,
+        "current_price": 141.84,
         "pivot_price": 154.07,
         "stop_loss_price": 142.51,
         "rs_rating": 51.5,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NOC",
-        "name": "Northrop Grumman",
-        "current_price": 582.09,
-        "pivot_price": 596.03,
-        "stop_loss_price": 551.33,
-        "rs_rating": 51.3,
-        "volume_ratio": 0.22,
+        "volume_ratio": 0.4,
         "grade": "WATCH"
       },
       {
         "symbol": "SO",
         "name": "Southern Company",
-        "current_price": 93.92,
+        "current_price": 94.09,
         "pivot_price": 97.02,
         "stop_loss_price": 89.74,
+        "rs_rating": 51.3,
+        "volume_ratio": 0.53,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NOC",
+        "name": "Northrop Grumman",
+        "current_price": 582.75,
+        "pivot_price": 596.03,
+        "stop_loss_price": 551.33,
         "rs_rating": 51.1,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.49,
         "grade": "WATCH"
       },
       {
         "symbol": "ES",
         "name": "Eversource Energy",
-        "current_price": 70.12,
+        "current_price": 70.28,
         "pivot_price": 72.55,
         "stop_loss_price": 67.11,
         "rs_rating": 50.9,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HWM",
-        "name": "Howmet Aerospace",
-        "current_price": 247.86,
-        "pivot_price": 250.37,
-        "stop_loss_price": 231.59,
-        "rs_rating": 50.7,
-        "volume_ratio": 0.13,
+        "volume_ratio": 0.38,
         "grade": "WATCH"
       },
       {
         "symbol": "AON",
         "name": "Aon plc",
-        "current_price": 329.89,
+        "current_price": 331.05,
         "pivot_price": 351.34,
         "stop_loss_price": 324.99,
-        "rs_rating": 50.6,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "IBKR",
-        "name": "Interactive Brokers",
-        "current_price": 81.46,
-        "pivot_price": 83.74,
-        "stop_loss_price": 77.46,
-        "rs_rating": 50.4,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FERG",
-        "name": "Ferguson Enterprises",
-        "current_price": 241.07,
-        "pivot_price": 266.21,
-        "stop_loss_price": 246.24,
-        "rs_rating": 50.2,
-        "volume_ratio": 0.17,
+        "rs_rating": 50.7,
+        "volume_ratio": 0.39,
         "grade": "WATCH"
       },
       {
         "symbol": "DAL",
         "name": "Delta Air Lines",
-        "current_price": 82.82,
+        "current_price": 83.14,
         "pivot_price": 92.52,
         "stop_loss_price": 85.58,
+        "rs_rating": 50.6,
+        "volume_ratio": 0.44,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HWM",
+        "name": "Howmet Aerospace",
+        "current_price": 248.17,
+        "pivot_price": 250.37,
+        "stop_loss_price": 231.59,
+        "rs_rating": 50.4,
+        "volume_ratio": 0.33,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "IBKR",
+        "name": "Interactive Brokers",
+        "current_price": 81.66,
+        "pivot_price": 83.74,
+        "stop_loss_price": 77.46,
+        "rs_rating": 50.2,
+        "volume_ratio": 0.47,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "FERG",
+        "name": "Ferguson Enterprises",
+        "current_price": 241.8,
+        "pivot_price": 266.21,
+        "stop_loss_price": 246.24,
         "rs_rating": 50.0,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PM",
-        "name": "Philip Morris International",
-        "current_price": 185.76,
-        "pivot_price": 199.0,
-        "stop_loss_price": 184.08,
-        "rs_rating": 49.8,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "JNJ",
-        "name": "Johnson & Johnson",
-        "current_price": 259.19,
-        "pivot_price": 288.81,
-        "stop_loss_price": 267.15,
-        "rs_rating": 49.6,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "VRTX",
-        "name": "Vertex Pharma",
-        "current_price": 521.32,
-        "pivot_price": 571.75,
-        "stop_loss_price": 528.87,
-        "rs_rating": 49.4,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ESS",
-        "name": "Essex Property Trust",
-        "current_price": 279.9,
-        "pivot_price": 283.24,
-        "stop_loss_price": 262.0,
-        "rs_rating": 49.3,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "O",
-        "name": "Realty Income",
-        "current_price": 59.79,
-        "pivot_price": 60.83,
-        "stop_loss_price": 56.27,
-        "rs_rating": 49.1,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HSIC",
-        "name": "Henry Schein",
-        "current_price": 85.2,
-        "pivot_price": 89.83,
-        "stop_loss_price": 83.09,
-        "rs_rating": 48.9,
-        "volume_ratio": 0.1,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
         "symbol": "ERIE",
         "name": "Erie Indemnity",
-        "current_price": 252.93,
+        "current_price": 254.8,
         "pivot_price": 284.0,
         "stop_loss_price": 262.7,
-        "rs_rating": 48.7,
-        "volume_ratio": 0.16,
+        "rs_rating": 49.8,
+        "volume_ratio": 0.49,
         "grade": "WATCH"
       },
       {
-        "symbol": "EFX",
-        "name": "Equifax",
-        "current_price": 172.28,
-        "pivot_price": 191.51,
-        "stop_loss_price": 177.15,
-        "rs_rating": 48.5,
-        "volume_ratio": 0.2,
+        "symbol": "JNJ",
+        "name": "Johnson & Johnson",
+        "current_price": 259.8,
+        "pivot_price": 288.81,
+        "stop_loss_price": 267.15,
+        "rs_rating": 49.6,
+        "volume_ratio": 0.47,
         "grade": "WATCH"
       },
       {
-        "symbol": "DDOG",
-        "name": "Datadog",
-        "current_price": 195.59,
-        "pivot_price": 208.55,
-        "stop_loss_price": 192.91,
-        "rs_rating": 48.3,
-        "volume_ratio": 0.12,
+        "symbol": "PM",
+        "name": "Philip Morris International",
+        "current_price": 185.67,
+        "pivot_price": 199.0,
+        "stop_loss_price": 184.08,
+        "rs_rating": 49.4,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
-        "symbol": "AEE",
-        "name": "Ameren",
-        "current_price": 109.06,
-        "pivot_price": 115.16,
-        "stop_loss_price": 106.52,
-        "rs_rating": 48.2,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "LDOS",
-        "name": "Leidos",
-        "current_price": 139.3,
-        "pivot_price": 145.52,
-        "stop_loss_price": 134.61,
-        "rs_rating": 48.0,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CF",
-        "name": "CF Industries",
-        "current_price": 112.26,
-        "pivot_price": 125.68,
-        "stop_loss_price": 116.25,
-        "rs_rating": 47.8,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "XYZ",
-        "name": "Block, Inc.",
-        "current_price": 72.78,
-        "pivot_price": 89.39,
-        "stop_loss_price": 82.69,
-        "rs_rating": 47.6,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PRU",
-        "name": "Prudential Financial",
-        "current_price": 111.91,
-        "pivot_price": 122.89,
-        "stop_loss_price": 113.67,
-        "rs_rating": 47.4,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PNW",
-        "name": "Pinnacle West Capital",
-        "current_price": 99.71,
-        "pivot_price": 109.0,
-        "stop_loss_price": 100.83,
-        "rs_rating": 47.2,
-        "volume_ratio": 0.37,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "LNT",
-        "name": "Alliant Energy",
-        "current_price": 70.74,
-        "pivot_price": 74.68,
-        "stop_loss_price": 69.08,
-        "rs_rating": 47.0,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MSFT",
-        "name": "Microsoft",
-        "current_price": 459.74,
-        "pivot_price": 547.22,
-        "stop_loss_price": 506.18,
-        "rs_rating": 46.9,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "RL",
-        "name": "Ralph Lauren Corporation",
-        "current_price": 376.01,
-        "pivot_price": 411.35,
-        "stop_loss_price": 380.5,
-        "rs_rating": 46.7,
-        "volume_ratio": 0.19,
+        "symbol": "VRTX",
+        "name": "Vertex Pharma",
+        "current_price": 522.24,
+        "pivot_price": 571.75,
+        "stop_loss_price": 528.87,
+        "rs_rating": 49.3,
+        "volume_ratio": 0.47,
         "grade": "WATCH"
       },
       {
         "symbol": "PKG",
         "name": "Packaging Corporation of America",
-        "current_price": 233.01,
+        "current_price": 235.01,
         "pivot_price": 256.92,
         "stop_loss_price": 237.65,
-        "rs_rating": 46.5,
-        "volume_ratio": 0.24,
+        "rs_rating": 49.1,
+        "volume_ratio": 0.6,
         "grade": "WATCH"
       },
       {
-        "symbol": "BXP",
-        "name": "BXP, Inc.",
-        "current_price": 63.49,
-        "pivot_price": 67.02,
-        "stop_loss_price": 61.99,
-        "rs_rating": 46.3,
-        "volume_ratio": 0.22,
+        "symbol": "ESS",
+        "name": "Essex Property Trust",
+        "current_price": 279.66,
+        "pivot_price": 283.24,
+        "stop_loss_price": 262.0,
+        "rs_rating": 48.9,
+        "volume_ratio": 0.49,
         "grade": "WATCH"
       },
       {
-        "symbol": "ABT",
-        "name": "Abbott Laboratories",
-        "current_price": 107.0,
-        "pivot_price": 111.81,
-        "stop_loss_price": 103.42,
-        "rs_rating": 46.1,
-        "volume_ratio": 0.24,
+        "symbol": "EFX",
+        "name": "Equifax",
+        "current_price": 172.72,
+        "pivot_price": 191.51,
+        "stop_loss_price": 177.15,
+        "rs_rating": 48.7,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
-        "symbol": "AFL",
-        "name": "Aflac",
-        "current_price": 117.25,
-        "pivot_price": 128.71,
-        "stop_loss_price": 119.06,
-        "rs_rating": 45.9,
-        "volume_ratio": 0.26,
+        "symbol": "LDOS",
+        "name": "Leidos",
+        "current_price": 139.73,
+        "pivot_price": 145.52,
+        "stop_loss_price": 134.61,
+        "rs_rating": 48.5,
+        "volume_ratio": 0.52,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HSIC",
+        "name": "Henry Schein",
+        "current_price": 85.23,
+        "pivot_price": 89.83,
+        "stop_loss_price": 83.09,
+        "rs_rating": 48.3,
+        "volume_ratio": 0.34,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CF",
+        "name": "CF Industries",
+        "current_price": 112.6,
+        "pivot_price": 125.68,
+        "stop_loss_price": 116.25,
+        "rs_rating": 48.2,
+        "volume_ratio": 0.52,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "AEE",
+        "name": "Ameren",
+        "current_price": 109.28,
+        "pivot_price": 115.16,
+        "stop_loss_price": 106.52,
+        "rs_rating": 48.0,
+        "volume_ratio": 0.42,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "O",
+        "name": "Realty Income",
+        "current_price": 59.71,
+        "pivot_price": 60.83,
+        "stop_loss_price": 56.27,
+        "rs_rating": 47.8,
+        "volume_ratio": 0.51,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MSFT",
+        "name": "Microsoft",
+        "current_price": 461.84,
+        "pivot_price": 547.22,
+        "stop_loss_price": 506.18,
+        "rs_rating": 47.6,
+        "volume_ratio": 0.42,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "LNT",
+        "name": "Alliant Energy",
+        "current_price": 70.97,
+        "pivot_price": 74.68,
+        "stop_loss_price": 69.08,
+        "rs_rating": 47.4,
+        "volume_ratio": 0.47,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PNW",
+        "name": "Pinnacle West Capital",
+        "current_price": 99.97,
+        "pivot_price": 109.0,
+        "stop_loss_price": 100.83,
+        "rs_rating": 47.2,
+        "volume_ratio": 0.74,
         "grade": "WATCH"
       },
       {
         "symbol": "BF-B",
         "name": "Brown–Forman",
-        "current_price": 27.32,
+        "current_price": 27.52,
         "pivot_price": 31.3,
         "stop_loss_price": 28.95,
-        "rs_rating": 45.7,
-        "volume_ratio": 0.2,
+        "rs_rating": 47.0,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
-        "symbol": "SYY",
-        "name": "Sysco",
-        "current_price": 79.23,
-        "pivot_price": 84.69,
-        "stop_loss_price": 78.34,
-        "rs_rating": 45.6,
-        "volume_ratio": 0.37,
+        "symbol": "PRU",
+        "name": "Prudential Financial",
+        "current_price": 112.09,
+        "pivot_price": 122.89,
+        "stop_loss_price": 113.67,
+        "rs_rating": 46.9,
+        "volume_ratio": 0.5,
         "grade": "WATCH"
       },
       {
-        "symbol": "HD",
-        "name": "Home Depot",
-        "current_price": 329.39,
-        "pivot_price": 363.36,
-        "stop_loss_price": 336.11,
-        "rs_rating": 45.4,
-        "volume_ratio": 0.22,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "INCY",
-        "name": "Incyte",
-        "current_price": 114.01,
-        "pivot_price": 125.41,
-        "stop_loss_price": 116.0,
-        "rs_rating": 45.2,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PEP",
-        "name": "PepsiCo",
-        "current_price": 141.75,
-        "pivot_price": 146.68,
-        "stop_loss_price": 135.68,
-        "rs_rating": 45.0,
-        "volume_ratio": 0.23,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "OXY",
-        "name": "Occidental Petroleum",
-        "current_price": 53.47,
-        "pivot_price": 58.73,
-        "stop_loss_price": 54.33,
-        "rs_rating": 44.8,
-        "volume_ratio": 0.28,
+        "symbol": "DDOG",
+        "name": "Datadog",
+        "current_price": 195.04,
+        "pivot_price": 208.55,
+        "stop_loss_price": 192.91,
+        "rs_rating": 46.7,
+        "volume_ratio": 0.35,
         "grade": "WATCH"
       },
       {
         "symbol": "TPR",
         "name": "Tapestry, Inc.",
-        "current_price": 132.79,
+        "current_price": 133.83,
         "pivot_price": 136.95,
         "stop_loss_price": 126.68,
-        "rs_rating": 44.6,
-        "volume_ratio": 0.42,
+        "rs_rating": 46.5,
+        "volume_ratio": 1.18,
         "grade": "WATCH"
       },
       {
-        "symbol": "MCO",
-        "name": "Moody's Corporation",
-        "current_price": 482.13,
-        "pivot_price": 518.86,
-        "stop_loss_price": 479.95,
-        "rs_rating": 44.5,
-        "volume_ratio": 0.23,
+        "symbol": "XYZ",
+        "name": "Block, Inc.",
+        "current_price": 72.64,
+        "pivot_price": 89.39,
+        "stop_loss_price": 82.69,
+        "rs_rating": 46.3,
+        "volume_ratio": 0.52,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "RL",
+        "name": "Ralph Lauren Corporation",
+        "current_price": 376.38,
+        "pivot_price": 411.35,
+        "stop_loss_price": 380.5,
+        "rs_rating": 46.1,
+        "volume_ratio": 0.5,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BXP",
+        "name": "BXP, Inc.",
+        "current_price": 63.57,
+        "pivot_price": 67.02,
+        "stop_loss_price": 61.99,
+        "rs_rating": 45.9,
+        "volume_ratio": 0.7,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "INCY",
+        "name": "Incyte",
+        "current_price": 114.51,
+        "pivot_price": 125.41,
+        "stop_loss_price": 116.0,
+        "rs_rating": 45.7,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SYY",
+        "name": "Sysco",
+        "current_price": 79.49,
+        "pivot_price": 84.69,
+        "stop_loss_price": 78.34,
+        "rs_rating": 45.6,
+        "volume_ratio": 0.91,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ABT",
+        "name": "Abbott Laboratories",
+        "current_price": 106.98,
+        "pivot_price": 111.81,
+        "stop_loss_price": 103.42,
+        "rs_rating": 45.4,
+        "volume_ratio": 0.54,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "AFL",
+        "name": "Aflac",
+        "current_price": 117.29,
+        "pivot_price": 128.71,
+        "stop_loss_price": 119.06,
+        "rs_rating": 45.2,
+        "volume_ratio": 0.74,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HD",
+        "name": "Home Depot",
+        "current_price": 330.36,
+        "pivot_price": 363.36,
+        "stop_loss_price": 336.11,
+        "rs_rating": 45.0,
+        "volume_ratio": 0.51,
         "grade": "WATCH"
       },
       {
         "symbol": "AME",
         "name": "Ametek",
-        "current_price": 240.74,
+        "current_price": 241.57,
         "pivot_price": 245.43,
         "stop_loss_price": 227.02,
-        "rs_rating": 44.3,
-        "volume_ratio": 0.16,
+        "rs_rating": 44.8,
+        "volume_ratio": 0.47,
         "grade": "WATCH"
       },
       {
-        "symbol": "SHW",
-        "name": "Sherwin-Williams",
-        "current_price": 342.92,
-        "pivot_price": 367.55,
-        "stop_loss_price": 339.98,
-        "rs_rating": 44.1,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "UNH",
-        "name": "UnitedHealth",
-        "current_price": 353.94,
-        "pivot_price": 412.53,
-        "stop_loss_price": 381.59,
-        "rs_rating": 43.9,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "STT",
-        "name": "State Street Corporation",
-        "current_price": 157.43,
-        "pivot_price": 175.08,
-        "stop_loss_price": 161.95,
-        "rs_rating": 43.7,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ETR",
-        "name": "Entergy",
-        "current_price": 106.42,
-        "pivot_price": 112.21,
-        "stop_loss_price": 103.79,
-        "rs_rating": 43.5,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "APH",
-        "name": "Amphenol",
-        "current_price": 78.46,
-        "pivot_price": 84.75,
-        "stop_loss_price": 78.39,
-        "rs_rating": 43.3,
-        "volume_ratio": 0.14,
+        "symbol": "PEP",
+        "name": "PepsiCo",
+        "current_price": 141.85,
+        "pivot_price": 146.68,
+        "stop_loss_price": 135.68,
+        "rs_rating": 44.6,
+        "volume_ratio": 0.55,
         "grade": "WATCH"
       },
       {
         "symbol": "LOW",
         "name": "Lowe's",
-        "current_price": 218.85,
+        "current_price": 220.0,
         "pivot_price": 243.48,
         "stop_loss_price": 225.22,
-        "rs_rating": 43.2,
-        "volume_ratio": 0.22,
+        "rs_rating": 44.5,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
-        "symbol": "TEL",
-        "name": "TE Connectivity",
-        "current_price": 218.78,
-        "pivot_price": 223.1,
-        "stop_loss_price": 206.37,
-        "rs_rating": 43.0,
-        "volume_ratio": 0.14,
+        "symbol": "MCO",
+        "name": "Moody's Corporation",
+        "current_price": 482.41,
+        "pivot_price": 518.86,
+        "stop_loss_price": 479.95,
+        "rs_rating": 44.3,
+        "volume_ratio": 0.74,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ETR",
+        "name": "Entergy",
+        "current_price": 106.77,
+        "pivot_price": 112.21,
+        "stop_loss_price": 103.79,
+        "rs_rating": 44.1,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SHW",
+        "name": "Sherwin-Williams",
+        "current_price": 343.5,
+        "pivot_price": 367.55,
+        "stop_loss_price": 339.98,
+        "rs_rating": 43.9,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
         "symbol": "DTE",
         "name": "DTE Energy",
-        "current_price": 136.7,
+        "current_price": 137.18,
         "pivot_price": 139.99,
         "stop_loss_price": 129.49,
-        "rs_rating": 42.8,
-        "volume_ratio": 0.13,
+        "rs_rating": 43.7,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
-        "symbol": "ADI",
-        "name": "Analog Devices",
-        "current_price": 358.11,
-        "pivot_price": 413.73,
-        "stop_loss_price": 382.7,
-        "rs_rating": 42.6,
-        "volume_ratio": 0.12,
+        "symbol": "TEL",
+        "name": "TE Connectivity",
+        "current_price": 219.37,
+        "pivot_price": 223.1,
+        "stop_loss_price": 206.37,
+        "rs_rating": 43.5,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
-        "symbol": "AVY",
-        "name": "Avery Dennison",
-        "current_price": 175.56,
-        "pivot_price": 192.32,
-        "stop_loss_price": 177.9,
-        "rs_rating": 42.4,
-        "volume_ratio": 0.22,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NEE",
-        "name": "NextEra Energy",
-        "current_price": 83.96,
-        "pivot_price": 88.58,
-        "stop_loss_price": 81.94,
-        "rs_rating": 42.2,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MLM",
-        "name": "Martin Marietta Materials",
-        "current_price": 563.77,
-        "pivot_price": 569.98,
-        "stop_loss_price": 527.23,
-        "rs_rating": 42.0,
-        "volume_ratio": 0.16,
+        "symbol": "OXY",
+        "name": "Occidental Petroleum",
+        "current_price": 53.34,
+        "pivot_price": 58.73,
+        "stop_loss_price": 54.33,
+        "rs_rating": 43.3,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
         "symbol": "IVZ",
         "name": "Invesco",
-        "current_price": 27.85,
+        "current_price": 28.06,
         "pivot_price": 30.14,
         "stop_loss_price": 27.88,
-        "rs_rating": 41.9,
-        "volume_ratio": 0.23,
+        "rs_rating": 43.2,
+        "volume_ratio": 0.5,
         "grade": "WATCH"
       },
       {
-        "symbol": "CNP",
-        "name": "CenterPoint Energy",
-        "current_price": 40.54,
-        "pivot_price": 42.44,
-        "stop_loss_price": 39.26,
-        "rs_rating": 41.7,
-        "volume_ratio": 0.17,
+        "symbol": "AVY",
+        "name": "Avery Dennison",
+        "current_price": 176.59,
+        "pivot_price": 192.32,
+        "stop_loss_price": 177.9,
+        "rs_rating": 43.0,
+        "volume_ratio": 0.68,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "UNH",
+        "name": "UnitedHealth",
+        "current_price": 353.85,
+        "pivot_price": 412.53,
+        "stop_loss_price": 381.59,
+        "rs_rating": 42.8,
+        "volume_ratio": 0.54,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "STT",
+        "name": "State Street Corporation",
+        "current_price": 157.21,
+        "pivot_price": 175.08,
+        "stop_loss_price": 161.95,
+        "rs_rating": 42.6,
+        "volume_ratio": 0.46,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MLM",
+        "name": "Martin Marietta Materials",
+        "current_price": 566.05,
+        "pivot_price": 569.98,
+        "stop_loss_price": 527.23,
+        "rs_rating": 42.4,
+        "volume_ratio": 0.38,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "APH",
+        "name": "Amphenol",
+        "current_price": 78.38,
+        "pivot_price": 84.75,
+        "stop_loss_price": 78.39,
+        "rs_rating": 42.2,
+        "volume_ratio": 0.43,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ADI",
+        "name": "Analog Devices",
+        "current_price": 358.64,
+        "pivot_price": 413.73,
+        "stop_loss_price": 382.7,
+        "rs_rating": 42.0,
+        "volume_ratio": 0.39,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NEE",
+        "name": "NextEra Energy",
+        "current_price": 84.15,
+        "pivot_price": 88.58,
+        "stop_loss_price": 81.94,
+        "rs_rating": 41.9,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
         "symbol": "IFF",
         "name": "International Flavors & Fragrances",
-        "current_price": 78.8,
+        "current_price": 79.31,
         "pivot_price": 86.69,
         "stop_loss_price": 80.19,
-        "rs_rating": 41.5,
-        "volume_ratio": 0.23,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PFE",
-        "name": "Pfizer",
-        "current_price": 26.72,
-        "pivot_price": 29.77,
-        "stop_loss_price": 27.54,
-        "rs_rating": 41.3,
-        "volume_ratio": 0.22,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PCG",
-        "name": "PG&E Corporation",
-        "current_price": 14.94,
-        "pivot_price": 15.03,
-        "stop_loss_price": 13.9,
-        "rs_rating": 41.1,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "JKHY",
-        "name": "Jack Henry & Associates",
-        "current_price": 156.97,
-        "pivot_price": 182.95,
-        "stop_loss_price": 169.23,
-        "rs_rating": 40.9,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "INVH",
-        "name": "Invitation Homes",
-        "current_price": 27.57,
-        "pivot_price": 28.37,
-        "stop_loss_price": 26.24,
-        "rs_rating": 40.8,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FRT",
-        "name": "Federal Realty Investment Trust",
-        "current_price": 110.53,
-        "pivot_price": 114.82,
-        "stop_loss_price": 106.21,
-        "rs_rating": 40.6,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NI",
-        "name": "NiSource",
-        "current_price": 43.43,
-        "pivot_price": 46.34,
-        "stop_loss_price": 42.86,
-        "rs_rating": 40.4,
-        "volume_ratio": 0.29,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "AEP",
-        "name": "American Electric Power",
-        "current_price": 126.0,
-        "pivot_price": 131.55,
-        "stop_loss_price": 121.68,
-        "rs_rating": 40.2,
-        "volume_ratio": 0.19,
+        "rs_rating": 41.7,
+        "volume_ratio": 0.62,
         "grade": "WATCH"
       },
       {
         "symbol": "WDAY",
         "name": "Workday",
-        "current_price": 166.51,
+        "current_price": 167.72,
         "pivot_price": 199.85,
         "stop_loss_price": 184.86,
-        "rs_rating": 40.0,
-        "volume_ratio": 0.28,
+        "rs_rating": 41.5,
+        "volume_ratio": 0.72,
         "grade": "WATCH"
       },
       {
-        "symbol": "SLB",
-        "name": "SLB",
-        "current_price": 47.47,
-        "pivot_price": 51.38,
-        "stop_loss_price": 47.53,
-        "rs_rating": 39.8,
-        "volume_ratio": 0.24,
+        "symbol": "NI",
+        "name": "NiSource",
+        "current_price": 43.69,
+        "pivot_price": 46.34,
+        "stop_loss_price": 42.86,
+        "rs_rating": 41.3,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
-        "symbol": "JCI",
-        "name": "Johnson Controls",
-        "current_price": 141.17,
-        "pivot_price": 149.92,
-        "stop_loss_price": 138.68,
-        "rs_rating": 39.6,
-        "volume_ratio": 0.09,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CMS",
-        "name": "CMS Energy",
-        "current_price": 70.57,
-        "pivot_price": 72.04,
-        "stop_loss_price": 66.64,
-        "rs_rating": 39.5,
-        "volume_ratio": 0.11,
+        "symbol": "CNP",
+        "name": "CenterPoint Energy",
+        "current_price": 40.69,
+        "pivot_price": 42.44,
+        "stop_loss_price": 39.26,
+        "rs_rating": 41.1,
+        "volume_ratio": 0.37,
         "grade": "WATCH"
       },
       {
         "symbol": "STZ",
         "name": "Constellation Brands",
-        "current_price": 131.0,
+        "current_price": 131.94,
         "pivot_price": 149.47,
         "stop_loss_price": 138.26,
-        "rs_rating": 39.3,
-        "volume_ratio": 0.3,
+        "rs_rating": 40.9,
+        "volume_ratio": 0.77,
         "grade": "WATCH"
       },
       {
-        "symbol": "KMB",
-        "name": "Kimberly-Clark",
-        "current_price": 101.13,
-        "pivot_price": 111.71,
-        "stop_loss_price": 103.33,
-        "rs_rating": 39.1,
-        "volume_ratio": 0.26,
+        "symbol": "SLB",
+        "name": "SLB",
+        "current_price": 47.66,
+        "pivot_price": 51.38,
+        "stop_loss_price": 47.53,
+        "rs_rating": 40.8,
+        "volume_ratio": 0.5,
         "grade": "WATCH"
       },
       {
-        "symbol": "T",
-        "name": "AT&T",
-        "current_price": 24.44,
-        "pivot_price": 24.69,
-        "stop_loss_price": 22.84,
-        "rs_rating": 38.9,
-        "volume_ratio": 0.24,
+        "symbol": "AEP",
+        "name": "American Electric Power",
+        "current_price": 126.41,
+        "pivot_price": 131.55,
+        "stop_loss_price": 121.68,
+        "rs_rating": 40.6,
+        "volume_ratio": 0.77,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PCG",
+        "name": "PG&E Corporation",
+        "current_price": 14.95,
+        "pivot_price": 15.03,
+        "stop_loss_price": 13.9,
+        "rs_rating": 40.4,
+        "volume_ratio": 0.47,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "FRT",
+        "name": "Federal Realty Investment Trust",
+        "current_price": 110.69,
+        "pivot_price": 114.82,
+        "stop_loss_price": 106.21,
+        "rs_rating": 40.2,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
         "symbol": "PH",
         "name": "Parker Hannifin",
-        "current_price": 953.88,
+        "current_price": 959.06,
         "pivot_price": 978.05,
         "stop_loss_price": 904.7,
+        "rs_rating": 40.0,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "JCI",
+        "name": "Johnson Controls",
+        "current_price": 141.5,
+        "pivot_price": 149.92,
+        "stop_loss_price": 138.68,
+        "rs_rating": 39.8,
+        "volume_ratio": 0.32,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "JKHY",
+        "name": "Jack Henry & Associates",
+        "current_price": 156.83,
+        "pivot_price": 182.95,
+        "stop_loss_price": 169.23,
+        "rs_rating": 39.6,
+        "volume_ratio": 0.67,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "KMB",
+        "name": "Kimberly-Clark",
+        "current_price": 101.47,
+        "pivot_price": 111.71,
+        "stop_loss_price": 103.33,
+        "rs_rating": 39.5,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PFE",
+        "name": "Pfizer",
+        "current_price": 26.67,
+        "pivot_price": 29.77,
+        "stop_loss_price": 27.54,
+        "rs_rating": 39.3,
+        "volume_ratio": 0.49,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "INVH",
+        "name": "Invitation Homes",
+        "current_price": 27.53,
+        "pivot_price": 28.37,
+        "stop_loss_price": 26.24,
+        "rs_rating": 39.1,
+        "volume_ratio": 0.52,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CMS",
+        "name": "CMS Energy",
+        "current_price": 70.69,
+        "pivot_price": 72.04,
+        "stop_loss_price": 66.64,
+        "rs_rating": 38.9,
+        "volume_ratio": 0.32,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "T",
+        "name": "AT&T",
+        "current_price": 24.41,
+        "pivot_price": 24.69,
+        "stop_loss_price": 22.84,
         "rs_rating": 38.7,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HSY",
-        "name": "Hershey Company (The)",
-        "current_price": 179.45,
-        "pivot_price": 184.5,
-        "stop_loss_price": 170.66,
-        "rs_rating": 38.5,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "KEYS",
-        "name": "Keysight Technologies",
-        "current_price": 303.18,
-        "pivot_price": 335.37,
-        "stop_loss_price": 310.22,
-        "rs_rating": 38.4,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "LUV",
-        "name": "Southwest Airlines",
-        "current_price": 42.8,
-        "pivot_price": 47.49,
-        "stop_loss_price": 43.93,
-        "rs_rating": 38.2,
-        "volume_ratio": 0.25,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "AIG",
-        "name": "American International Group",
-        "current_price": 77.78,
-        "pivot_price": 83.33,
-        "stop_loss_price": 77.08,
-        "rs_rating": 38.0,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DVA",
-        "name": "DaVita",
-        "current_price": 164.15,
-        "pivot_price": 192.88,
-        "stop_loss_price": 178.41,
-        "rs_rating": 37.8,
-        "volume_ratio": 0.09,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DVN",
-        "name": "Devon Energy",
-        "current_price": 43.98,
-        "pivot_price": 46.39,
-        "stop_loss_price": 42.91,
-        "rs_rating": 37.6,
-        "volume_ratio": 0.31,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "F",
-        "name": "Ford Motor Company",
-        "current_price": 12.49,
-        "pivot_price": 12.83,
-        "stop_loss_price": 11.87,
-        "rs_rating": 37.4,
-        "volume_ratio": 0.27,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PLD",
-        "name": "Prologis",
-        "current_price": 132.13,
-        "pivot_price": 133.68,
-        "stop_loss_price": 123.65,
-        "rs_rating": 37.2,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
         "symbol": "AMCR",
         "name": "Amcor",
-        "current_price": 41.03,
+        "current_price": 41.26,
         "pivot_price": 46.06,
         "stop_loss_price": 42.61,
-        "rs_rating": 37.1,
-        "volume_ratio": 0.31,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "REG",
-        "name": "Regency Centers",
-        "current_price": 73.64,
-        "pivot_price": 76.16,
-        "stop_loss_price": 70.45,
-        "rs_rating": 36.9,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "EXC",
-        "name": "Exelon",
-        "current_price": 43.92,
-        "pivot_price": 46.47,
-        "stop_loss_price": 42.98,
-        "rs_rating": 36.7,
-        "volume_ratio": 0.16,
+        "rs_rating": 38.5,
+        "volume_ratio": 0.7,
         "grade": "WATCH"
       },
       {
         "symbol": "ECHO",
         "name": "EchoStar",
-        "current_price": 100.92,
+        "current_price": 101.77,
         "pivot_price": 105.03,
         "stop_loss_price": 97.15,
-        "rs_rating": 36.5,
-        "volume_ratio": 0.32,
+        "rs_rating": 38.4,
+        "volume_ratio": 0.75,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DVN",
+        "name": "Devon Energy",
+        "current_price": 44.12,
+        "pivot_price": 46.39,
+        "stop_loss_price": 42.91,
+        "rs_rating": 38.2,
+        "volume_ratio": 0.66,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "LUV",
+        "name": "Southwest Airlines",
+        "current_price": 42.81,
+        "pivot_price": 47.49,
+        "stop_loss_price": 43.93,
+        "rs_rating": 38.0,
+        "volume_ratio": 0.85,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HSY",
+        "name": "Hershey Company (The)",
+        "current_price": 179.0,
+        "pivot_price": 184.5,
+        "stop_loss_price": 170.66,
+        "rs_rating": 37.8,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "EXC",
+        "name": "Exelon",
+        "current_price": 44.14,
+        "pivot_price": 46.47,
+        "stop_loss_price": 42.98,
+        "rs_rating": 37.6,
+        "volume_ratio": 0.49,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "KEYS",
+        "name": "Keysight Technologies",
+        "current_price": 302.36,
+        "pivot_price": 335.37,
+        "stop_loss_price": 310.22,
+        "rs_rating": 37.4,
+        "volume_ratio": 0.4,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "F",
+        "name": "Ford Motor Company",
+        "current_price": 12.52,
+        "pivot_price": 12.83,
+        "stop_loss_price": 11.87,
+        "rs_rating": 37.2,
+        "volume_ratio": 0.49,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "AIG",
+        "name": "American International Group",
+        "current_price": 77.62,
+        "pivot_price": 83.33,
+        "stop_loss_price": 77.08,
+        "rs_rating": 37.1,
+        "volume_ratio": 0.54,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "REG",
+        "name": "Regency Centers",
+        "current_price": 73.84,
+        "pivot_price": 76.16,
+        "stop_loss_price": 70.45,
+        "rs_rating": 36.9,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
         "symbol": "PEG",
         "name": "Public Service Enterprise Group",
-        "current_price": 75.06,
+        "current_price": 75.42,
         "pivot_price": 76.66,
         "stop_loss_price": 70.91,
-        "rs_rating": 36.3,
-        "volume_ratio": 0.22,
+        "rs_rating": 36.7,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
         "symbol": "FE",
         "name": "FirstEnergy",
-        "current_price": 45.72,
+        "current_price": 45.94,
         "pivot_price": 48.01,
         "stop_loss_price": 44.41,
-        "rs_rating": 36.1,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FANG",
-        "name": "Diamondback Energy",
-        "current_price": 176.68,
-        "pivot_price": 192.24,
-        "stop_loss_price": 177.82,
-        "rs_rating": 35.9,
-        "volume_ratio": 0.27,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DLR",
-        "name": "Digital Realty",
-        "current_price": 172.12,
-        "pivot_price": 184.72,
-        "stop_loss_price": 170.87,
-        "rs_rating": 35.8,
-        "volume_ratio": 0.13,
+        "rs_rating": 36.5,
+        "volume_ratio": 0.58,
         "grade": "WATCH"
       },
       {
         "symbol": "PDD",
         "name": "PDD Holdings",
-        "current_price": 87.91,
+        "current_price": 88.15,
         "pivot_price": 93.03,
         "stop_loss_price": 86.05,
-        "rs_rating": 35.6,
-        "volume_ratio": 0.22,
+        "rs_rating": 36.3,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
-        "symbol": "TSCO",
-        "name": "Tractor Supply",
-        "current_price": 36.67,
-        "pivot_price": 40.53,
-        "stop_loss_price": 37.49,
-        "rs_rating": 35.4,
-        "volume_ratio": 0.14,
+        "symbol": "PLD",
+        "name": "Prologis",
+        "current_price": 131.64,
+        "pivot_price": 133.68,
+        "stop_loss_price": 123.65,
+        "rs_rating": 36.1,
+        "volume_ratio": 0.58,
         "grade": "WATCH"
       },
       {
-        "symbol": "JBL",
-        "name": "Jabil",
-        "current_price": 295.67,
-        "pivot_price": 316.87,
-        "stop_loss_price": 293.1,
-        "rs_rating": 35.2,
-        "volume_ratio": 0.17,
+        "symbol": "FANG",
+        "name": "Diamondback Energy",
+        "current_price": 176.65,
+        "pivot_price": 192.24,
+        "stop_loss_price": 177.82,
+        "rs_rating": 35.9,
+        "volume_ratio": 0.63,
         "grade": "WATCH"
       },
       {
-        "symbol": "GPC",
-        "name": "Genuine Parts Company",
-        "current_price": 118.69,
-        "pivot_price": 130.46,
-        "stop_loss_price": 120.68,
-        "rs_rating": 35.0,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ORLY",
-        "name": "O'Reilly Auto",
-        "current_price": 90.56,
-        "pivot_price": 97.37,
-        "stop_loss_price": 90.07,
-        "rs_rating": 34.8,
-        "volume_ratio": 0.22,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "AMP",
-        "name": "Ameriprise Financial",
-        "current_price": 478.36,
-        "pivot_price": 534.31,
-        "stop_loss_price": 494.24,
-        "rs_rating": 34.7,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SNDK",
-        "name": "Sandisk",
-        "current_price": 85.93,
-        "pivot_price": 126.38,
-        "stop_loss_price": 116.9,
-        "rs_rating": 34.5,
-        "volume_ratio": 0.43,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NWS",
-        "name": "News Corp (Class B)",
-        "current_price": 29.98,
-        "pivot_price": 30.66,
-        "stop_loss_price": 28.36,
-        "rs_rating": 34.3,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CPT",
-        "name": "Camden Property Trust",
-        "current_price": 101.01,
-        "pivot_price": 102.35,
-        "stop_loss_price": 94.67,
-        "rs_rating": 34.1,
-        "volume_ratio": 0.23,
+        "symbol": "DVA",
+        "name": "DaVita",
+        "current_price": 162.81,
+        "pivot_price": 192.88,
+        "stop_loss_price": 178.41,
+        "rs_rating": 35.8,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
         "symbol": "EBAY",
         "name": "eBay Inc.",
-        "current_price": 97.92,
+        "current_price": 98.86,
         "pivot_price": 123.97,
         "stop_loss_price": 114.67,
-        "rs_rating": 33.9,
-        "volume_ratio": 0.26,
+        "rs_rating": 35.6,
+        "volume_ratio": 0.7,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SNDK",
+        "name": "Sandisk",
+        "current_price": 86.52,
+        "pivot_price": 126.38,
+        "stop_loss_price": 116.9,
+        "rs_rating": 35.4,
+        "volume_ratio": 0.67,
         "grade": "WATCH"
       },
       {
         "symbol": "IT",
         "name": "Gartner",
-        "current_price": 175.26,
+        "current_price": 176.91,
         "pivot_price": 196.09,
         "stop_loss_price": 181.38,
-        "rs_rating": 33.7,
-        "volume_ratio": 0.11,
+        "rs_rating": 35.2,
+        "volume_ratio": 0.36,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "JBL",
+        "name": "Jabil",
+        "current_price": 296.02,
+        "pivot_price": 316.87,
+        "stop_loss_price": 293.1,
+        "rs_rating": 35.0,
+        "volume_ratio": 0.41,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TSCO",
+        "name": "Tractor Supply",
+        "current_price": 36.69,
+        "pivot_price": 40.53,
+        "stop_loss_price": 37.49,
+        "rs_rating": 34.8,
+        "volume_ratio": 0.42,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NWS",
+        "name": "News Corp (Class B)",
+        "current_price": 30.1,
+        "pivot_price": 30.66,
+        "stop_loss_price": 28.36,
+        "rs_rating": 34.7,
+        "volume_ratio": 0.47,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ORLY",
+        "name": "O'Reilly Auto",
+        "current_price": 90.84,
+        "pivot_price": 97.37,
+        "stop_loss_price": 90.07,
+        "rs_rating": 34.5,
+        "volume_ratio": 0.53,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DLR",
+        "name": "Digital Realty",
+        "current_price": 171.59,
+        "pivot_price": 184.72,
+        "stop_loss_price": 170.87,
+        "rs_rating": 34.3,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
         "symbol": "CBRE",
         "name": "CBRE Group",
-        "current_price": 138.66,
+        "current_price": 139.56,
         "pivot_price": 141.34,
         "stop_loss_price": 130.74,
-        "rs_rating": 33.5,
-        "volume_ratio": 0.1,
+        "rs_rating": 34.1,
+        "volume_ratio": 0.32,
         "grade": "WATCH"
       },
       {
-        "symbol": "JBHT",
-        "name": "J.B. Hunt",
-        "current_price": 226.34,
-        "pivot_price": 242.06,
-        "stop_loss_price": 223.91,
-        "rs_rating": 33.4,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ATO",
-        "name": "Atmos Energy",
-        "current_price": 166.14,
-        "pivot_price": 176.65,
-        "stop_loss_price": 163.4,
-        "rs_rating": 33.2,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NEM",
-        "name": "Newmont",
-        "current_price": 106.48,
-        "pivot_price": 126.95,
-        "stop_loss_price": 117.43,
-        "rs_rating": 33.0,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NWSA",
-        "name": "News Corp (Class A)",
-        "current_price": 26.51,
-        "pivot_price": 27.27,
-        "stop_loss_price": 25.22,
-        "rs_rating": 32.8,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "LHX",
-        "name": "L3Harris",
-        "current_price": 272.84,
-        "pivot_price": 278.4,
-        "stop_loss_price": 257.52,
-        "rs_rating": 32.6,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NTRS",
-        "name": "Northern Trust",
-        "current_price": 155.79,
-        "pivot_price": 182.4,
-        "stop_loss_price": 168.72,
-        "rs_rating": 32.4,
-        "volume_ratio": 0.16,
+        "symbol": "AMP",
+        "name": "Ameriprise Financial",
+        "current_price": 479.48,
+        "pivot_price": 534.31,
+        "stop_loss_price": 494.24,
+        "rs_rating": 33.9,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
         "symbol": "AOS",
         "name": "A. O. Smith",
-        "current_price": 61.15,
+        "current_price": 61.72,
         "pivot_price": 68.25,
         "stop_loss_price": 63.13,
+        "rs_rating": 33.7,
+        "volume_ratio": 0.49,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NWSA",
+        "name": "News Corp (Class A)",
+        "current_price": 26.63,
+        "pivot_price": 27.27,
+        "stop_loss_price": 25.22,
+        "rs_rating": 33.5,
+        "volume_ratio": 0.59,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "JBHT",
+        "name": "J.B. Hunt",
+        "current_price": 226.91,
+        "pivot_price": 242.06,
+        "stop_loss_price": 223.91,
+        "rs_rating": 33.4,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "GPC",
+        "name": "Genuine Parts Company",
+        "current_price": 118.22,
+        "pivot_price": 130.46,
+        "stop_loss_price": 120.68,
+        "rs_rating": 33.2,
+        "volume_ratio": 0.61,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CPT",
+        "name": "Camden Property Trust",
+        "current_price": 100.92,
+        "pivot_price": 102.35,
+        "stop_loss_price": 94.67,
+        "rs_rating": 33.0,
+        "volume_ratio": 0.74,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ATO",
+        "name": "Atmos Energy",
+        "current_price": 166.42,
+        "pivot_price": 176.65,
+        "stop_loss_price": 163.4,
+        "rs_rating": 32.8,
+        "volume_ratio": 0.44,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "LHX",
+        "name": "L3Harris",
+        "current_price": 273.84,
+        "pivot_price": 278.4,
+        "stop_loss_price": 257.52,
+        "rs_rating": 32.6,
+        "volume_ratio": 0.47,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NTRS",
+        "name": "Northern Trust",
+        "current_price": 156.29,
+        "pivot_price": 182.4,
+        "stop_loss_price": 168.72,
+        "rs_rating": 32.4,
+        "volume_ratio": 0.44,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NEM",
+        "name": "Newmont",
+        "current_price": 106.37,
+        "pivot_price": 126.95,
+        "stop_loss_price": 117.43,
         "rs_rating": 32.2,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HIG",
-        "name": "Hartford (The)",
-        "current_price": 129.41,
-        "pivot_price": 140.05,
-        "stop_loss_price": 129.55,
-        "rs_rating": 32.1,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "TSLA",
-        "name": "Tesla",
-        "current_price": 383.76,
-        "pivot_price": 430.5,
-        "stop_loss_price": 398.21,
-        "rs_rating": 31.9,
-        "volume_ratio": 0.27,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MAA",
-        "name": "Mid-America Apartment Communities",
-        "current_price": 122.39,
-        "pivot_price": 123.8,
-        "stop_loss_price": 114.52,
-        "rs_rating": 31.7,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PFG",
-        "name": "Principal Financial Group",
-        "current_price": 98.85,
-        "pivot_price": 116.16,
-        "stop_loss_price": 107.45,
-        "rs_rating": 31.5,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.4,
         "grade": "WATCH"
       },
       {
         "symbol": "OTIS",
         "name": "Otis Worldwide",
-        "current_price": 71.08,
+        "current_price": 71.58,
         "pivot_price": 80.6,
         "stop_loss_price": 74.55,
-        "rs_rating": 31.3,
-        "volume_ratio": 0.15,
+        "rs_rating": 32.1,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
-        "symbol": "AZN",
-        "name": "AstraZeneca",
-        "current_price": 176.79,
-        "pivot_price": 191.07,
-        "stop_loss_price": 176.74,
-        "rs_rating": 31.1,
-        "volume_ratio": 0.37,
+        "symbol": "PFG",
+        "name": "Principal Financial Group",
+        "current_price": 99.25,
+        "pivot_price": 116.16,
+        "stop_loss_price": 107.45,
+        "rs_rating": 31.9,
+        "volume_ratio": 0.55,
         "grade": "WATCH"
       },
       {
-        "symbol": "CI",
-        "name": "Cigna",
-        "current_price": 266.34,
-        "pivot_price": 302.37,
-        "stop_loss_price": 279.69,
-        "rs_rating": 31.0,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ON",
-        "name": "ON Semiconductor",
-        "current_price": 67.77,
-        "pivot_price": 74.84,
-        "stop_loss_price": 69.23,
-        "rs_rating": 30.8,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "RJF",
-        "name": "Raymond James Financial",
-        "current_price": 152.44,
-        "pivot_price": 170.0,
-        "stop_loss_price": 157.25,
-        "rs_rating": 30.6,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CEG",
-        "name": "Constellation Energy",
-        "current_price": 278.32,
-        "pivot_price": 284.54,
-        "stop_loss_price": 263.2,
-        "rs_rating": 30.4,
-        "volume_ratio": 0.43,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "L",
-        "name": "Loews Corporation",
-        "current_price": 105.98,
-        "pivot_price": 113.28,
-        "stop_loss_price": 104.78,
-        "rs_rating": 30.2,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "VST",
-        "name": "Vistra Corp",
-        "current_price": 147.06,
-        "pivot_price": 151.73,
-        "stop_loss_price": 140.35,
-        "rs_rating": 30.0,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ZTS",
-        "name": "Zoetis",
-        "current_price": 82.72,
-        "pivot_price": 86.58,
-        "stop_loss_price": 80.09,
-        "rs_rating": 29.8,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SCHW",
-        "name": "Charles Schwab Corporation",
-        "current_price": 94.88,
-        "pivot_price": 96.14,
-        "stop_loss_price": 88.93,
-        "rs_rating": 29.7,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "VICI",
-        "name": "Vici Properties",
-        "current_price": 24.12,
-        "pivot_price": 24.91,
-        "stop_loss_price": 23.04,
-        "rs_rating": 29.5,
-        "volume_ratio": 0.24,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DOV",
-        "name": "Dover Corporation",
-        "current_price": 196.31,
-        "pivot_price": 215.14,
-        "stop_loss_price": 199.0,
-        "rs_rating": 29.3,
-        "volume_ratio": 0.12,
+        "symbol": "HIG",
+        "name": "Hartford (The)",
+        "current_price": 129.56,
+        "pivot_price": 140.05,
+        "stop_loss_price": 129.55,
+        "rs_rating": 31.7,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
         "symbol": "NCLH",
         "name": "Norwegian Cruise Line Holdings",
-        "current_price": 17.39,
+        "current_price": 17.61,
         "pivot_price": 19.65,
         "stop_loss_price": 18.18,
-        "rs_rating": 29.1,
-        "volume_ratio": 0.46,
+        "rs_rating": 31.5,
+        "volume_ratio": 0.88,
         "grade": "WATCH"
       },
       {
-        "symbol": "QCOM",
-        "name": "Qualcomm",
-        "current_price": 162.66,
-        "pivot_price": 182.39,
-        "stop_loss_price": 168.71,
-        "rs_rating": 28.9,
-        "volume_ratio": 0.1,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NVO",
-        "name": "Novo Nordisk",
-        "current_price": 40.26,
-        "pivot_price": 42.3,
-        "stop_loss_price": 39.13,
-        "rs_rating": 28.7,
-        "volume_ratio": 0.3,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "JPM",
-        "name": "JPMorgan Chase",
-        "current_price": 310.93,
-        "pivot_price": 347.2,
-        "stop_loss_price": 321.16,
-        "rs_rating": 28.6,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FLEX",
-        "name": "Flex Ltd.",
-        "current_price": 87.45,
-        "pivot_price": 90.22,
-        "stop_loss_price": 83.45,
-        "rs_rating": 28.4,
-        "volume_ratio": 0.35,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FISV",
-        "name": "Fiserv",
-        "current_price": 50.17,
-        "pivot_price": 65.27,
-        "stop_loss_price": 60.37,
-        "rs_rating": 28.2,
-        "volume_ratio": 0.25,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SNPS",
-        "name": "Synopsys",
-        "current_price": 416.2,
-        "pivot_price": 485.13,
-        "stop_loss_price": 448.75,
-        "rs_rating": 28.0,
-        "volume_ratio": 0.25,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "AZO",
-        "name": "AutoZone",
-        "current_price": 3063.82,
-        "pivot_price": 3426.13,
-        "stop_loss_price": 3169.17,
-        "rs_rating": 27.8,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HAL",
-        "name": "Halliburton",
-        "current_price": 31.42,
-        "pivot_price": 33.62,
-        "stop_loss_price": 31.1,
-        "rs_rating": 27.6,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MOS",
-        "name": "Mosaic Company (The)",
-        "current_price": 22.03,
-        "pivot_price": 23.49,
-        "stop_loss_price": 21.73,
-        "rs_rating": 27.4,
-        "volume_ratio": 0.12,
+        "symbol": "TSLA",
+        "name": "Tesla",
+        "current_price": 384.24,
+        "pivot_price": 430.5,
+        "stop_loss_price": 398.21,
+        "rs_rating": 31.3,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
         "symbol": "ADSK",
         "name": "Autodesk",
-        "current_price": 216.82,
+        "current_price": 220.18,
         "pivot_price": 270.82,
         "stop_loss_price": 250.51,
-        "rs_rating": 27.3,
-        "volume_ratio": 0.18,
+        "rs_rating": 31.1,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "RJF",
+        "name": "Raymond James Financial",
+        "current_price": 152.78,
+        "pivot_price": 170.0,
+        "stop_loss_price": 157.25,
+        "rs_rating": 31.0,
+        "volume_ratio": 0.51,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CI",
+        "name": "Cigna",
+        "current_price": 266.4,
+        "pivot_price": 302.37,
+        "stop_loss_price": 279.69,
+        "rs_rating": 30.8,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MAA",
+        "name": "Mid-America Apartment Communities",
+        "current_price": 121.98,
+        "pivot_price": 123.8,
+        "stop_loss_price": 114.52,
+        "rs_rating": 30.6,
+        "volume_ratio": 0.51,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "AZN",
+        "name": "AstraZeneca",
+        "current_price": 176.7,
+        "pivot_price": 191.07,
+        "stop_loss_price": 176.74,
+        "rs_rating": 30.4,
+        "volume_ratio": 0.76,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CEG",
+        "name": "Constellation Energy",
+        "current_price": 278.82,
+        "pivot_price": 284.54,
+        "stop_loss_price": 263.2,
+        "rs_rating": 30.2,
+        "volume_ratio": 0.77,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "L",
+        "name": "Loews Corporation",
+        "current_price": 106.18,
+        "pivot_price": 113.28,
+        "stop_loss_price": 104.78,
+        "rs_rating": 30.0,
+        "volume_ratio": 0.66,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SNPS",
+        "name": "Synopsys",
+        "current_price": 419.66,
+        "pivot_price": 485.13,
+        "stop_loss_price": 448.75,
+        "rs_rating": 29.8,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DOV",
+        "name": "Dover Corporation",
+        "current_price": 196.95,
+        "pivot_price": 215.14,
+        "stop_loss_price": 199.0,
+        "rs_rating": 29.7,
+        "volume_ratio": 0.36,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ON",
+        "name": "ON Semiconductor",
+        "current_price": 67.55,
+        "pivot_price": 74.84,
+        "stop_loss_price": 69.23,
+        "rs_rating": 29.5,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SCHW",
+        "name": "Charles Schwab Corporation",
+        "current_price": 94.92,
+        "pivot_price": 96.14,
+        "stop_loss_price": 88.93,
+        "rs_rating": 29.3,
+        "volume_ratio": 0.35,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "VST",
+        "name": "Vistra Corp",
+        "current_price": 146.81,
+        "pivot_price": 151.73,
+        "stop_loss_price": 140.35,
+        "rs_rating": 29.1,
+        "volume_ratio": 0.38,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "QCOM",
+        "name": "Qualcomm",
+        "current_price": 163.08,
+        "pivot_price": 182.39,
+        "stop_loss_price": 168.71,
+        "rs_rating": 28.9,
+        "volume_ratio": 0.31,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ZTS",
+        "name": "Zoetis",
+        "current_price": 82.64,
+        "pivot_price": 86.58,
+        "stop_loss_price": 80.09,
+        "rs_rating": 28.7,
+        "volume_ratio": 0.51,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "AZO",
+        "name": "AutoZone",
+        "current_price": 3081.88,
+        "pivot_price": 3426.13,
+        "stop_loss_price": 3169.17,
+        "rs_rating": 28.6,
+        "volume_ratio": 0.48,
         "grade": "WATCH"
       },
       {
         "symbol": "UAL",
         "name": "United Airlines Holdings",
-        "current_price": 107.13,
+        "current_price": 107.88,
         "pivot_price": 122.08,
         "stop_loss_price": 112.92,
-        "rs_rating": 27.1,
-        "volume_ratio": 0.18,
+        "rs_rating": 28.4,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
-        "symbol": "ISRG",
-        "name": "Intuitive Surgical",
-        "current_price": 432.0,
-        "pivot_price": 463.25,
-        "stop_loss_price": 428.51,
-        "rs_rating": 26.9,
-        "volume_ratio": 0.24,
+        "symbol": "NVO",
+        "name": "Novo Nordisk",
+        "current_price": 40.31,
+        "pivot_price": 42.3,
+        "stop_loss_price": 39.13,
+        "rs_rating": 28.2,
+        "volume_ratio": 0.55,
         "grade": "WATCH"
       },
       {
         "symbol": "ROL",
         "name": "Rollins, Inc.",
-        "current_price": 38.76,
+        "current_price": 39.03,
         "pivot_price": 39.5,
         "stop_loss_price": 36.54,
-        "rs_rating": 26.7,
-        "volume_ratio": 0.17,
+        "rs_rating": 28.0,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
-        "symbol": "TJX",
-        "name": "TJX Companies",
-        "current_price": 141.23,
-        "pivot_price": 147.44,
-        "stop_loss_price": 136.38,
-        "rs_rating": 26.5,
-        "volume_ratio": 0.17,
+        "symbol": "VICI",
+        "name": "Vici Properties",
+        "current_price": 24.08,
+        "pivot_price": 24.91,
+        "stop_loss_price": 23.04,
+        "rs_rating": 27.8,
+        "volume_ratio": 0.61,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HAL",
+        "name": "Halliburton",
+        "current_price": 31.52,
+        "pivot_price": 33.62,
+        "stop_loss_price": 31.1,
+        "rs_rating": 27.6,
+        "volume_ratio": 0.44,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "JPM",
+        "name": "JPMorgan Chase",
+        "current_price": 311.19,
+        "pivot_price": 347.2,
+        "stop_loss_price": 321.16,
+        "rs_rating": 27.4,
+        "volume_ratio": 0.59,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "FISV",
+        "name": "Fiserv",
+        "current_price": 50.21,
+        "pivot_price": 65.27,
+        "stop_loss_price": 60.37,
+        "rs_rating": 27.3,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MOS",
+        "name": "Mosaic Company (The)",
+        "current_price": 22.06,
+        "pivot_price": 23.49,
+        "stop_loss_price": 21.73,
+        "rs_rating": 27.1,
+        "volume_ratio": 0.33,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "FLEX",
+        "name": "Flex Ltd.",
+        "current_price": 87.39,
+        "pivot_price": 90.22,
+        "stop_loss_price": 83.45,
+        "rs_rating": 26.9,
+        "volume_ratio": 0.91,
         "grade": "WATCH"
       },
       {
         "symbol": "ROK",
         "name": "Rockwell Automation",
-        "current_price": 402.69,
+        "current_price": 404.16,
         "pivot_price": 413.5,
         "stop_loss_price": 382.49,
+        "rs_rating": 26.7,
+        "volume_ratio": 0.36,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ISRG",
+        "name": "Intuitive Surgical",
+        "current_price": 432.49,
+        "pivot_price": 463.25,
+        "stop_loss_price": 428.51,
+        "rs_rating": 26.5,
+        "volume_ratio": 0.63,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TJX",
+        "name": "TJX Companies",
+        "current_price": 141.18,
+        "pivot_price": 147.44,
+        "stop_loss_price": 136.38,
         "rs_rating": 26.3,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BMY",
-        "name": "Bristol Myers Squibb",
-        "current_price": 56.54,
-        "pivot_price": 65.54,
-        "stop_loss_price": 60.62,
-        "rs_rating": 26.1,
-        "volume_ratio": 0.23,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "WFC",
-        "name": "Wells Fargo",
-        "current_price": 79.59,
-        "pivot_price": 86.86,
-        "stop_loss_price": 80.35,
-        "rs_rating": 26.0,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.4,
         "grade": "WATCH"
       },
       {
         "symbol": "PPL",
         "name": "PPL Corporation",
-        "current_price": 33.28,
+        "current_price": 33.34,
         "pivot_price": 36.21,
         "stop_loss_price": 33.49,
+        "rs_rating": 26.1,
+        "volume_ratio": 0.74,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BX",
+        "name": "Blackstone",
+        "current_price": 115.26,
+        "pivot_price": 126.67,
+        "stop_loss_price": 117.17,
+        "rs_rating": 26.0,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PCAR",
+        "name": "PACCAR",
+        "current_price": 107.91,
+        "pivot_price": 113.68,
+        "stop_loss_price": 105.15,
         "rs_rating": 25.8,
-        "volume_ratio": 0.31,
+        "volume_ratio": 0.37,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BMY",
+        "name": "Bristol Myers Squibb",
+        "current_price": 56.41,
+        "pivot_price": 65.54,
+        "stop_loss_price": 60.62,
+        "rs_rating": 25.6,
+        "volume_ratio": 0.67,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SNA",
+        "name": "Snap-on",
+        "current_price": 353.01,
+        "pivot_price": 375.13,
+        "stop_loss_price": 347.0,
+        "rs_rating": 25.4,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
@@ -60158,288 +60178,278 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 80.39,
         "pivot_price": 90.71,
         "stop_loss_price": 83.91,
-        "rs_rating": 25.6,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "TMUS",
-        "name": "T-Mobile US",
-        "current_price": 171.63,
-        "pivot_price": 174.36,
-        "stop_loss_price": 161.28,
-        "rs_rating": 25.4,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PCAR",
-        "name": "PACCAR",
-        "current_price": 107.32,
-        "pivot_price": 113.68,
-        "stop_loss_price": 105.15,
         "rs_rating": 25.2,
-        "volume_ratio": 0.1,
+        "volume_ratio": 0.48,
         "grade": "WATCH"
       },
       {
-        "symbol": "BX",
-        "name": "Blackstone",
-        "current_price": 114.48,
-        "pivot_price": 126.67,
-        "stop_loss_price": 117.17,
+        "symbol": "WFC",
+        "name": "Wells Fargo",
+        "current_price": 79.33,
+        "pivot_price": 86.86,
+        "stop_loss_price": 80.35,
         "rs_rating": 25.0,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SNA",
-        "name": "Snap-on",
-        "current_price": 351.51,
-        "pivot_price": 375.13,
-        "stop_loss_price": 347.0,
-        "rs_rating": 24.9,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "TXT",
-        "name": "Textron",
-        "current_price": 81.38,
-        "pivot_price": 87.38,
-        "stop_loss_price": 80.83,
-        "rs_rating": 24.7,
-        "volume_ratio": 0.26,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NU",
-        "name": "Nu Holdings",
-        "current_price": 13.05,
-        "pivot_price": 13.54,
-        "stop_loss_price": 12.52,
-        "rs_rating": 24.5,
-        "volume_ratio": 0.19,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SYK",
-        "name": "Stryker",
-        "current_price": 295.74,
-        "pivot_price": 334.89,
-        "stop_loss_price": 309.77,
-        "rs_rating": 24.3,
-        "volume_ratio": 0.29,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "USB",
-        "name": "U.S. Bancorp",
-        "current_price": 53.35,
-        "pivot_price": 61.5,
-        "stop_loss_price": 56.89,
-        "rs_rating": 24.1,
-        "volume_ratio": 0.23,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
         "symbol": "DOW",
         "name": "Dow Inc.",
-        "current_price": 26.78,
+        "current_price": 26.92,
         "pivot_price": 33.06,
         "stop_loss_price": 30.58,
-        "rs_rating": 23.9,
-        "volume_ratio": 0.33,
+        "rs_rating": 24.9,
+        "volume_ratio": 0.79,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TMUS",
+        "name": "T-Mobile US",
+        "current_price": 171.6,
+        "pivot_price": 174.36,
+        "stop_loss_price": 161.28,
+        "rs_rating": 24.7,
+        "volume_ratio": 0.39,
         "grade": "WATCH"
       },
       {
         "symbol": "APO",
         "name": "Apollo Global",
-        "current_price": 116.35,
+        "current_price": 116.76,
         "pivot_price": 127.49,
         "stop_loss_price": 117.93,
+        "rs_rating": 24.5,
+        "volume_ratio": 0.49,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TXT",
+        "name": "Textron",
+        "current_price": 81.39,
+        "pivot_price": 87.38,
+        "stop_loss_price": 80.83,
+        "rs_rating": 24.3,
+        "volume_ratio": 0.72,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SYK",
+        "name": "Stryker",
+        "current_price": 295.67,
+        "pivot_price": 334.89,
+        "stop_loss_price": 309.77,
+        "rs_rating": 24.1,
+        "volume_ratio": 0.76,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "USB",
+        "name": "U.S. Bancorp",
+        "current_price": 53.32,
+        "pivot_price": 61.5,
+        "stop_loss_price": 56.89,
+        "rs_rating": 23.9,
+        "volume_ratio": 0.69,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NU",
+        "name": "Nu Holdings",
+        "current_price": 13.02,
+        "pivot_price": 13.54,
+        "stop_loss_price": 12.52,
         "rs_rating": 23.7,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FITB",
-        "name": "Fifth Third Bancorp",
-        "current_price": 47.01,
-        "pivot_price": 54.95,
-        "stop_loss_price": 50.83,
-        "rs_rating": 23.6,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "KKR",
-        "name": "KKR & Co",
-        "current_price": 93.08,
-        "pivot_price": 102.19,
-        "stop_loss_price": 94.53,
-        "rs_rating": 23.4,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "AXP",
-        "name": "American Express",
-        "current_price": 305.73,
-        "pivot_price": 328.31,
-        "stop_loss_price": 303.69,
-        "rs_rating": 23.2,
-        "volume_ratio": 0.23,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
         "symbol": "PNR",
         "name": "Pentair",
-        "current_price": 65.71,
+        "current_price": 66.35,
         "pivot_price": 74.14,
         "stop_loss_price": 68.58,
-        "rs_rating": 23.0,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "COHR",
-        "name": "Coherent Corp.",
-        "current_price": 248.31,
-        "pivot_price": 295.19,
-        "stop_loss_price": 273.05,
-        "rs_rating": 22.8,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SW",
-        "name": "Smurfit Westrock",
-        "current_price": 39.09,
-        "pivot_price": 45.08,
-        "stop_loss_price": 41.7,
-        "rs_rating": 22.6,
-        "volume_ratio": 0.22,
+        "rs_rating": 23.6,
+        "volume_ratio": 0.35,
         "grade": "WATCH"
       },
       {
         "symbol": "TTWO",
         "name": "Take-Two",
-        "current_price": 206.48,
+        "current_price": 208.82,
         "pivot_price": 244.81,
         "stop_loss_price": 226.45,
-        "rs_rating": 22.4,
-        "volume_ratio": 0.12,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "TWLO",
-        "name": "Twilio",
-        "current_price": 174.74,
-        "pivot_price": 225.84,
-        "stop_loss_price": 208.9,
-        "rs_rating": 22.3,
-        "volume_ratio": 0.23,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ODFL",
-        "name": "Old Dominion",
-        "current_price": 171.95,
-        "pivot_price": 188.14,
-        "stop_loss_price": 174.03,
-        "rs_rating": 22.1,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DASH",
-        "name": "DoorDash",
-        "current_price": 174.15,
-        "pivot_price": 183.82,
-        "stop_loss_price": 170.03,
-        "rs_rating": 21.9,
-        "volume_ratio": 0.12,
+        "rs_rating": 23.4,
+        "volume_ratio": 0.29,
         "grade": "WATCH"
       },
       {
         "symbol": "TRMB",
         "name": "Trimble Inc.",
-        "current_price": 56.98,
+        "current_price": 57.79,
         "pivot_price": 58.33,
         "stop_loss_price": 53.96,
-        "rs_rating": 21.7,
-        "volume_ratio": 0.22,
+        "rs_rating": 23.2,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
-        "symbol": "HUBB",
-        "name": "Hubbell Incorporated",
-        "current_price": 442.66,
-        "pivot_price": 456.79,
-        "stop_loss_price": 422.53,
-        "rs_rating": 21.5,
-        "volume_ratio": 0.15,
+        "symbol": "FITB",
+        "name": "Fifth Third Bancorp",
+        "current_price": 47.06,
+        "pivot_price": 54.95,
+        "stop_loss_price": 50.83,
+        "rs_rating": 23.0,
+        "volume_ratio": 0.51,
         "grade": "WATCH"
       },
       {
-        "symbol": "TROW",
-        "name": "T. Rowe Price",
-        "current_price": 93.85,
-        "pivot_price": 110.6,
-        "stop_loss_price": 102.3,
-        "rs_rating": 21.3,
-        "volume_ratio": 0.26,
+        "symbol": "KKR",
+        "name": "KKR & Co",
+        "current_price": 93.26,
+        "pivot_price": 102.19,
+        "stop_loss_price": 94.53,
+        "rs_rating": 22.8,
+        "volume_ratio": 0.57,
         "grade": "WATCH"
       },
       {
-        "symbol": "ARM",
-        "name": "Arm Holdings",
-        "current_price": 181.05,
-        "pivot_price": 207.44,
-        "stop_loss_price": 191.88,
-        "rs_rating": 21.2,
-        "volume_ratio": 0.24,
+        "symbol": "SW",
+        "name": "Smurfit Westrock",
+        "current_price": 39.29,
+        "pivot_price": 45.08,
+        "stop_loss_price": 41.7,
+        "rs_rating": 22.6,
+        "volume_ratio": 0.51,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "AXP",
+        "name": "American Express",
+        "current_price": 305.86,
+        "pivot_price": 328.31,
+        "stop_loss_price": 303.69,
+        "rs_rating": 22.4,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TWLO",
+        "name": "Twilio",
+        "current_price": 175.47,
+        "pivot_price": 225.84,
+        "stop_loss_price": 208.9,
+        "rs_rating": 22.3,
+        "volume_ratio": 0.5,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "current_price": 248.2,
+        "pivot_price": 295.19,
+        "stop_loss_price": 273.05,
+        "rs_rating": 22.1,
+        "volume_ratio": 0.35,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ODFL",
+        "name": "Old Dominion",
+        "current_price": 172.58,
+        "pivot_price": 188.14,
+        "stop_loss_price": 174.03,
+        "rs_rating": 21.9,
+        "volume_ratio": 0.39,
         "grade": "WATCH"
       },
       {
         "symbol": "CSGP",
         "name": "CoStar Group",
-        "current_price": 31.58,
+        "current_price": 31.89,
         "pivot_price": 35.1,
         "stop_loss_price": 32.47,
-        "rs_rating": 21.0,
-        "volume_ratio": 0.12,
+        "rs_rating": 21.7,
+        "volume_ratio": 0.38,
         "grade": "WATCH"
       },
       {
-        "symbol": "PNC",
-        "name": "PNC Financial Services",
-        "current_price": 203.01,
-        "pivot_price": 234.95,
-        "stop_loss_price": 217.33,
-        "rs_rating": 20.8,
-        "volume_ratio": 0.27,
+        "symbol": "HUBB",
+        "name": "Hubbell Incorporated",
+        "current_price": 445.43,
+        "pivot_price": 456.79,
+        "stop_loss_price": 422.53,
+        "rs_rating": 21.5,
+        "volume_ratio": 0.33,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TROW",
+        "name": "T. Rowe Price",
+        "current_price": 94.38,
+        "pivot_price": 110.6,
+        "stop_loss_price": 102.3,
+        "rs_rating": 21.3,
+        "volume_ratio": 0.66,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DASH",
+        "name": "DoorDash",
+        "current_price": 174.42,
+        "pivot_price": 183.82,
+        "stop_loss_price": 170.03,
+        "rs_rating": 21.2,
+        "volume_ratio": 0.33,
         "grade": "WATCH"
       },
       {
         "symbol": "EME",
         "name": "Emcor",
-        "current_price": 685.1,
+        "current_price": 688.13,
         "pivot_price": 705.93,
         "stop_loss_price": 652.99,
-        "rs_rating": 20.6,
-        "volume_ratio": 0.19,
+        "rs_rating": 21.0,
+        "volume_ratio": 0.41,
         "grade": "WATCH"
       },
       {
-        "symbol": "ROST",
-        "name": "Ross Stores",
-        "current_price": 197.94,
-        "pivot_price": 243.22,
-        "stop_loss_price": 224.98,
+        "symbol": "PHM",
+        "name": "PulteGroup",
+        "current_price": 113.43,
+        "pivot_price": 137.27,
+        "stop_loss_price": 126.97,
+        "rs_rating": 20.8,
+        "volume_ratio": 0.54,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PNC",
+        "name": "PNC Financial Services",
+        "current_price": 203.3,
+        "pivot_price": 234.95,
+        "stop_loss_price": 217.33,
+        "rs_rating": 20.6,
+        "volume_ratio": 0.72,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "Q",
+        "name": "Qnity Electronics",
+        "current_price": 108.53,
+        "pivot_price": 129.92,
+        "stop_loss_price": 120.18,
         "rs_rating": 20.4,
-        "volume_ratio": 0.25,
+        "volume_ratio": 0.41,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ALGN",
+        "name": "Align Technology",
+        "current_price": 146.18,
+        "pivot_price": 177.04,
+        "stop_loss_price": 163.76,
+        "rs_rating": 20.2,
+        "volume_ratio": 0.58,
         "grade": "WATCH"
       },
       {
@@ -60448,948 +60458,938 @@ window.ONEIL_DASHBOARD_DATA = {
         "current_price": 67.37,
         "pivot_price": 68.35,
         "stop_loss_price": 63.22,
-        "rs_rating": 20.2,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PHM",
-        "name": "PulteGroup",
-        "current_price": 112.66,
-        "pivot_price": 137.27,
-        "stop_loss_price": 126.97,
         "rs_rating": 20.0,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.41,
         "grade": "WATCH"
       },
       {
-        "symbol": "Q",
-        "name": "Qnity Electronics",
-        "current_price": 107.99,
-        "pivot_price": 129.92,
-        "stop_loss_price": 120.18,
+        "symbol": "ROST",
+        "name": "Ross Stores",
+        "current_price": 197.85,
+        "pivot_price": 243.22,
+        "stop_loss_price": 224.98,
         "rs_rating": 19.9,
-        "volume_ratio": 0.14,
+        "volume_ratio": 0.6,
         "grade": "WATCH"
       },
       {
-        "symbol": "ALGN",
-        "name": "Align Technology",
-        "current_price": 145.15,
-        "pivot_price": 177.04,
-        "stop_loss_price": 163.76,
+        "symbol": "ARM",
+        "name": "Arm Holdings",
+        "current_price": 179.79,
+        "pivot_price": 207.44,
+        "stop_loss_price": 191.88,
         "rs_rating": 19.7,
-        "volume_ratio": 0.18,
+        "volume_ratio": 0.5,
         "grade": "WATCH"
       },
       {
         "symbol": "SRE",
         "name": "Sempra",
-        "current_price": 78.57,
+        "current_price": 78.87,
         "pivot_price": 81.97,
         "stop_loss_price": 75.82,
         "rs_rating": 19.5,
-        "volume_ratio": 0.25,
+        "volume_ratio": 0.78,
         "grade": "WATCH"
       },
       {
         "symbol": "FDXF",
         "name": "FedEx Freight",
-        "current_price": 122.68,
+        "current_price": 122.96,
         "pivot_price": 134.58,
         "stop_loss_price": 124.49,
         "rs_rating": 19.3,
-        "volume_ratio": 0.1,
+        "volume_ratio": 0.33,
         "grade": "WATCH"
       },
       {
         "symbol": "MKC",
         "name": "McCormick & Company",
-        "current_price": 47.58,
+        "current_price": 47.63,
         "pivot_price": 50.07,
         "stop_loss_price": 46.31,
         "rs_rating": 19.1,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.57,
         "grade": "WATCH"
       },
       {
         "symbol": "TFC",
         "name": "Truist Financial",
-        "current_price": 42.67,
+        "current_price": 42.79,
         "pivot_price": 50.42,
         "stop_loss_price": 46.64,
         "rs_rating": 18.9,
-        "volume_ratio": 0.26,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ASML",
-        "name": "ASML",
-        "current_price": 1378.06,
-        "pivot_price": 1563.46,
-        "stop_loss_price": 1446.2,
-        "rs_rating": 18.8,
-        "volume_ratio": 0.26,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
         "symbol": "MGM",
         "name": "MGM Resorts",
-        "current_price": 33.04,
+        "current_price": 33.09,
         "pivot_price": 35.5,
         "stop_loss_price": 32.84,
-        "rs_rating": 18.6,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "RF",
-        "name": "Regions Financial Corporation",
-        "current_price": 24.47,
-        "pivot_price": 28.93,
-        "stop_loss_price": 26.76,
-        "rs_rating": 18.4,
-        "volume_ratio": 0.26,
+        "rs_rating": 18.8,
+        "volume_ratio": 0.43,
         "grade": "WATCH"
       },
       {
         "symbol": "GL",
         "name": "Globe Life",
-        "current_price": 142.47,
+        "current_price": 142.97,
         "pivot_price": 164.83,
         "stop_loss_price": 152.47,
+        "rs_rating": 18.6,
+        "volume_ratio": 0.77,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "RF",
+        "name": "Regions Financial Corporation",
+        "current_price": 24.5,
+        "pivot_price": 28.93,
+        "stop_loss_price": 26.76,
+        "rs_rating": 18.4,
+        "volume_ratio": 0.59,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ASML",
+        "name": "ASML",
+        "current_price": 1375.28,
+        "pivot_price": 1563.46,
+        "stop_loss_price": 1446.2,
         "rs_rating": 18.2,
-        "volume_ratio": 0.14,
+        "volume_ratio": 0.49,
         "grade": "WATCH"
       },
       {
         "symbol": "GEV",
         "name": "GE Vernova",
-        "current_price": 806.95,
+        "current_price": 809.29,
         "pivot_price": 869.93,
         "stop_loss_price": 804.69,
         "rs_rating": 18.0,
-        "volume_ratio": 0.13,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CHRW",
-        "name": "C.H. Robinson",
-        "current_price": 146.42,
-        "pivot_price": 149.49,
-        "stop_loss_price": 138.28,
-        "rs_rating": 17.8,
-        "volume_ratio": 0.11,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DHI",
-        "name": "D. R. Horton",
-        "current_price": 129.97,
-        "pivot_price": 158.58,
-        "stop_loss_price": 146.69,
-        "rs_rating": 17.6,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "LITE",
-        "name": "Lumentum",
-        "current_price": 624.3,
-        "pivot_price": 705.3,
-        "stop_loss_price": 652.4,
-        "rs_rating": 17.5,
-        "volume_ratio": 0.34,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MS",
-        "name": "Morgan Stanley",
-        "current_price": 166.81,
-        "pivot_price": 192.01,
-        "stop_loss_price": 177.61,
-        "rs_rating": 17.3,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BKR",
-        "name": "Baker Hughes",
-        "current_price": 48.88,
-        "pivot_price": 49.93,
-        "stop_loss_price": 46.19,
-        "rs_rating": 17.1,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HONA",
-        "name": "Honeywell Aerospace",
-        "current_price": 171.75,
-        "pivot_price": 175.42,
-        "stop_loss_price": 162.26,
-        "rs_rating": 16.9,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "GS",
-        "name": "Goldman Sachs",
-        "current_price": 814.21,
-        "pivot_price": 926.99,
-        "stop_loss_price": 857.47,
-        "rs_rating": 16.7,
-        "volume_ratio": 0.21,
+        "volume_ratio": 0.39,
         "grade": "WATCH"
       },
       {
         "symbol": "AXON",
         "name": "Axon Enterprise",
-        "current_price": 423.98,
+        "current_price": 429.63,
         "pivot_price": 458.67,
         "stop_loss_price": 424.27,
+        "rs_rating": 17.8,
+        "volume_ratio": 0.46,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HONA",
+        "name": "Honeywell Aerospace",
+        "current_price": 172.93,
+        "pivot_price": 175.42,
+        "stop_loss_price": 162.26,
+        "rs_rating": 17.6,
+        "volume_ratio": 0.43,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BKR",
+        "name": "Baker Hughes",
+        "current_price": 49.14,
+        "pivot_price": 49.93,
+        "stop_loss_price": 46.19,
+        "rs_rating": 17.5,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DHI",
+        "name": "D. R. Horton",
+        "current_price": 130.48,
+        "pivot_price": 158.58,
+        "stop_loss_price": 146.69,
+        "rs_rating": 17.3,
+        "volume_ratio": 0.53,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "LITE",
+        "name": "Lumentum",
+        "current_price": 626.93,
+        "pivot_price": 705.3,
+        "stop_loss_price": 652.4,
+        "rs_rating": 17.1,
+        "volume_ratio": 0.57,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CHRW",
+        "name": "C.H. Robinson",
+        "current_price": 146.46,
+        "pivot_price": 149.49,
+        "stop_loss_price": 138.28,
+        "rs_rating": 16.9,
+        "volume_ratio": 0.37,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MS",
+        "name": "Morgan Stanley",
+        "current_price": 166.79,
+        "pivot_price": 192.01,
+        "stop_loss_price": 177.61,
+        "rs_rating": 16.7,
+        "volume_ratio": 0.42,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "GS",
+        "name": "Goldman Sachs",
+        "current_price": 813.62,
+        "pivot_price": 926.99,
+        "stop_loss_price": 857.47,
         "rs_rating": 16.5,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
         "symbol": "C",
         "name": "Citigroup",
-        "current_price": 111.54,
+        "current_price": 111.68,
         "pivot_price": 125.48,
         "stop_loss_price": 116.07,
         "rs_rating": 16.3,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MTB",
-        "name": "M&T Bank",
-        "current_price": 191.67,
-        "pivot_price": 223.25,
-        "stop_loss_price": 206.51,
-        "rs_rating": 16.2,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CFG",
-        "name": "Citizens Financial Group",
-        "current_price": 55.64,
-        "pivot_price": 65.82,
-        "stop_loss_price": 60.88,
-        "rs_rating": 16.0,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
         "symbol": "TT",
         "name": "Trane Technologies",
-        "current_price": 389.8,
+        "current_price": 392.43,
         "pivot_price": 436.39,
         "stop_loss_price": 403.66,
+        "rs_rating": 16.2,
+        "volume_ratio": 0.53,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CFG",
+        "name": "Citizens Financial Group",
+        "current_price": 55.75,
+        "pivot_price": 65.82,
+        "stop_loss_price": 60.88,
+        "rs_rating": 16.0,
+        "volume_ratio": 0.47,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MTB",
+        "name": "M&T Bank",
+        "current_price": 191.4,
+        "pivot_price": 223.25,
+        "stop_loss_price": 206.51,
         "rs_rating": 15.8,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CRH",
-        "name": "CRH plc",
-        "current_price": 87.82,
-        "pivot_price": 98.6,
-        "stop_loss_price": 91.2,
-        "rs_rating": 15.6,
-        "volume_ratio": 0.17,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "TSM",
-        "name": "TSMC",
-        "current_price": 343.49,
-        "pivot_price": 415.51,
-        "stop_loss_price": 384.35,
-        "rs_rating": 15.4,
-        "volume_ratio": 0.24,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
         "symbol": "EXPE",
         "name": "Expedia Group",
-        "current_price": 230.42,
+        "current_price": 232.53,
         "pivot_price": 274.27,
         "stop_loss_price": 253.7,
-        "rs_rating": 15.2,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "KEY",
-        "name": "KeyCorp",
-        "current_price": 18.08,
-        "pivot_price": 21.44,
-        "stop_loss_price": 19.83,
-        "rs_rating": 15.1,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "WY",
-        "name": "Weyerhaeuser",
-        "current_price": 19.24,
-        "pivot_price": 21.11,
-        "stop_loss_price": 19.53,
-        "rs_rating": 14.9,
-        "volume_ratio": 0.25,
+        "rs_rating": 15.6,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
         "symbol": "EXE",
         "name": "Expand Energy",
-        "current_price": 83.36,
+        "current_price": 84.12,
         "pivot_price": 89.09,
         "stop_loss_price": 82.41,
-        "rs_rating": 14.7,
-        "volume_ratio": 0.33,
+        "rs_rating": 15.4,
+        "volume_ratio": 0.78,
         "grade": "WATCH"
       },
       {
         "symbol": "EQT",
         "name": "EQT Corporation",
-        "current_price": 47.17,
+        "current_price": 47.68,
         "pivot_price": 53.43,
         "stop_loss_price": 49.42,
+        "rs_rating": 15.2,
+        "volume_ratio": 0.83,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CRH",
+        "name": "CRH plc",
+        "current_price": 88.07,
+        "pivot_price": 98.6,
+        "stop_loss_price": 91.2,
+        "rs_rating": 15.1,
+        "volume_ratio": 0.38,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "WY",
+        "name": "Weyerhaeuser",
+        "current_price": 19.32,
+        "pivot_price": 21.11,
+        "stop_loss_price": 19.53,
+        "rs_rating": 14.9,
+        "volume_ratio": 0.59,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "KEY",
+        "name": "KeyCorp",
+        "current_price": 18.12,
+        "pivot_price": 21.44,
+        "stop_loss_price": 19.83,
+        "rs_rating": 14.7,
+        "volume_ratio": 0.44,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "TSM",
+        "name": "TSMC",
+        "current_price": 342.59,
+        "pivot_price": 415.51,
+        "stop_loss_price": 384.35,
         "rs_rating": 14.5,
-        "volume_ratio": 0.43,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BAC",
-        "name": "Bank of America",
-        "current_price": 47.16,
-        "pivot_price": 50.73,
-        "stop_loss_price": 46.93,
-        "rs_rating": 14.3,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BSX",
-        "name": "Boston Scientific",
-        "current_price": 46.51,
-        "pivot_price": 47.21,
-        "stop_loss_price": 43.67,
-        "rs_rating": 14.1,
-        "volume_ratio": 0.16,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "GOOGL",
-        "name": "Alphabet",
-        "current_price": 285.1,
-        "pivot_price": 304.73,
-        "stop_loss_price": 281.88,
-        "rs_rating": 13.9,
-        "volume_ratio": 0.32,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ADM",
-        "name": "Archer Daniels Midland",
-        "current_price": 62.52,
-        "pivot_price": 72.86,
-        "stop_loss_price": 67.4,
-        "rs_rating": 13.8,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "COO",
-        "name": "Cooper Companies (The)",
-        "current_price": 58.24,
-        "pivot_price": 64.31,
-        "stop_loss_price": 59.49,
-        "rs_rating": 13.6,
-        "volume_ratio": 0.22,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       },
       {
         "symbol": "WYNN",
         "name": "Wynn Resorts",
-        "current_price": 80.81,
+        "current_price": 81.53,
         "pivot_price": 89.63,
         "stop_loss_price": 82.91,
-        "rs_rating": 13.4,
-        "volume_ratio": 0.18,
+        "rs_rating": 14.3,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
-        "symbol": "INTC",
-        "name": "Intel",
-        "current_price": 57.61,
-        "pivot_price": 64.06,
-        "stop_loss_price": 59.26,
-        "rs_rating": 13.2,
-        "volume_ratio": 0.25,
+        "symbol": "BAC",
+        "name": "Bank of America",
+        "current_price": 47.19,
+        "pivot_price": 50.73,
+        "stop_loss_price": 46.93,
+        "rs_rating": 14.1,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
-        "symbol": "GOOG",
-        "name": "Alphabet Inc. (Class C)",
-        "current_price": 281.34,
-        "pivot_price": 301.38,
-        "stop_loss_price": 278.78,
-        "rs_rating": 13.0,
-        "volume_ratio": 0.29,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NRG",
-        "name": "NRG Energy",
-        "current_price": 107.0,
-        "pivot_price": 110.5,
-        "stop_loss_price": 102.21,
-        "rs_rating": 12.8,
-        "volume_ratio": 0.15,
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "current_price": 285.55,
+        "pivot_price": 304.73,
+        "stop_loss_price": 281.88,
+        "rs_rating": 13.9,
+        "volume_ratio": 0.57,
         "grade": "WATCH"
       },
       {
         "symbol": "CARR",
         "name": "Carrier Global",
-        "current_price": 50.15,
+        "current_price": 50.53,
         "pivot_price": 57.17,
         "stop_loss_price": 52.88,
-        "rs_rating": 12.6,
-        "volume_ratio": 0.25,
+        "rs_rating": 13.8,
+        "volume_ratio": 0.55,
         "grade": "WATCH"
       },
       {
-        "symbol": "GIS",
-        "name": "General Mills",
-        "current_price": 31.06,
-        "pivot_price": 36.68,
-        "stop_loss_price": 33.93,
-        "rs_rating": 12.5,
-        "volume_ratio": 0.34,
+        "symbol": "ADM",
+        "name": "Archer Daniels Midland",
+        "current_price": 62.57,
+        "pivot_price": 72.86,
+        "stop_loss_price": 67.4,
+        "rs_rating": 13.6,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "NRG",
+        "name": "NRG Energy",
+        "current_price": 107.61,
+        "pivot_price": 110.5,
+        "stop_loss_price": 102.21,
+        "rs_rating": 13.4,
+        "volume_ratio": 0.43,
         "grade": "WATCH"
       },
       {
         "symbol": "LYB",
         "name": "LyondellBasell",
-        "current_price": 48.22,
+        "current_price": 48.41,
         "pivot_price": 63.8,
         "stop_loss_price": 59.02,
-        "rs_rating": 12.3,
-        "volume_ratio": 0.26,
+        "rs_rating": 13.2,
+        "volume_ratio": 0.76,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "GOOG",
+        "name": "Alphabet Inc. (Class C)",
+        "current_price": 281.75,
+        "pivot_price": 301.38,
+        "stop_loss_price": 278.78,
+        "rs_rating": 13.0,
+        "volume_ratio": 0.54,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "COO",
+        "name": "Cooper Companies (The)",
+        "current_price": 58.06,
+        "pivot_price": 64.31,
+        "stop_loss_price": 59.49,
+        "rs_rating": 12.8,
+        "volume_ratio": 0.47,
         "grade": "WATCH"
       },
       {
         "symbol": "IP",
         "name": "International Paper",
-        "current_price": 30.56,
+        "current_price": 30.61,
         "pivot_price": 35.47,
         "stop_loss_price": 32.81,
+        "rs_rating": 12.6,
+        "volume_ratio": 0.49,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "INTC",
+        "name": "Intel",
+        "current_price": 57.5,
+        "pivot_price": 64.06,
+        "stop_loss_price": 59.26,
+        "rs_rating": 12.5,
+        "volume_ratio": 0.46,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BSX",
+        "name": "Boston Scientific",
+        "current_price": 46.01,
+        "pivot_price": 47.21,
+        "stop_loss_price": 43.67,
+        "rs_rating": 12.3,
+        "volume_ratio": 0.6,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "GIS",
+        "name": "General Mills",
+        "current_price": 30.98,
+        "pivot_price": 36.68,
+        "stop_loss_price": 33.93,
         "rs_rating": 12.1,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.79,
         "grade": "WATCH"
       },
       {
         "symbol": "HRL",
         "name": "Hormel Foods",
-        "current_price": 18.78,
+        "current_price": 18.81,
         "pivot_price": 23.94,
         "stop_loss_price": 22.14,
         "rs_rating": 11.9,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "XYL",
-        "name": "Xylem Inc.",
-        "current_price": 97.79,
-        "pivot_price": 102.44,
-        "stop_loss_price": 94.76,
-        "rs_rating": 11.7,
-        "volume_ratio": 0.14,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "ETN",
-        "name": "Eaton Corp",
-        "current_price": 331.88,
-        "pivot_price": 368.63,
-        "stop_loss_price": 340.98,
-        "rs_rating": 11.5,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.63,
         "grade": "WATCH"
       },
       {
         "symbol": "CDNS",
         "name": "Cadence Design",
-        "current_price": 275.69,
+        "current_price": 279.02,
         "pivot_price": 339.65,
         "stop_loss_price": 314.18,
+        "rs_rating": 11.7,
+        "volume_ratio": 0.62,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "XYL",
+        "name": "Xylem Inc.",
+        "current_price": 98.19,
+        "pivot_price": 102.44,
+        "stop_loss_price": 94.76,
+        "rs_rating": 11.5,
+        "volume_ratio": 0.43,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ETN",
+        "name": "Eaton Corp",
+        "current_price": 333.16,
+        "pivot_price": 368.63,
+        "stop_loss_price": 340.98,
         "rs_rating": 11.4,
-        "volume_ratio": 0.24,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MDB",
-        "name": "MongoDB",
-        "current_price": 278.98,
-        "pivot_price": 346.44,
-        "stop_loss_price": 320.46,
-        "rs_rating": 11.2,
-        "volume_ratio": 0.2,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SMCI",
-        "name": "Super Micro",
-        "current_price": 26.39,
-        "pivot_price": 31.19,
-        "stop_loss_price": 28.85,
-        "rs_rating": 11.0,
-        "volume_ratio": 0.25,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "SYF",
-        "name": "Synchrony Financial",
-        "current_price": 62.8,
-        "pivot_price": 75.36,
-        "stop_loss_price": 69.71,
-        "rs_rating": 10.8,
-        "volume_ratio": 0.16,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
         "symbol": "TTD",
         "name": "The Trade Desk",
-        "current_price": 14.68,
+        "current_price": 14.79,
         "pivot_price": 16.42,
         "stop_loss_price": 15.19,
+        "rs_rating": 11.2,
+        "volume_ratio": 0.5,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MDB",
+        "name": "MongoDB",
+        "current_price": 279.66,
+        "pivot_price": 346.44,
+        "stop_loss_price": 320.46,
+        "rs_rating": 11.0,
+        "volume_ratio": 0.48,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SMCI",
+        "name": "Super Micro",
+        "current_price": 26.34,
+        "pivot_price": 31.19,
+        "stop_loss_price": 28.85,
+        "rs_rating": 10.8,
+        "volume_ratio": 0.4,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "SYF",
+        "name": "Synchrony Financial",
+        "current_price": 62.71,
+        "pivot_price": 75.36,
+        "stop_loss_price": 69.71,
         "rs_rating": 10.6,
-        "volume_ratio": 0.24,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "MELI",
-        "name": "MercadoLibre",
-        "current_price": 1491.5,
-        "pivot_price": 1559.86,
-        "stop_loss_price": 1442.87,
-        "rs_rating": 10.4,
-        "volume_ratio": 0.25,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HBAN",
-        "name": "Huntington Bancshares",
-        "current_price": 13.43,
-        "pivot_price": 15.91,
-        "stop_loss_price": 14.72,
-        "rs_rating": 10.2,
-        "volume_ratio": 0.21,
+        "volume_ratio": 0.6,
         "grade": "WATCH"
       },
       {
         "symbol": "BKNG",
         "name": "Booking Holdings",
-        "current_price": 148.32,
+        "current_price": 149.19,
         "pivot_price": 167.21,
         "stop_loss_price": 154.67,
-        "rs_rating": 10.1,
-        "volume_ratio": 0.22,
+        "rs_rating": 10.4,
+        "volume_ratio": 0.51,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "MELI",
+        "name": "MercadoLibre",
+        "current_price": 1493.68,
+        "pivot_price": 1559.86,
+        "stop_loss_price": 1442.87,
+        "rs_rating": 10.2,
+        "volume_ratio": 0.47,
         "grade": "WATCH"
       },
       {
         "symbol": "SKYD",
         "name": "Skydance",
-        "current_price": 8.64,
+        "current_price": 8.68,
         "pivot_price": 8.93,
         "stop_loss_price": 8.26,
+        "rs_rating": 10.1,
+        "volume_ratio": 0.89,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HBAN",
+        "name": "Huntington Bancshares",
+        "current_price": 13.44,
+        "pivot_price": 15.91,
+        "stop_loss_price": 14.72,
         "rs_rating": 9.9,
-        "volume_ratio": 0.36,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
         "symbol": "ARE",
         "name": "Alexandria Real Estate Equities",
-        "current_price": 40.22,
+        "current_price": 40.24,
         "pivot_price": 46.64,
         "stop_loss_price": 43.14,
         "rs_rating": 9.7,
-        "volume_ratio": 0.15,
+        "volume_ratio": 0.45,
         "grade": "WATCH"
       },
       {
         "symbol": "COF",
         "name": "Capital One",
-        "current_price": 169.56,
+        "current_price": 169.58,
         "pivot_price": 205.43,
         "stop_loss_price": 190.02,
         "rs_rating": 9.5,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.48,
         "grade": "WATCH"
       },
       {
         "symbol": "ONON",
         "name": "On Holding",
-        "current_price": 28.41,
+        "current_price": 28.49,
         "pivot_price": 38.1,
         "stop_loss_price": 35.24,
         "rs_rating": 9.3,
-        "volume_ratio": 0.29,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "BG",
-        "name": "Bunge Global",
-        "current_price": 88.48,
-        "pivot_price": 102.4,
-        "stop_loss_price": 94.72,
-        "rs_rating": 9.1,
-        "volume_ratio": 0.24,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "PODD",
-        "name": "Insulet Corporation",
-        "current_price": 140.46,
-        "pivot_price": 155.6,
-        "stop_loss_price": 143.93,
-        "rs_rating": 9.0,
-        "volume_ratio": 0.15,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
         "symbol": "INTU",
         "name": "Intuit",
-        "current_price": 275.61,
+        "current_price": 277.85,
         "pivot_price": 351.39,
         "stop_loss_price": 325.04,
-        "rs_rating": 8.8,
-        "volume_ratio": 0.26,
+        "rs_rating": 9.1,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       },
       {
         "symbol": "WSM",
         "name": "Williams-Sonoma, Inc.",
-        "current_price": 173.28,
+        "current_price": 175.15,
         "pivot_price": 264.85,
         "stop_loss_price": 244.99,
-        "rs_rating": 8.6,
-        "volume_ratio": 0.3,
+        "rs_rating": 9.0,
+        "volume_ratio": 0.75,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "BG",
+        "name": "Bunge Global",
+        "current_price": 88.31,
+        "pivot_price": 102.4,
+        "stop_loss_price": 94.72,
+        "rs_rating": 8.8,
+        "volume_ratio": 0.58,
         "grade": "WATCH"
       },
       {
         "symbol": "ADBE",
         "name": "Adobe",
-        "current_price": 203.94,
+        "current_price": 205.01,
         "pivot_price": 251.34,
         "stop_loss_price": 232.49,
-        "rs_rating": 8.4,
-        "volume_ratio": 0.29,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "FCX",
-        "name": "Freeport-McMoRan",
-        "current_price": 50.94,
-        "pivot_price": 63.37,
-        "stop_loss_price": 58.62,
-        "rs_rating": 8.2,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "DECK",
-        "name": "Deckers Outdoor",
-        "current_price": 74.17,
-        "pivot_price": 91.47,
-        "stop_loss_price": 84.61,
-        "rs_rating": 8.0,
-        "volume_ratio": 0.21,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CMI",
-        "name": "Cummins",
-        "current_price": 450.86,
-        "pivot_price": 465.99,
-        "stop_loss_price": 431.04,
-        "rs_rating": 7.8,
-        "volume_ratio": 0.15,
+        "rs_rating": 8.6,
+        "volume_ratio": 0.66,
         "grade": "WATCH"
       },
       {
         "symbol": "FIX",
         "name": "Comfort Systems",
-        "current_price": 1172.81,
+        "current_price": 1183.71,
         "pivot_price": 1277.07,
         "stop_loss_price": 1181.29,
+        "rs_rating": 8.4,
+        "volume_ratio": 0.38,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "CMI",
+        "name": "Cummins",
+        "current_price": 453.63,
+        "pivot_price": 465.99,
+        "stop_loss_price": 431.04,
+        "rs_rating": 8.2,
+        "volume_ratio": 0.54,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "PODD",
+        "name": "Insulet Corporation",
+        "current_price": 139.4,
+        "pivot_price": 155.6,
+        "stop_loss_price": 143.93,
+        "rs_rating": 8.0,
+        "volume_ratio": 0.5,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "DECK",
+        "name": "Deckers Outdoor",
+        "current_price": 74.19,
+        "pivot_price": 91.47,
+        "stop_loss_price": 84.61,
+        "rs_rating": 7.8,
+        "volume_ratio": 0.49,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "FCX",
+        "name": "Freeport-McMoRan",
+        "current_price": 50.77,
+        "pivot_price": 63.37,
+        "stop_loss_price": 58.62,
         "rs_rating": 7.7,
-        "volume_ratio": 0.15,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
         "symbol": "FFTY",
         "name": "IBD 50 ETF",
-        "current_price": 29.51,
+        "current_price": 29.55,
         "pivot_price": 30.55,
         "stop_loss_price": 28.26,
         "rs_rating": 7.5,
-        "volume_ratio": 0.15,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "UBER",
-        "name": "Uber",
-        "current_price": 59.27,
-        "pivot_price": 71.26,
-        "stop_loss_price": 65.92,
-        "rs_rating": 7.3,
-        "volume_ratio": 0.48,
+        "volume_ratio": 0.3,
         "grade": "WATCH"
       },
       {
         "symbol": "LII",
         "name": "Lennox International",
-        "current_price": 349.67,
+        "current_price": 353.26,
         "pivot_price": 380.0,
         "stop_loss_price": 351.5,
-        "rs_rating": 7.1,
-        "volume_ratio": 0.16,
+        "rs_rating": 7.3,
+        "volume_ratio": 0.51,
         "grade": "WATCH"
       },
       {
-        "symbol": "GFS",
-        "name": "GlobalFoundries",
-        "current_price": 38.06,
-        "pivot_price": 43.93,
-        "stop_loss_price": 40.64,
-        "rs_rating": 6.9,
-        "volume_ratio": 0.23,
+        "symbol": "UBER",
+        "name": "Uber",
+        "current_price": 58.86,
+        "pivot_price": 71.26,
+        "stop_loss_price": 65.92,
+        "rs_rating": 7.1,
+        "volume_ratio": 1.03,
         "grade": "WATCH"
       },
       {
         "symbol": "BA",
         "name": "Boeing",
-        "current_price": 160.62,
+        "current_price": 160.87,
         "pivot_price": 177.8,
         "stop_loss_price": 164.47,
+        "rs_rating": 6.9,
+        "volume_ratio": 0.58,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "GFS",
+        "name": "GlobalFoundries",
+        "current_price": 37.99,
+        "pivot_price": 43.93,
+        "stop_loss_price": 40.64,
         "rs_rating": 6.7,
-        "volume_ratio": 0.3,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "NFLX",
-        "name": "Netflix",
-        "current_price": 63.32,
-        "pivot_price": 65.75,
-        "stop_loss_price": 60.82,
-        "rs_rating": 6.5,
-        "volume_ratio": 0.32,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "LULU",
-        "name": "Lululemon",
-        "current_price": 98.29,
-        "pivot_price": 114.69,
-        "stop_loss_price": 106.09,
-        "rs_rating": 6.4,
-        "volume_ratio": 0.29,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "KLAC",
-        "name": "KLA Corp",
-        "current_price": 139.77,
-        "pivot_price": 164.08,
-        "stop_loss_price": 151.77,
-        "rs_rating": 6.2,
-        "volume_ratio": 0.14,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       },
       {
         "symbol": "LVS",
         "name": "Las Vegas Sands",
-        "current_price": 36.38,
+        "current_price": 36.72,
         "pivot_price": 41.73,
         "stop_loss_price": 38.6,
-        "rs_rating": 6.0,
-        "volume_ratio": 0.15,
+        "rs_rating": 6.5,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
-        "symbol": "NKE",
-        "name": "Nike, Inc.",
-        "current_price": 33.69,
-        "pivot_price": 40.22,
-        "stop_loss_price": 37.2,
-        "rs_rating": 5.8,
-        "volume_ratio": 0.36,
+        "symbol": "NFLX",
+        "name": "Netflix",
+        "current_price": 63.03,
+        "pivot_price": 65.75,
+        "stop_loss_price": 60.82,
+        "rs_rating": 6.4,
+        "volume_ratio": 0.67,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "LULU",
+        "name": "Lululemon",
+        "current_price": 97.78,
+        "pivot_price": 114.69,
+        "stop_loss_price": 106.09,
+        "rs_rating": 6.2,
+        "volume_ratio": 0.71,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "KLAC",
+        "name": "KLA Corp",
+        "current_price": 139.43,
+        "pivot_price": 164.08,
+        "stop_loss_price": 151.77,
+        "rs_rating": 6.0,
+        "volume_ratio": 0.43,
         "grade": "WATCH"
       },
       {
         "symbol": "TPL",
         "name": "Texas Pacific Land Corporation",
-        "current_price": 280.16,
+        "current_price": 282.04,
         "pivot_price": 299.55,
         "stop_loss_price": 277.08,
-        "rs_rating": 5.6,
-        "volume_ratio": 0.16,
+        "rs_rating": 5.8,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
-        "symbol": "ORCL",
-        "name": "Oracle",
-        "current_price": 115.48,
-        "pivot_price": 130.77,
-        "stop_loss_price": 120.96,
-        "rs_rating": 5.4,
-        "volume_ratio": 0.22,
+        "symbol": "NKE",
+        "name": "Nike, Inc.",
+        "current_price": 33.42,
+        "pivot_price": 40.22,
+        "stop_loss_price": 37.2,
+        "rs_rating": 5.6,
+        "volume_ratio": 0.67,
         "grade": "WATCH"
       },
       {
         "symbol": "VRT",
         "name": "Vertiv",
-        "current_price": 183.32,
+        "current_price": 183.45,
         "pivot_price": 214.37,
         "stop_loss_price": 198.29,
+        "rs_rating": 5.4,
+        "volume_ratio": 0.38,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "ORCL",
+        "name": "Oracle",
+        "current_price": 115.26,
+        "pivot_price": 130.77,
+        "stop_loss_price": 120.96,
         "rs_rating": 5.3,
-        "volume_ratio": 0.19,
+        "volume_ratio": 0.49,
         "grade": "WATCH"
       },
       {
         "symbol": "CAT",
         "name": "Caterpillar",
-        "current_price": 584.15,
+        "current_price": 584.0,
         "pivot_price": 613.57,
         "stop_loss_price": 567.55,
         "rs_rating": 5.1,
-        "volume_ratio": 0.17,
+        "volume_ratio": 0.36,
         "grade": "WATCH"
       },
       {
         "symbol": "CIEN",
         "name": "Ciena",
-        "current_price": 264.02,
+        "current_price": 264.99,
         "pivot_price": 305.29,
         "stop_loss_price": 282.39,
         "rs_rating": 4.9,
-        "volume_ratio": 0.3,
+        "volume_ratio": 0.56,
         "grade": "WATCH"
       },
       {
         "symbol": "CRM",
         "name": "Salesforce",
-        "current_price": 155.45,
+        "current_price": 156.29,
         "pivot_price": 219.38,
         "stop_loss_price": 202.93,
         "rs_rating": 4.7,
-        "volume_ratio": 0.36,
+        "volume_ratio": 0.7,
         "grade": "WATCH"
       },
       {
         "symbol": "GLW",
         "name": "Corning Inc.",
-        "current_price": 105.38,
+        "current_price": 105.91,
         "pivot_price": 123.58,
         "stop_loss_price": 114.31,
         "rs_rating": 4.5,
-        "volume_ratio": 0.18,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "HOOD",
-        "name": "Robinhood",
-        "current_price": 71.88,
-        "pivot_price": 86.15,
-        "stop_loss_price": 79.69,
-        "rs_rating": 4.3,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
       {
         "symbol": "FSLR",
         "name": "First Solar",
-        "current_price": 147.99,
+        "current_price": 149.6,
         "pivot_price": 207.65,
         "stop_loss_price": 192.08,
+        "rs_rating": 4.3,
+        "volume_ratio": 0.55,
+        "grade": "WATCH"
+      },
+      {
+        "symbol": "HOOD",
+        "name": "Robinhood",
+        "current_price": 72.07,
+        "pivot_price": 86.15,
+        "stop_loss_price": 79.69,
         "rs_rating": 4.1,
-        "volume_ratio": 0.32,
+        "volume_ratio": 0.67,
         "grade": "WATCH"
       },
       {
         "symbol": "AMAT",
         "name": "Applied Materials",
-        "current_price": 297.84,
+        "current_price": 298.04,
         "pivot_price": 404.1,
         "stop_loss_price": 373.79,
         "rs_rating": 4.0,
-        "volume_ratio": 0.24,
+        "volume_ratio": 0.57,
         "grade": "WATCH"
       },
       {
         "symbol": "SOFI",
         "name": "SoFi Tech",
-        "current_price": 12.77,
+        "current_price": 12.78,
         "pivot_price": 17.04,
         "stop_loss_price": 15.76,
         "rs_rating": 3.8,
-        "volume_ratio": 0.46,
+        "volume_ratio": 0.74,
         "grade": "WATCH"
       },
       {
         "symbol": "LEN",
         "name": "Lennar",
-        "current_price": 63.11,
+        "current_price": 63.29,
         "pivot_price": 93.16,
         "stop_loss_price": 86.17,
         "rs_rating": 3.6,
-        "volume_ratio": 0.37,
+        "volume_ratio": 0.75,
         "grade": "WATCH"
       },
       {
         "symbol": "NVR",
         "name": "NVR, Inc.",
-        "current_price": 4755.58,
+        "current_price": 4770.17,
         "pivot_price": 6442.52,
         "stop_loss_price": 5959.33,
         "rs_rating": 3.4,
-        "volume_ratio": 0.31,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
         "symbol": "NVDA",
         "name": "NVIDIA",
-        "current_price": 139.49,
+        "current_price": 140.11,
         "pivot_price": 194.59,
         "stop_loss_price": 180.0,
         "rs_rating": 3.2,
-        "volume_ratio": 0.34,
+        "volume_ratio": 0.5,
         "grade": "WATCH"
       },
       {
         "symbol": "FICO",
         "name": "Fair Isaac",
-        "current_price": 625.08,
+        "current_price": 629.72,
         "pivot_price": 755.0,
         "stop_loss_price": 698.38,
         "rs_rating": 3.0,
-        "volume_ratio": 0.18,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
         "symbol": "LRCX",
         "name": "Lam Research",
-        "current_price": 181.43,
+        "current_price": 181.22,
         "pivot_price": 241.22,
         "stop_loss_price": 223.13,
         "rs_rating": 2.8,
-        "volume_ratio": 0.23,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
@@ -61399,97 +61399,97 @@ window.ONEIL_DASHBOARD_DATA = {
         "pivot_price": 273.05,
         "stop_loss_price": 252.57,
         "rs_rating": 2.7,
-        "volume_ratio": 0.3,
+        "volume_ratio": 0.71,
         "grade": "WATCH"
       },
       {
         "symbol": "RDDT",
         "name": "Reddit",
-        "current_price": 107.88,
+        "current_price": 107.67,
         "pivot_price": 117.4,
         "stop_loss_price": 108.6,
         "rs_rating": 2.5,
-        "volume_ratio": 0.43,
+        "volume_ratio": 0.89,
         "grade": "WATCH"
       },
       {
         "symbol": "APTV",
         "name": "Aptiv",
-        "current_price": 37.19,
+        "current_price": 37.38,
         "pivot_price": 41.05,
         "stop_loss_price": 37.97,
         "rs_rating": 2.3,
-        "volume_ratio": 0.44,
+        "volume_ratio": 0.92,
         "grade": "WATCH"
       },
       {
         "symbol": "NOW",
         "name": "ServiceNow",
-        "current_price": 79.39,
+        "current_price": 80.25,
         "pivot_price": 104.52,
         "stop_loss_price": 96.68,
         "rs_rating": 2.1,
-        "volume_ratio": 0.32,
+        "volume_ratio": 0.66,
         "grade": "WATCH"
       },
       {
         "symbol": "ALB",
         "name": "Albemarle Corporation",
-        "current_price": 81.05,
+        "current_price": 81.61,
         "pivot_price": 100.52,
         "stop_loss_price": 92.98,
         "rs_rating": 1.9,
-        "volume_ratio": 0.42,
+        "volume_ratio": 0.87,
         "grade": "WATCH"
       },
       {
         "symbol": "FIS",
         "name": "Fidelity National Information Services",
-        "current_price": 24.83,
+        "current_price": 24.95,
         "pivot_price": 29.91,
         "stop_loss_price": 27.67,
         "rs_rating": 1.7,
-        "volume_ratio": 0.27,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
         "symbol": "ALNY",
         "name": "Alnylam Pharma",
-        "current_price": 171.75,
+        "current_price": 172.14,
         "pivot_price": 184.03,
         "stop_loss_price": 170.23,
         "rs_rating": 1.6,
-        "volume_ratio": 0.2,
+        "volume_ratio": 0.41,
         "grade": "WATCH"
       },
       {
         "symbol": "COIN",
         "name": "Coinbase",
-        "current_price": 95.35,
+        "current_price": 96.4,
         "pivot_price": 139.75,
         "stop_loss_price": 129.27,
         "rs_rating": 1.4,
-        "volume_ratio": 0.39,
+        "volume_ratio": 0.66,
         "grade": "WATCH"
       },
       {
         "symbol": "MSTR",
         "name": "Strategy (MicroStrategy)",
-        "current_price": 61.97,
+        "current_price": 62.61,
         "pivot_price": 130.64,
         "stop_loss_price": 120.84,
         "rs_rating": 1.2,
-        "volume_ratio": 0.55,
+        "volume_ratio": 0.88,
         "grade": "WATCH"
       },
       {
         "symbol": "VYLR",
         "name": "Vylor",
-        "current_price": 66.97,
+        "current_price": 67.09,
         "pivot_price": 73.49,
         "stop_loss_price": 67.98,
         "rs_rating": 0.0,
-        "volume_ratio": 0.22,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       }
     ]
@@ -65538,10 +65538,10 @@ window.ONEIL_DASHBOARD_DATA = {
     "nasdaq": {
       "label": "🇺🇸 나스닥",
       "symbol": "^IXIC",
-      "close": 24907.65,
-      "change": -182.98,
-      "pct": -0.73,
-      "vol_pct": -45.3,
+      "close": 24936.33,
+      "change": -154.3,
+      "pct": -0.61,
+      "vol_pct": -18.3,
       "date": "2026-12-29",
       "chart": {
         "dates": [
@@ -65716,7 +65716,7 @@ window.ONEIL_DASHBOARD_DATA = {
             "h": null,
             "last": {
               "i": 149,
-              "price": 24907.65
+              "price": 24936.33
             },
             "has_handle": false,
             "pivot": 25258.41,
@@ -65746,7 +65746,7 @@ window.ONEIL_DASHBOARD_DATA = {
               },
               {
                 "i": 149,
-                "price": 24907.65
+                "price": 24936.33
               }
             ],
             "pivot": 24865.43,
@@ -66219,7 +66219,7 @@ window.ONEIL_DASHBOARD_DATA = {
           24659.3,
           25108.72,
           24879.4,
-          24898.1
+          24882.17
         ],
         "close": [
           26674.73,
@@ -66371,7 +66371,7 @@ window.ONEIL_DASHBOARD_DATA = {
           25028.96,
           25187.15,
           25090.63,
-          24907.65
+          24936.33
         ],
         "bb_upper": [
           27156.37,
@@ -66523,7 +66523,7 @@ window.ONEIL_DASHBOARD_DATA = {
           25421.73,
           25547.94,
           25647.11,
-          25693.9
+          25697.97
         ],
         "bb_mid": [
           25939.55,
@@ -66675,7 +66675,7 @@ window.ONEIL_DASHBOARD_DATA = {
           24172.27,
           24252.34,
           24300.4,
-          24321.82
+          24323.25
         ],
         "bb_lower": [
           24722.72,
@@ -66827,7 +66827,7 @@ window.ONEIL_DASHBOARD_DATA = {
           22922.81,
           22956.74,
           22953.69,
-          22949.74
+          22948.54
         ],
         "ma50": [
           24103.88,
@@ -66979,7 +66979,7 @@ window.ONEIL_DASHBOARD_DATA = {
           24887.52,
           24857.4,
           24824.95,
-          24800.31
+          24800.88
         ],
         "ma200": [
           23140.2,
@@ -67131,7 +67131,7 @@ window.ONEIL_DASHBOARD_DATA = {
           25307.43,
           25319.78,
           25333.68,
-          25347.69
+          25347.83
         ],
         "rs_line": [],
         "rs_new_high": false,
@@ -67285,7 +67285,7 @@ window.ONEIL_DASHBOARD_DATA = {
           7235620000.0,
           6351610000.0,
           7950300000.0,
-          4348254000.0
+          6497754000.0
         ],
         "vol_ma50": [
           9092416800.0,
@@ -67437,7 +67437,7 @@ window.ONEIL_DASHBOARD_DATA = {
           9313004200.0,
           9268670800.0,
           9210277600.0,
-          9107142680.0
+          9150132680.0
         ],
         "up_day": [
           false,
@@ -67596,10 +67596,10 @@ window.ONEIL_DASHBOARD_DATA = {
     "sp500": {
       "label": "🇺🇸 S&P 500",
       "symbol": "^GSPC",
-      "close": 7379.13,
-      "change": -39.84,
-      "pct": -0.54,
-      "vol_pct": -79.0,
+      "close": 7393.4,
+      "change": -25.57,
+      "pct": -0.34,
+      "vol_pct": -53.6,
       "date": "2026-12-29",
       "chart": {
         "dates": [
@@ -67774,7 +67774,7 @@ window.ONEIL_DASHBOARD_DATA = {
             "h": null,
             "last": {
               "i": 149,
-              "price": 7379.13
+              "price": 7393.4
             },
             "has_handle": false,
             "pivot": 7436.59,
@@ -67804,7 +67804,7 @@ window.ONEIL_DASHBOARD_DATA = {
               },
               {
                 "i": 149,
-                "price": 7379.13
+                "price": 7393.4
               }
             ],
             "pivot": 7427.36,
@@ -68277,7 +68277,7 @@ window.ONEIL_DASHBOARD_DATA = {
           7301.82,
           7393.87,
           7379.1,
-          7377.7
+          7376.74
         ],
         "close": [
           7520.36,
@@ -68429,7 +68429,7 @@ window.ONEIL_DASHBOARD_DATA = {
           7378.44,
           7430.93,
           7418.97,
-          7379.13
+          7393.4
         ],
         "bb_upper": [
           7595.8,
@@ -68581,7 +68581,7 @@ window.ONEIL_DASHBOARD_DATA = {
           7542.31,
           7566.44,
           7581.35,
-          7585.53
+          7587.46
         ],
         "bb_mid": [
           7372.62,
@@ -68733,7 +68733,7 @@ window.ONEIL_DASHBOARD_DATA = {
           7228.98,
           7241.39,
           7247.46,
-          7249.18
+          7249.9
         ],
         "bb_lower": [
           7149.43,
@@ -68885,7 +68885,7 @@ window.ONEIL_DASHBOARD_DATA = {
           6915.66,
           6916.34,
           6913.58,
-          6912.84
+          6912.34
         ],
         "ma50": [
           7022.12,
@@ -69037,7 +69037,7 @@ window.ONEIL_DASHBOARD_DATA = {
           7411.45,
           7405.69,
           7399.19,
-          7393.58
+          7393.87
         ],
         "ma200": [
           6819.21,
@@ -69189,7 +69189,7 @@ window.ONEIL_DASHBOARD_DATA = {
           7388.06,
           7391.33,
           7395.06,
-          7398.8
+          7398.87
         ],
         "rs_line": [],
         "rs_new_high": false,
@@ -69343,7 +69343,7 @@ window.ONEIL_DASHBOARD_DATA = {
           4013590000.0,
           2065920000.0,
           3919760000.0,
-          824279085.0
+          1819619000.0
         ],
         "vol_ma50": [
           5388702000.0,
@@ -69495,7 +69495,7 @@ window.ONEIL_DASHBOARD_DATA = {
           5542838600.0,
           5465045400.0,
           5422327200.0,
-          5329171582.0
+          5349078380.0
         ],
         "up_day": [
           false,
