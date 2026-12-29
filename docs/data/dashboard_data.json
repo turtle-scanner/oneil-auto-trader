@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 21:25:58 KST",
+  "updated_at": "2026-12-29 21:45:45 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
@@ -30343,7 +30343,7 @@
             248.43,
             254.81,
             242.25,
-            235.3
+            235.01
           ],
           "high": [
             49.08,
@@ -34724,7 +34724,7 @@
             226.27,
             231.55,
             230.47,
-            234.64
+            233.68
           ],
           "high": [
             91.36,
@@ -47122,7 +47122,7 @@
             1360800.0,
             779400.0,
             1763000.0,
-            787491.0
+            789321.0
           ],
           "vol_ma50": [
             1304988.0,
@@ -47274,7 +47274,7 @@
             1263552.0,
             1252006.0,
             1251300.0,
-            1239558.0
+            1239594.0
           ],
           "up_day": [
             true,
@@ -56288,8 +56288,8 @@
         "current_price": 135.64,
         "pivot_price": 142.59,
         "stop_loss_price": 131.9,
-        "rs_rating": 97.2,
-        "volume_ratio": 0.44,
+        "rs_rating": 97.1,
+        "volume_ratio": 0.45,
         "grade": "PIVOT_READY"
       },
       {
@@ -56329,7 +56329,7 @@
         "pivot_price": 461.93,
         "stop_loss_price": 427.29,
         "rs_rating": 96.4,
-        "volume_ratio": 0.53,
+        "volume_ratio": 0.6,
         "grade": "PIVOT_READY"
       },
       {
@@ -56339,7 +56339,7 @@
         "pivot_price": 79.62,
         "stop_loss_price": 73.65,
         "rs_rating": 96.2,
-        "volume_ratio": 0.48,
+        "volume_ratio": 0.5,
         "grade": "WATCH"
       },
       {
@@ -56488,7 +56488,7 @@
         "current_price": 476.95,
         "pivot_price": 594.0,
         "stop_loss_price": 549.45,
-        "rs_rating": 93.5,
+        "rs_rating": 93.4,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -56509,7 +56509,7 @@
         "pivot_price": 51.59,
         "stop_loss_price": 47.72,
         "rs_rating": 93.1,
-        "volume_ratio": 0.34,
+        "volume_ratio": 0.35,
         "grade": "WATCH"
       },
       {
@@ -56558,7 +56558,7 @@
         "current_price": 321.36,
         "pivot_price": 325.25,
         "stop_loss_price": 300.86,
-        "rs_rating": 92.2,
+        "rs_rating": 92.1,
         "volume_ratio": 0.5,
         "grade": "PIVOT_READY"
       },
@@ -56599,7 +56599,7 @@
         "pivot_price": 136.64,
         "stop_loss_price": 126.39,
         "rs_rating": 91.4,
-        "volume_ratio": 0.42,
+        "volume_ratio": 0.44,
         "grade": "PIVOT_READY"
       },
       {
@@ -56628,7 +56628,7 @@
         "current_price": 273.31,
         "pivot_price": 274.88,
         "stop_loss_price": 254.26,
-        "rs_rating": 90.9,
+        "rs_rating": 90.8,
         "volume_ratio": 0.55,
         "grade": "PIVOT_READY"
       },
@@ -56688,7 +56688,7 @@
         "current_price": 115.51,
         "pivot_price": 117.92,
         "stop_loss_price": 109.08,
-        "rs_rating": 89.8,
+        "rs_rating": 89.7,
         "volume_ratio": 0.5,
         "grade": "PIVOT_READY"
       },
@@ -56729,7 +56729,7 @@
         "pivot_price": 188.99,
         "stop_loss_price": 174.82,
         "rs_rating": 89.0,
-        "volume_ratio": 0.45,
+        "volume_ratio": 0.49,
         "grade": "PIVOT_READY"
       },
       {
@@ -56758,7 +56758,7 @@
         "current_price": 729.25,
         "pivot_price": 735.0,
         "stop_loss_price": 679.88,
-        "rs_rating": 88.5,
+        "rs_rating": 88.4,
         "volume_ratio": 0.31,
         "grade": "PIVOT_READY"
       },
@@ -56799,7 +56799,7 @@
         "pivot_price": 180.86,
         "stop_loss_price": 167.3,
         "rs_rating": 87.7,
-        "volume_ratio": 0.6,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
@@ -56818,7 +56818,7 @@
         "current_price": 182.12,
         "pivot_price": 197.87,
         "stop_loss_price": 183.03,
-        "rs_rating": 87.4,
+        "rs_rating": 87.3,
         "volume_ratio": 0.38,
         "grade": "STAGE2_LEADER"
       },
@@ -56828,7 +56828,7 @@
         "current_price": 25.89,
         "pivot_price": 27.58,
         "stop_loss_price": 25.51,
-        "rs_rating": 87.2,
+        "rs_rating": 87.1,
         "volume_ratio": 0.53,
         "grade": "PIVOT_READY"
       },
@@ -56839,7 +56839,7 @@
         "pivot_price": 492.17,
         "stop_loss_price": 455.26,
         "rs_rating": 87.0,
-        "volume_ratio": 0.31,
+        "volume_ratio": 0.32,
         "grade": "PIVOT_READY"
       },
       {
@@ -56888,7 +56888,7 @@
         "current_price": 277.2,
         "pivot_price": 311.38,
         "stop_loss_price": 288.03,
-        "rs_rating": 86.1,
+        "rs_rating": 86.0,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -56898,7 +56898,7 @@
         "current_price": 292.01,
         "pivot_price": 316.97,
         "stop_loss_price": 293.2,
-        "rs_rating": 85.9,
+        "rs_rating": 85.8,
         "volume_ratio": 0.33,
         "grade": "STAGE2_LEADER"
       },
@@ -56958,7 +56958,7 @@
         "current_price": 182.95,
         "pivot_price": 186.62,
         "stop_loss_price": 172.62,
-        "rs_rating": 84.8,
+        "rs_rating": 84.7,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -57018,7 +57018,7 @@
         "current_price": 204.52,
         "pivot_price": 209.38,
         "stop_loss_price": 193.68,
-        "rs_rating": 83.7,
+        "rs_rating": 83.6,
         "volume_ratio": 0.42,
         "grade": "PIVOT_READY"
       },
@@ -57028,7 +57028,7 @@
         "current_price": 90.98,
         "pivot_price": 92.03,
         "stop_loss_price": 85.13,
-        "rs_rating": 83.5,
+        "rs_rating": 83.4,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -57059,7 +57059,7 @@
         "pivot_price": 267.67,
         "stop_loss_price": 247.59,
         "rs_rating": 82.9,
-        "volume_ratio": 0.66,
+        "volume_ratio": 0.89,
         "grade": "PIVOT_READY"
       },
       {
@@ -57088,8 +57088,8 @@
         "current_price": 1350.39,
         "pivot_price": 1475.25,
         "stop_loss_price": 1364.61,
-        "rs_rating": 82.4,
-        "volume_ratio": 0.4,
+        "rs_rating": 82.3,
+        "volume_ratio": 0.43,
         "grade": "WATCH"
       },
       {
@@ -57098,7 +57098,7 @@
         "current_price": 306.09,
         "pivot_price": 329.0,
         "stop_loss_price": 304.32,
-        "rs_rating": 82.2,
+        "rs_rating": 82.1,
         "volume_ratio": 0.59,
         "grade": "PIVOT_READY"
       },
@@ -57158,7 +57158,7 @@
         "current_price": 415.19,
         "pivot_price": 437.36,
         "stop_loss_price": 404.56,
-        "rs_rating": 81.1,
+        "rs_rating": 81.0,
         "volume_ratio": 0.35,
         "grade": "PIVOT_READY"
       },
@@ -57168,7 +57168,7 @@
         "current_price": 183.6,
         "pivot_price": 194.92,
         "stop_loss_price": 180.3,
-        "rs_rating": 80.9,
+        "rs_rating": 80.8,
         "volume_ratio": 0.71,
         "grade": "WATCH"
       },
@@ -57218,8 +57218,8 @@
         "current_price": 115.86,
         "pivot_price": 121.3,
         "stop_loss_price": 112.2,
-        "rs_rating": 80.0,
-        "volume_ratio": 0.52,
+        "rs_rating": 79.9,
+        "volume_ratio": 0.54,
         "grade": "PIVOT_READY"
       },
       {
@@ -57228,7 +57228,7 @@
         "current_price": 627.32,
         "pivot_price": 634.54,
         "stop_loss_price": 586.95,
-        "rs_rating": 79.8,
+        "rs_rating": 79.7,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -57238,7 +57238,7 @@
         "current_price": 105.3,
         "pivot_price": 108.94,
         "stop_loss_price": 100.77,
-        "rs_rating": 79.6,
+        "rs_rating": 79.5,
         "volume_ratio": 0.35,
         "grade": "PIVOT_READY"
       },
@@ -57259,7 +57259,7 @@
         "pivot_price": 162.03,
         "stop_loss_price": 149.88,
         "rs_rating": 79.2,
-        "volume_ratio": 0.72,
+        "volume_ratio": 0.73,
         "grade": "PIVOT_READY"
       },
       {
@@ -57279,7 +57279,7 @@
         "pivot_price": 178.24,
         "stop_loss_price": 164.87,
         "rs_rating": 78.8,
-        "volume_ratio": 0.35,
+        "volume_ratio": 0.36,
         "grade": "PIVOT_READY"
       },
       {
@@ -57288,7 +57288,7 @@
         "current_price": 264.74,
         "pivot_price": 276.9,
         "stop_loss_price": 256.13,
-        "rs_rating": 78.7,
+        "rs_rating": 78.6,
         "volume_ratio": 0.43,
         "grade": "PIVOT_READY"
       },
@@ -57298,7 +57298,7 @@
         "current_price": 200.89,
         "pivot_price": 205.38,
         "stop_loss_price": 189.98,
-        "rs_rating": 78.5,
+        "rs_rating": 78.4,
         "volume_ratio": 0.56,
         "grade": "PIVOT_READY"
       },
@@ -57348,7 +57348,7 @@
         "current_price": 1687.43,
         "pivot_price": 1806.58,
         "stop_loss_price": 1671.09,
-        "rs_rating": 77.6,
+        "rs_rating": 77.5,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -57358,7 +57358,7 @@
         "current_price": 777.71,
         "pivot_price": 797.55,
         "stop_loss_price": 737.73,
-        "rs_rating": 77.4,
+        "rs_rating": 77.3,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -57368,7 +57368,7 @@
         "current_price": 332.21,
         "pivot_price": 338.4,
         "stop_loss_price": 313.02,
-        "rs_rating": 77.2,
+        "rs_rating": 77.1,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -57418,7 +57418,7 @@
         "current_price": 379.02,
         "pivot_price": 420.66,
         "stop_loss_price": 389.11,
-        "rs_rating": 76.3,
+        "rs_rating": 76.2,
         "volume_ratio": 0.39,
         "grade": "WATCH"
       },
@@ -57428,7 +57428,7 @@
         "current_price": 79.76,
         "pivot_price": 82.1,
         "stop_loss_price": 75.94,
-        "rs_rating": 76.1,
+        "rs_rating": 76.0,
         "volume_ratio": 0.41,
         "grade": "PIVOT_READY"
       },
@@ -57438,7 +57438,7 @@
         "current_price": 653.53,
         "pivot_price": 671.46,
         "stop_loss_price": 621.1,
-        "rs_rating": 75.9,
+        "rs_rating": 75.8,
         "volume_ratio": 0.4,
         "grade": "PIVOT_READY"
       },
@@ -57449,7 +57449,7 @@
         "pivot_price": 218.22,
         "stop_loss_price": 201.85,
         "rs_rating": 75.7,
-        "volume_ratio": 0.57,
+        "volume_ratio": 0.69,
         "grade": "PIVOT_READY"
       },
       {
@@ -57488,8 +57488,8 @@
         "current_price": 590.88,
         "pivot_price": 596.92,
         "stop_loss_price": 552.15,
-        "rs_rating": 75.0,
-        "volume_ratio": 0.42,
+        "rs_rating": 74.9,
+        "volume_ratio": 0.44,
         "grade": "PIVOT_READY"
       },
       {
@@ -57498,7 +57498,7 @@
         "current_price": 408.67,
         "pivot_price": 435.5,
         "stop_loss_price": 402.84,
-        "rs_rating": 74.8,
+        "rs_rating": 74.7,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -57508,7 +57508,7 @@
         "current_price": 51.45,
         "pivot_price": 51.68,
         "stop_loss_price": 47.8,
-        "rs_rating": 74.6,
+        "rs_rating": 74.5,
         "volume_ratio": 0.47,
         "grade": "PIVOT_READY"
       },
@@ -57548,8 +57548,8 @@
         "current_price": 143.97,
         "pivot_price": 145.08,
         "stop_loss_price": 134.2,
-        "rs_rating": 73.9,
-        "volume_ratio": 1.04,
+        "rs_rating": 73.8,
+        "volume_ratio": 1.09,
         "grade": "WATCH"
       },
       {
@@ -57558,7 +57558,7 @@
         "current_price": 153.12,
         "pivot_price": 162.6,
         "stop_loss_price": 150.41,
-        "rs_rating": 73.7,
+        "rs_rating": 73.6,
         "volume_ratio": 0.42,
         "grade": "PIVOT_READY"
       },
@@ -57568,7 +57568,7 @@
         "current_price": 251.84,
         "pivot_price": 256.79,
         "stop_loss_price": 237.53,
-        "rs_rating": 73.5,
+        "rs_rating": 73.4,
         "volume_ratio": 1.22,
         "grade": "PIVOT_READY"
       },
@@ -57578,7 +57578,7 @@
         "current_price": 153.97,
         "pivot_price": 160.49,
         "stop_loss_price": 148.45,
-        "rs_rating": 73.3,
+        "rs_rating": 73.2,
         "volume_ratio": 0.62,
         "grade": "PIVOT_READY"
       },
@@ -57618,7 +57618,7 @@
         "current_price": 325.34,
         "pivot_price": 340.46,
         "stop_loss_price": 314.93,
-        "rs_rating": 72.6,
+        "rs_rating": 72.5,
         "volume_ratio": 0.47,
         "grade": "PIVOT_READY"
       },
@@ -57628,8 +57628,8 @@
         "current_price": 108.99,
         "pivot_price": 115.5,
         "stop_loss_price": 106.84,
-        "rs_rating": 72.4,
-        "volume_ratio": 0.6,
+        "rs_rating": 72.3,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
@@ -57638,7 +57638,7 @@
         "current_price": 104.24,
         "pivot_price": 115.67,
         "stop_loss_price": 106.99,
-        "rs_rating": 72.2,
+        "rs_rating": 72.1,
         "volume_ratio": 0.71,
         "grade": "WATCH"
       },
@@ -57649,7 +57649,7 @@
         "pivot_price": 296.38,
         "stop_loss_price": 274.15,
         "rs_rating": 72.0,
-        "volume_ratio": 0.87,
+        "volume_ratio": 0.88,
         "grade": "PIVOT_READY"
       },
       {
@@ -57688,7 +57688,7 @@
         "current_price": 382.02,
         "pivot_price": 383.97,
         "stop_loss_price": 355.17,
-        "rs_rating": 71.3,
+        "rs_rating": 71.2,
         "volume_ratio": 0.71,
         "grade": "WATCH"
       },
@@ -57698,7 +57698,7 @@
         "current_price": 150.44,
         "pivot_price": 158.4,
         "stop_loss_price": 146.52,
-        "rs_rating": 71.1,
+        "rs_rating": 71.0,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -57708,7 +57708,7 @@
         "current_price": 1056.83,
         "pivot_price": 1118.45,
         "stop_loss_price": 1034.57,
-        "rs_rating": 70.9,
+        "rs_rating": 70.8,
         "volume_ratio": 0.48,
         "grade": "PIVOT_READY"
       },
@@ -57739,7 +57739,7 @@
         "pivot_price": 172.29,
         "stop_loss_price": 159.37,
         "rs_rating": 70.3,
-        "volume_ratio": 0.4,
+        "volume_ratio": 0.41,
         "grade": "PIVOT_READY"
       },
       {
@@ -57748,7 +57748,7 @@
         "current_price": 129.16,
         "pivot_price": 165.32,
         "stop_loss_price": 152.92,
-        "rs_rating": 70.2,
+        "rs_rating": 70.1,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -57758,9 +57758,9 @@
         "current_price": 114.23,
         "pivot_price": 119.52,
         "stop_loss_price": 110.56,
-        "rs_rating": 70.0,
+        "rs_rating": 69.9,
         "volume_ratio": 0.55,
-        "grade": "PIVOT_READY"
+        "grade": "WATCH"
       },
       {
         "symbol": "IBM",
@@ -57768,7 +57768,7 @@
         "current_price": 284.51,
         "pivot_price": 290.34,
         "stop_loss_price": 268.56,
-        "rs_rating": 69.8,
+        "rs_rating": 69.7,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -57778,7 +57778,7 @@
         "current_price": 222.17,
         "pivot_price": 227.64,
         "stop_loss_price": 210.57,
-        "rs_rating": 69.6,
+        "rs_rating": 69.5,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -57818,7 +57818,7 @@
         "current_price": 90.62,
         "pivot_price": 92.35,
         "stop_loss_price": 85.42,
-        "rs_rating": 68.9,
+        "rs_rating": 68.8,
         "volume_ratio": 0.39,
         "grade": "WATCH"
       },
@@ -57828,7 +57828,7 @@
         "current_price": 669.21,
         "pivot_price": 701.33,
         "stop_loss_price": 648.73,
-        "rs_rating": 68.7,
+        "rs_rating": 68.6,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -57838,7 +57838,7 @@
         "current_price": 20.77,
         "pivot_price": 21.11,
         "stop_loss_price": 19.53,
-        "rs_rating": 68.5,
+        "rs_rating": 68.4,
         "volume_ratio": 0.99,
         "grade": "WATCH"
       },
@@ -57848,7 +57848,7 @@
         "current_price": 471.05,
         "pivot_price": 481.19,
         "stop_loss_price": 445.1,
-        "rs_rating": 68.3,
+        "rs_rating": 68.2,
         "volume_ratio": 0.59,
         "grade": "WATCH"
       },
@@ -57878,7 +57878,7 @@
         "current_price": 225.13,
         "pivot_price": 234.92,
         "stop_loss_price": 217.3,
-        "rs_rating": 67.8,
+        "rs_rating": 67.7,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -57888,7 +57888,7 @@
         "current_price": 27.51,
         "pivot_price": 27.69,
         "stop_loss_price": 25.61,
-        "rs_rating": 67.6,
+        "rs_rating": 67.5,
         "volume_ratio": 0.67,
         "grade": "WATCH"
       },
@@ -57898,7 +57898,7 @@
         "current_price": 122.0,
         "pivot_price": 121.44,
         "stop_loss_price": 112.33,
-        "rs_rating": 67.4,
+        "rs_rating": 67.3,
         "volume_ratio": 0.62,
         "grade": "WATCH"
       },
@@ -57908,7 +57908,7 @@
         "current_price": 293.47,
         "pivot_price": 306.05,
         "stop_loss_price": 283.1,
-        "rs_rating": 67.2,
+        "rs_rating": 67.1,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -57948,8 +57948,8 @@
         "current_price": 239.68,
         "pivot_price": 240.13,
         "stop_loss_price": 222.12,
-        "rs_rating": 66.5,
-        "volume_ratio": 0.42,
+        "rs_rating": 66.4,
+        "volume_ratio": 0.43,
         "grade": "WATCH"
       },
       {
@@ -57958,7 +57958,7 @@
         "current_price": 25.18,
         "pivot_price": 25.94,
         "stop_loss_price": 23.99,
-        "rs_rating": 66.3,
+        "rs_rating": 66.2,
         "volume_ratio": 0.64,
         "grade": "WATCH"
       },
@@ -57968,7 +57968,7 @@
         "current_price": 358.21,
         "pivot_price": 379.83,
         "stop_loss_price": 351.34,
-        "rs_rating": 66.1,
+        "rs_rating": 66.0,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -57978,7 +57978,7 @@
         "current_price": 602.76,
         "pivot_price": 634.0,
         "stop_loss_price": 586.45,
-        "rs_rating": 65.9,
+        "rs_rating": 65.8,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -58018,7 +58018,7 @@
         "current_price": 249.59,
         "pivot_price": 266.68,
         "stop_loss_price": 246.68,
-        "rs_rating": 65.2,
+        "rs_rating": 65.1,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -58028,7 +58028,7 @@
         "current_price": 78.53,
         "pivot_price": 93.24,
         "stop_loss_price": 86.25,
-        "rs_rating": 65.0,
+        "rs_rating": 64.9,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -58038,7 +58038,7 @@
         "current_price": 74.23,
         "pivot_price": 78.88,
         "stop_loss_price": 72.96,
-        "rs_rating": 64.8,
+        "rs_rating": 64.7,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -58048,7 +58048,7 @@
         "current_price": 31.49,
         "pivot_price": 36.79,
         "stop_loss_price": 34.03,
-        "rs_rating": 64.6,
+        "rs_rating": 64.5,
         "volume_ratio": 0.62,
         "grade": "WATCH"
       },
@@ -58078,7 +58078,7 @@
         "current_price": 34.1,
         "pivot_price": 34.25,
         "stop_loss_price": 31.68,
-        "rs_rating": 64.1,
+        "rs_rating": 64.0,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -58088,7 +58088,7 @@
         "current_price": 722.07,
         "pivot_price": 744.64,
         "stop_loss_price": 688.79,
-        "rs_rating": 63.9,
+        "rs_rating": 63.8,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -58098,7 +58098,7 @@
         "current_price": 52.4,
         "pivot_price": 56.27,
         "stop_loss_price": 52.05,
-        "rs_rating": 63.7,
+        "rs_rating": 63.6,
         "volume_ratio": 0.6,
         "grade": "WATCH"
       },
@@ -58108,7 +58108,7 @@
         "current_price": 117.88,
         "pivot_price": 122.64,
         "stop_loss_price": 113.44,
-        "rs_rating": 63.5,
+        "rs_rating": 63.4,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -58118,7 +58118,7 @@
         "current_price": 64.4,
         "pivot_price": 68.92,
         "stop_loss_price": 63.75,
-        "rs_rating": 63.3,
+        "rs_rating": 63.2,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -58148,8 +58148,8 @@
         "current_price": 165.91,
         "pivot_price": 171.65,
         "stop_loss_price": 158.78,
-        "rs_rating": 62.8,
-        "volume_ratio": 0.53,
+        "rs_rating": 62.7,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
@@ -58158,7 +58158,7 @@
         "current_price": 82.13,
         "pivot_price": 86.19,
         "stop_loss_price": 79.73,
-        "rs_rating": 62.6,
+        "rs_rating": 62.5,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -58168,7 +58168,7 @@
         "current_price": 95.8,
         "pivot_price": 101.81,
         "stop_loss_price": 94.17,
-        "rs_rating": 62.4,
+        "rs_rating": 62.3,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -58178,7 +58178,7 @@
         "current_price": 243.42,
         "pivot_price": 248.94,
         "stop_loss_price": 230.27,
-        "rs_rating": 62.2,
+        "rs_rating": 62.1,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -58188,7 +58188,7 @@
         "current_price": 92.88,
         "pivot_price": 104.08,
         "stop_loss_price": 96.27,
-        "rs_rating": 62.0,
+        "rs_rating": 61.9,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -58218,7 +58218,7 @@
         "current_price": 56.49,
         "pivot_price": 60.5,
         "stop_loss_price": 55.96,
-        "rs_rating": 61.5,
+        "rs_rating": 61.4,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -58228,7 +58228,7 @@
         "current_price": 114.44,
         "pivot_price": 116.31,
         "stop_loss_price": 107.59,
-        "rs_rating": 61.3,
+        "rs_rating": 61.2,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -58238,7 +58238,7 @@
         "current_price": 34.09,
         "pivot_price": 34.22,
         "stop_loss_price": 31.65,
-        "rs_rating": 61.1,
+        "rs_rating": 61.0,
         "volume_ratio": 0.76,
         "grade": "WATCH"
       },
@@ -58248,7 +58248,7 @@
         "current_price": 666.83,
         "pivot_price": 687.45,
         "stop_loss_price": 635.89,
-        "rs_rating": 60.9,
+        "rs_rating": 60.8,
         "volume_ratio": 0.39,
         "grade": "WATCH"
       },
@@ -58278,7 +58278,7 @@
         "current_price": 354.47,
         "pivot_price": 361.14,
         "stop_loss_price": 334.05,
-        "rs_rating": 60.4,
+        "rs_rating": 60.3,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -58288,8 +58288,8 @@
         "current_price": 231.72,
         "pivot_price": 242.05,
         "stop_loss_price": 223.9,
-        "rs_rating": 60.2,
-        "volume_ratio": 0.58,
+        "rs_rating": 60.1,
+        "volume_ratio": 0.78,
         "grade": "WATCH"
       },
       {
@@ -58298,8 +58298,8 @@
         "current_price": 37.26,
         "pivot_price": 41.03,
         "stop_loss_price": 37.95,
-        "rs_rating": 60.0,
-        "volume_ratio": 0.35,
+        "rs_rating": 59.9,
+        "volume_ratio": 0.36,
         "grade": "WATCH"
       },
       {
@@ -58308,8 +58308,8 @@
         "current_price": 162.84,
         "pivot_price": 170.63,
         "stop_loss_price": 157.83,
-        "rs_rating": 59.8,
-        "volume_ratio": 0.65,
+        "rs_rating": 59.7,
+        "volume_ratio": 0.68,
         "grade": "WATCH"
       },
       {
@@ -58318,7 +58318,7 @@
         "current_price": 394.92,
         "pivot_price": 445.43,
         "stop_loss_price": 412.02,
-        "rs_rating": 59.6,
+        "rs_rating": 59.5,
         "volume_ratio": 0.58,
         "grade": "WATCH"
       },
@@ -58348,7 +58348,7 @@
         "current_price": 334.79,
         "pivot_price": 343.34,
         "stop_loss_price": 317.59,
-        "rs_rating": 59.1,
+        "rs_rating": 59.0,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -58358,7 +58358,7 @@
         "current_price": 124.61,
         "pivot_price": 132.92,
         "stop_loss_price": 122.95,
-        "rs_rating": 58.9,
+        "rs_rating": 58.8,
         "volume_ratio": 0.43,
         "grade": "WATCH"
       },
@@ -58368,7 +58368,7 @@
         "current_price": 75.17,
         "pivot_price": 78.58,
         "stop_loss_price": 72.69,
-        "rs_rating": 58.7,
+        "rs_rating": 58.6,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -58378,7 +58378,7 @@
         "current_price": 68.08,
         "pivot_price": 68.79,
         "stop_loss_price": 63.63,
-        "rs_rating": 58.5,
+        "rs_rating": 58.4,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -58388,7 +58388,7 @@
         "current_price": 189.2,
         "pivot_price": 193.6,
         "stop_loss_price": 179.08,
-        "rs_rating": 58.3,
+        "rs_rating": 58.2,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -58399,7 +58399,7 @@
         "pivot_price": 344.13,
         "stop_loss_price": 318.32,
         "rs_rating": 58.1,
-        "volume_ratio": 0.59,
+        "volume_ratio": 0.6,
         "grade": "WATCH"
       },
       {
@@ -58408,7 +58408,7 @@
         "current_price": 68.46,
         "pivot_price": 72.31,
         "stop_loss_price": 66.89,
-        "rs_rating": 58.0,
+        "rs_rating": 57.9,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -58418,7 +58418,7 @@
         "current_price": 198.31,
         "pivot_price": 201.3,
         "stop_loss_price": 186.2,
-        "rs_rating": 57.8,
+        "rs_rating": 57.7,
         "volume_ratio": 0.97,
         "grade": "WATCH"
       },
@@ -58428,7 +58428,7 @@
         "current_price": 145.29,
         "pivot_price": 161.27,
         "stop_loss_price": 149.17,
-        "rs_rating": 57.6,
+        "rs_rating": 57.5,
         "volume_ratio": 0.61,
         "grade": "WATCH"
       },
@@ -58438,7 +58438,7 @@
         "current_price": 181.17,
         "pivot_price": 192.99,
         "stop_loss_price": 178.52,
-        "rs_rating": 57.4,
+        "rs_rating": 57.3,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -58448,7 +58448,7 @@
         "current_price": 38.3,
         "pivot_price": 38.83,
         "stop_loss_price": 35.92,
-        "rs_rating": 57.2,
+        "rs_rating": 57.1,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -58458,7 +58458,7 @@
         "current_price": 74.47,
         "pivot_price": 75.11,
         "stop_loss_price": 69.48,
-        "rs_rating": 57.0,
+        "rs_rating": 56.9,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -58478,7 +58478,7 @@
         "current_price": 61.41,
         "pivot_price": 67.79,
         "stop_loss_price": 62.71,
-        "rs_rating": 56.7,
+        "rs_rating": 56.6,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -58488,7 +58488,7 @@
         "current_price": 67.07,
         "pivot_price": 70.07,
         "stop_loss_price": 64.81,
-        "rs_rating": 56.5,
+        "rs_rating": 56.4,
         "volume_ratio": 0.43,
         "grade": "WATCH"
       },
@@ -58498,7 +58498,7 @@
         "current_price": 92.23,
         "pivot_price": 93.48,
         "stop_loss_price": 86.47,
-        "rs_rating": 56.3,
+        "rs_rating": 56.2,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -58508,7 +58508,7 @@
         "current_price": 232.33,
         "pivot_price": 240.29,
         "stop_loss_price": 222.27,
-        "rs_rating": 56.1,
+        "rs_rating": 56.0,
         "volume_ratio": 0.8,
         "grade": "WATCH"
       },
@@ -58518,7 +58518,7 @@
         "current_price": 117.35,
         "pivot_price": 126.92,
         "stop_loss_price": 117.4,
-        "rs_rating": 55.9,
+        "rs_rating": 55.8,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -58548,7 +58548,7 @@
         "current_price": 236.18,
         "pivot_price": 238.45,
         "stop_loss_price": 220.57,
-        "rs_rating": 55.4,
+        "rs_rating": 55.3,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -58558,7 +58558,7 @@
         "current_price": 323.45,
         "pivot_price": 325.5,
         "stop_loss_price": 301.09,
-        "rs_rating": 55.2,
+        "rs_rating": 55.1,
         "volume_ratio": 0.7,
         "grade": "WATCH"
       },
@@ -58568,7 +58568,7 @@
         "current_price": 93.36,
         "pivot_price": 103.68,
         "stop_loss_price": 95.9,
-        "rs_rating": 55.0,
+        "rs_rating": 54.9,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -58578,7 +58578,7 @@
         "current_price": 1302.0,
         "pivot_price": 1307.31,
         "stop_loss_price": 1209.26,
-        "rs_rating": 54.8,
+        "rs_rating": 54.7,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -58588,7 +58588,7 @@
         "current_price": 239.62,
         "pivot_price": 247.49,
         "stop_loss_price": 228.93,
-        "rs_rating": 54.6,
+        "rs_rating": 54.5,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -58599,7 +58599,7 @@
         "pivot_price": 148.36,
         "stop_loss_price": 137.23,
         "rs_rating": 54.4,
-        "volume_ratio": 0.44,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
@@ -58608,7 +58608,7 @@
         "current_price": 24.64,
         "pivot_price": 26.3,
         "stop_loss_price": 24.33,
-        "rs_rating": 54.3,
+        "rs_rating": 54.2,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -58618,7 +58618,7 @@
         "current_price": 128.91,
         "pivot_price": 133.12,
         "stop_loss_price": 123.14,
-        "rs_rating": 54.1,
+        "rs_rating": 54.0,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -58628,7 +58628,7 @@
         "current_price": 64.92,
         "pivot_price": 65.29,
         "stop_loss_price": 60.39,
-        "rs_rating": 53.9,
+        "rs_rating": 53.8,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -58638,7 +58638,7 @@
         "current_price": 297.07,
         "pivot_price": 325.29,
         "stop_loss_price": 300.89,
-        "rs_rating": 53.7,
+        "rs_rating": 53.6,
         "volume_ratio": 0.59,
         "grade": "WATCH"
       },
@@ -58648,7 +58648,7 @@
         "current_price": 44.31,
         "pivot_price": 47.33,
         "stop_loss_price": 43.78,
-        "rs_rating": 53.5,
+        "rs_rating": 53.4,
         "volume_ratio": 0.64,
         "grade": "WATCH"
       },
@@ -58658,7 +58658,7 @@
         "current_price": 281.54,
         "pivot_price": 293.86,
         "stop_loss_price": 271.82,
-        "rs_rating": 53.3,
+        "rs_rating": 53.2,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -58678,7 +58678,7 @@
         "current_price": 79.73,
         "pivot_price": 82.35,
         "stop_loss_price": 76.17,
-        "rs_rating": 53.0,
+        "rs_rating": 52.9,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -58688,7 +58688,7 @@
         "current_price": 287.69,
         "pivot_price": 295.37,
         "stop_loss_price": 273.22,
-        "rs_rating": 52.8,
+        "rs_rating": 52.7,
         "volume_ratio": 0.61,
         "grade": "WATCH"
       },
@@ -58698,7 +58698,7 @@
         "current_price": 159.62,
         "pivot_price": 176.92,
         "stop_loss_price": 163.65,
-        "rs_rating": 52.6,
+        "rs_rating": 52.5,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -58708,7 +58708,7 @@
         "current_price": 511.96,
         "pivot_price": 532.9,
         "stop_loss_price": 492.93,
-        "rs_rating": 52.4,
+        "rs_rating": 52.3,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -58718,7 +58718,7 @@
         "current_price": 85.06,
         "pivot_price": 89.66,
         "stop_loss_price": 82.94,
-        "rs_rating": 52.2,
+        "rs_rating": 52.1,
         "volume_ratio": 0.27,
         "grade": "WATCH"
       },
@@ -58728,7 +58728,7 @@
         "current_price": 84.37,
         "pivot_price": 89.08,
         "stop_loss_price": 82.4,
-        "rs_rating": 52.0,
+        "rs_rating": 51.9,
         "volume_ratio": 0.6,
         "grade": "WATCH"
       },
@@ -58748,7 +58748,7 @@
         "current_price": 636.11,
         "pivot_price": 698.91,
         "stop_loss_price": 646.49,
-        "rs_rating": 51.7,
+        "rs_rating": 51.6,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -58758,7 +58758,7 @@
         "current_price": 141.84,
         "pivot_price": 154.07,
         "stop_loss_price": 142.51,
-        "rs_rating": 51.5,
+        "rs_rating": 51.4,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -58768,7 +58768,7 @@
         "current_price": 94.09,
         "pivot_price": 97.02,
         "stop_loss_price": 89.74,
-        "rs_rating": 51.3,
+        "rs_rating": 51.2,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -58778,7 +58778,7 @@
         "current_price": 582.75,
         "pivot_price": 596.03,
         "stop_loss_price": 551.33,
-        "rs_rating": 51.1,
+        "rs_rating": 51.0,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -58788,7 +58788,7 @@
         "current_price": 70.28,
         "pivot_price": 72.55,
         "stop_loss_price": 67.11,
-        "rs_rating": 50.9,
+        "rs_rating": 50.8,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -58798,7 +58798,7 @@
         "current_price": 331.05,
         "pivot_price": 351.34,
         "stop_loss_price": 324.99,
-        "rs_rating": 50.7,
+        "rs_rating": 50.6,
         "volume_ratio": 0.39,
         "grade": "WATCH"
       },
@@ -58808,7 +58808,7 @@
         "current_price": 83.14,
         "pivot_price": 92.52,
         "stop_loss_price": 85.58,
-        "rs_rating": 50.6,
+        "rs_rating": 50.5,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -58818,8 +58818,8 @@
         "current_price": 248.17,
         "pivot_price": 250.37,
         "stop_loss_price": 231.59,
-        "rs_rating": 50.4,
-        "volume_ratio": 0.33,
+        "rs_rating": 50.3,
+        "volume_ratio": 0.34,
         "grade": "WATCH"
       },
       {
@@ -58828,7 +58828,7 @@
         "current_price": 81.66,
         "pivot_price": 83.74,
         "stop_loss_price": 77.46,
-        "rs_rating": 50.2,
+        "rs_rating": 50.1,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -58838,7 +58838,7 @@
         "current_price": 241.8,
         "pivot_price": 266.21,
         "stop_loss_price": 246.24,
-        "rs_rating": 50.0,
+        "rs_rating": 49.9,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -58848,7 +58848,7 @@
         "current_price": 254.8,
         "pivot_price": 284.0,
         "stop_loss_price": 262.7,
-        "rs_rating": 49.8,
+        "rs_rating": 49.7,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -58858,7 +58858,7 @@
         "current_price": 259.8,
         "pivot_price": 288.81,
         "stop_loss_price": 267.15,
-        "rs_rating": 49.6,
+        "rs_rating": 49.5,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -58878,7 +58878,7 @@
         "current_price": 522.24,
         "pivot_price": 571.75,
         "stop_loss_price": 528.87,
-        "rs_rating": 49.3,
+        "rs_rating": 49.2,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -58888,7 +58888,7 @@
         "current_price": 235.01,
         "pivot_price": 256.92,
         "stop_loss_price": 237.65,
-        "rs_rating": 49.1,
+        "rs_rating": 49.0,
         "volume_ratio": 0.6,
         "grade": "WATCH"
       },
@@ -58898,7 +58898,7 @@
         "current_price": 279.66,
         "pivot_price": 283.24,
         "stop_loss_price": 262.0,
-        "rs_rating": 48.9,
+        "rs_rating": 48.8,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -58908,7 +58908,7 @@
         "current_price": 172.72,
         "pivot_price": 191.51,
         "stop_loss_price": 177.15,
-        "rs_rating": 48.7,
+        "rs_rating": 48.6,
         "volume_ratio": 0.56,
         "grade": "WATCH"
       },
@@ -58918,7 +58918,7 @@
         "current_price": 139.73,
         "pivot_price": 145.52,
         "stop_loss_price": 134.61,
-        "rs_rating": 48.5,
+        "rs_rating": 48.4,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -58928,7 +58928,7 @@
         "current_price": 85.23,
         "pivot_price": 89.83,
         "stop_loss_price": 83.09,
-        "rs_rating": 48.3,
+        "rs_rating": 48.2,
         "volume_ratio": 0.34,
         "grade": "WATCH"
       },
@@ -58938,7 +58938,7 @@
         "current_price": 112.6,
         "pivot_price": 125.68,
         "stop_loss_price": 116.25,
-        "rs_rating": 48.2,
+        "rs_rating": 48.1,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -58948,7 +58948,7 @@
         "current_price": 109.28,
         "pivot_price": 115.16,
         "stop_loss_price": 106.52,
-        "rs_rating": 48.0,
+        "rs_rating": 47.9,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -58958,7 +58958,7 @@
         "current_price": 59.71,
         "pivot_price": 60.83,
         "stop_loss_price": 56.27,
-        "rs_rating": 47.8,
+        "rs_rating": 47.7,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -58968,7 +58968,7 @@
         "current_price": 461.84,
         "pivot_price": 547.22,
         "stop_loss_price": 506.18,
-        "rs_rating": 47.6,
+        "rs_rating": 47.5,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -58978,7 +58978,7 @@
         "current_price": 70.97,
         "pivot_price": 74.68,
         "stop_loss_price": 69.08,
-        "rs_rating": 47.4,
+        "rs_rating": 47.3,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -58988,7 +58988,7 @@
         "current_price": 99.97,
         "pivot_price": 109.0,
         "stop_loss_price": 100.83,
-        "rs_rating": 47.2,
+        "rs_rating": 47.1,
         "volume_ratio": 0.74,
         "grade": "WATCH"
       },
@@ -58998,7 +58998,7 @@
         "current_price": 27.52,
         "pivot_price": 31.3,
         "stop_loss_price": 28.95,
-        "rs_rating": 47.0,
+        "rs_rating": 46.9,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -59008,7 +59008,7 @@
         "current_price": 112.09,
         "pivot_price": 122.89,
         "stop_loss_price": 113.67,
-        "rs_rating": 46.9,
+        "rs_rating": 46.8,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -59018,7 +59018,7 @@
         "current_price": 195.04,
         "pivot_price": 208.55,
         "stop_loss_price": 192.91,
-        "rs_rating": 46.7,
+        "rs_rating": 46.6,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -59028,8 +59028,8 @@
         "current_price": 133.83,
         "pivot_price": 136.95,
         "stop_loss_price": 126.68,
-        "rs_rating": 46.5,
-        "volume_ratio": 1.18,
+        "rs_rating": 46.4,
+        "volume_ratio": 1.19,
         "grade": "WATCH"
       },
       {
@@ -59038,8 +59038,8 @@
         "current_price": 72.64,
         "pivot_price": 89.39,
         "stop_loss_price": 82.69,
-        "rs_rating": 46.3,
-        "volume_ratio": 0.52,
+        "rs_rating": 46.2,
+        "volume_ratio": 0.61,
         "grade": "WATCH"
       },
       {
@@ -59048,7 +59048,7 @@
         "current_price": 376.38,
         "pivot_price": 411.35,
         "stop_loss_price": 380.5,
-        "rs_rating": 46.1,
+        "rs_rating": 46.0,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -59058,7 +59058,7 @@
         "current_price": 63.57,
         "pivot_price": 67.02,
         "stop_loss_price": 61.99,
-        "rs_rating": 45.9,
+        "rs_rating": 45.8,
         "volume_ratio": 0.7,
         "grade": "WATCH"
       },
@@ -59068,7 +59068,7 @@
         "current_price": 114.51,
         "pivot_price": 125.41,
         "stop_loss_price": 116.0,
-        "rs_rating": 45.7,
+        "rs_rating": 45.6,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -59078,7 +59078,7 @@
         "current_price": 79.49,
         "pivot_price": 84.69,
         "stop_loss_price": 78.34,
-        "rs_rating": 45.6,
+        "rs_rating": 45.5,
         "volume_ratio": 0.91,
         "grade": "WATCH"
       },
@@ -59088,8 +59088,8 @@
         "current_price": 106.98,
         "pivot_price": 111.81,
         "stop_loss_price": 103.42,
-        "rs_rating": 45.4,
-        "volume_ratio": 0.54,
+        "rs_rating": 45.3,
+        "volume_ratio": 0.55,
         "grade": "WATCH"
       },
       {
@@ -59098,7 +59098,7 @@
         "current_price": 117.29,
         "pivot_price": 128.71,
         "stop_loss_price": 119.06,
-        "rs_rating": 45.2,
+        "rs_rating": 45.1,
         "volume_ratio": 0.74,
         "grade": "WATCH"
       },
@@ -59108,7 +59108,7 @@
         "current_price": 330.36,
         "pivot_price": 363.36,
         "stop_loss_price": 336.11,
-        "rs_rating": 45.0,
+        "rs_rating": 44.9,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -59118,7 +59118,7 @@
         "current_price": 241.57,
         "pivot_price": 245.43,
         "stop_loss_price": 227.02,
-        "rs_rating": 44.8,
+        "rs_rating": 44.7,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -59128,7 +59128,7 @@
         "current_price": 141.85,
         "pivot_price": 146.68,
         "stop_loss_price": 135.68,
-        "rs_rating": 44.6,
+        "rs_rating": 44.5,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -59138,8 +59138,8 @@
         "current_price": 220.0,
         "pivot_price": 243.48,
         "stop_loss_price": 225.22,
-        "rs_rating": 44.5,
-        "volume_ratio": 0.56,
+        "rs_rating": 44.3,
+        "volume_ratio": 0.63,
         "grade": "WATCH"
       },
       {
@@ -59148,8 +59148,8 @@
         "current_price": 482.41,
         "pivot_price": 518.86,
         "stop_loss_price": 479.95,
-        "rs_rating": 44.3,
-        "volume_ratio": 0.74,
+        "rs_rating": 44.2,
+        "volume_ratio": 0.75,
         "grade": "WATCH"
       },
       {
@@ -59158,7 +59158,7 @@
         "current_price": 106.77,
         "pivot_price": 112.21,
         "stop_loss_price": 103.79,
-        "rs_rating": 44.1,
+        "rs_rating": 44.0,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -59168,7 +59168,7 @@
         "current_price": 343.5,
         "pivot_price": 367.55,
         "stop_loss_price": 339.98,
-        "rs_rating": 43.9,
+        "rs_rating": 43.8,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -59178,7 +59178,7 @@
         "current_price": 137.18,
         "pivot_price": 139.99,
         "stop_loss_price": 129.49,
-        "rs_rating": 43.7,
+        "rs_rating": 43.6,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -59188,7 +59188,7 @@
         "current_price": 219.37,
         "pivot_price": 223.1,
         "stop_loss_price": 206.37,
-        "rs_rating": 43.5,
+        "rs_rating": 43.4,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -59198,7 +59198,7 @@
         "current_price": 53.34,
         "pivot_price": 58.73,
         "stop_loss_price": 54.33,
-        "rs_rating": 43.3,
+        "rs_rating": 43.2,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -59208,7 +59208,7 @@
         "current_price": 28.06,
         "pivot_price": 30.14,
         "stop_loss_price": 27.88,
-        "rs_rating": 43.2,
+        "rs_rating": 43.1,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -59218,7 +59218,7 @@
         "current_price": 176.59,
         "pivot_price": 192.32,
         "stop_loss_price": 177.9,
-        "rs_rating": 43.0,
+        "rs_rating": 42.9,
         "volume_ratio": 0.68,
         "grade": "WATCH"
       },
@@ -59228,7 +59228,7 @@
         "current_price": 353.85,
         "pivot_price": 412.53,
         "stop_loss_price": 381.59,
-        "rs_rating": 42.8,
+        "rs_rating": 42.7,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -59238,8 +59238,8 @@
         "current_price": 157.21,
         "pivot_price": 175.08,
         "stop_loss_price": 161.95,
-        "rs_rating": 42.6,
-        "volume_ratio": 0.46,
+        "rs_rating": 42.5,
+        "volume_ratio": 0.47,
         "grade": "WATCH"
       },
       {
@@ -59248,7 +59248,7 @@
         "current_price": 566.05,
         "pivot_price": 569.98,
         "stop_loss_price": 527.23,
-        "rs_rating": 42.4,
+        "rs_rating": 42.3,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -59258,7 +59258,7 @@
         "current_price": 78.38,
         "pivot_price": 84.75,
         "stop_loss_price": 78.39,
-        "rs_rating": 42.2,
+        "rs_rating": 42.1,
         "volume_ratio": 0.43,
         "grade": "WATCH"
       },
@@ -59268,7 +59268,7 @@
         "current_price": 358.64,
         "pivot_price": 413.73,
         "stop_loss_price": 382.7,
-        "rs_rating": 42.0,
+        "rs_rating": 41.9,
         "volume_ratio": 0.39,
         "grade": "WATCH"
       },
@@ -59278,7 +59278,7 @@
         "current_price": 84.15,
         "pivot_price": 88.58,
         "stop_loss_price": 81.94,
-        "rs_rating": 41.9,
+        "rs_rating": 41.8,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -59288,7 +59288,7 @@
         "current_price": 79.31,
         "pivot_price": 86.69,
         "stop_loss_price": 80.19,
-        "rs_rating": 41.7,
+        "rs_rating": 41.6,
         "volume_ratio": 0.62,
         "grade": "WATCH"
       },
@@ -59298,7 +59298,7 @@
         "current_price": 167.72,
         "pivot_price": 199.85,
         "stop_loss_price": 184.86,
-        "rs_rating": 41.5,
+        "rs_rating": 41.4,
         "volume_ratio": 0.72,
         "grade": "WATCH"
       },
@@ -59308,7 +59308,7 @@
         "current_price": 43.69,
         "pivot_price": 46.34,
         "stop_loss_price": 42.86,
-        "rs_rating": 41.3,
+        "rs_rating": 41.2,
         "volume_ratio": 0.56,
         "grade": "WATCH"
       },
@@ -59318,7 +59318,7 @@
         "current_price": 40.69,
         "pivot_price": 42.44,
         "stop_loss_price": 39.26,
-        "rs_rating": 41.1,
+        "rs_rating": 41.0,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -59328,8 +59328,8 @@
         "current_price": 131.94,
         "pivot_price": 149.47,
         "stop_loss_price": 138.26,
-        "rs_rating": 40.9,
-        "volume_ratio": 0.77,
+        "rs_rating": 40.8,
+        "volume_ratio": 0.78,
         "grade": "WATCH"
       },
       {
@@ -59338,7 +59338,7 @@
         "current_price": 47.66,
         "pivot_price": 51.38,
         "stop_loss_price": 47.53,
-        "rs_rating": 40.8,
+        "rs_rating": 40.6,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -59348,7 +59348,7 @@
         "current_price": 126.41,
         "pivot_price": 131.55,
         "stop_loss_price": 121.68,
-        "rs_rating": 40.6,
+        "rs_rating": 40.5,
         "volume_ratio": 0.77,
         "grade": "WATCH"
       },
@@ -59358,7 +59358,7 @@
         "current_price": 14.95,
         "pivot_price": 15.03,
         "stop_loss_price": 13.9,
-        "rs_rating": 40.4,
+        "rs_rating": 40.3,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -59368,7 +59368,7 @@
         "current_price": 110.69,
         "pivot_price": 114.82,
         "stop_loss_price": 106.21,
-        "rs_rating": 40.2,
+        "rs_rating": 40.1,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -59378,7 +59378,7 @@
         "current_price": 959.06,
         "pivot_price": 978.05,
         "stop_loss_price": 904.7,
-        "rs_rating": 40.0,
+        "rs_rating": 39.9,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -59388,7 +59388,7 @@
         "current_price": 141.5,
         "pivot_price": 149.92,
         "stop_loss_price": 138.68,
-        "rs_rating": 39.8,
+        "rs_rating": 39.7,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -59398,7 +59398,7 @@
         "current_price": 156.83,
         "pivot_price": 182.95,
         "stop_loss_price": 169.23,
-        "rs_rating": 39.6,
+        "rs_rating": 39.5,
         "volume_ratio": 0.67,
         "grade": "WATCH"
       },
@@ -59408,7 +59408,7 @@
         "current_price": 101.47,
         "pivot_price": 111.71,
         "stop_loss_price": 103.33,
-        "rs_rating": 39.5,
+        "rs_rating": 39.3,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -59418,8 +59418,8 @@
         "current_price": 26.67,
         "pivot_price": 29.77,
         "stop_loss_price": 27.54,
-        "rs_rating": 39.3,
-        "volume_ratio": 0.49,
+        "rs_rating": 39.2,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
@@ -59428,7 +59428,7 @@
         "current_price": 27.53,
         "pivot_price": 28.37,
         "stop_loss_price": 26.24,
-        "rs_rating": 39.1,
+        "rs_rating": 39.0,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -59438,7 +59438,7 @@
         "current_price": 70.69,
         "pivot_price": 72.04,
         "stop_loss_price": 66.64,
-        "rs_rating": 38.9,
+        "rs_rating": 38.8,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -59448,7 +59448,7 @@
         "current_price": 24.41,
         "pivot_price": 24.69,
         "stop_loss_price": 22.84,
-        "rs_rating": 38.7,
+        "rs_rating": 38.6,
         "volume_ratio": 0.46,
         "grade": "WATCH"
       },
@@ -59458,7 +59458,7 @@
         "current_price": 41.26,
         "pivot_price": 46.06,
         "stop_loss_price": 42.61,
-        "rs_rating": 38.5,
+        "rs_rating": 38.4,
         "volume_ratio": 0.7,
         "grade": "WATCH"
       },
@@ -59468,7 +59468,7 @@
         "current_price": 101.77,
         "pivot_price": 105.03,
         "stop_loss_price": 97.15,
-        "rs_rating": 38.4,
+        "rs_rating": 38.2,
         "volume_ratio": 0.75,
         "grade": "WATCH"
       },
@@ -59478,7 +59478,7 @@
         "current_price": 44.12,
         "pivot_price": 46.39,
         "stop_loss_price": 42.91,
-        "rs_rating": 38.2,
+        "rs_rating": 38.1,
         "volume_ratio": 0.66,
         "grade": "WATCH"
       },
@@ -59488,7 +59488,7 @@
         "current_price": 42.81,
         "pivot_price": 47.49,
         "stop_loss_price": 43.93,
-        "rs_rating": 38.0,
+        "rs_rating": 37.9,
         "volume_ratio": 0.85,
         "grade": "WATCH"
       },
@@ -59498,7 +59498,7 @@
         "current_price": 179.0,
         "pivot_price": 184.5,
         "stop_loss_price": 170.66,
-        "rs_rating": 37.8,
+        "rs_rating": 37.7,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -59508,7 +59508,7 @@
         "current_price": 44.14,
         "pivot_price": 46.47,
         "stop_loss_price": 42.98,
-        "rs_rating": 37.6,
+        "rs_rating": 37.5,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -59518,7 +59518,7 @@
         "current_price": 302.36,
         "pivot_price": 335.37,
         "stop_loss_price": 310.22,
-        "rs_rating": 37.4,
+        "rs_rating": 37.3,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -59528,8 +59528,8 @@
         "current_price": 12.52,
         "pivot_price": 12.83,
         "stop_loss_price": 11.87,
-        "rs_rating": 37.2,
-        "volume_ratio": 0.49,
+        "rs_rating": 37.1,
+        "volume_ratio": 0.5,
         "grade": "WATCH"
       },
       {
@@ -59538,7 +59538,7 @@
         "current_price": 77.62,
         "pivot_price": 83.33,
         "stop_loss_price": 77.08,
-        "rs_rating": 37.1,
+        "rs_rating": 36.9,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -59548,7 +59548,7 @@
         "current_price": 73.84,
         "pivot_price": 76.16,
         "stop_loss_price": 70.45,
-        "rs_rating": 36.9,
+        "rs_rating": 36.8,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -59558,7 +59558,7 @@
         "current_price": 75.42,
         "pivot_price": 76.66,
         "stop_loss_price": 70.91,
-        "rs_rating": 36.7,
+        "rs_rating": 36.6,
         "volume_ratio": 0.61,
         "grade": "WATCH"
       },
@@ -59568,7 +59568,7 @@
         "current_price": 45.94,
         "pivot_price": 48.01,
         "stop_loss_price": 44.41,
-        "rs_rating": 36.5,
+        "rs_rating": 36.4,
         "volume_ratio": 0.58,
         "grade": "WATCH"
       },
@@ -59578,7 +59578,7 @@
         "current_price": 88.15,
         "pivot_price": 93.03,
         "stop_loss_price": 86.05,
-        "rs_rating": 36.3,
+        "rs_rating": 36.2,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -59588,7 +59588,7 @@
         "current_price": 131.64,
         "pivot_price": 133.68,
         "stop_loss_price": 123.65,
-        "rs_rating": 36.1,
+        "rs_rating": 36.0,
         "volume_ratio": 0.58,
         "grade": "WATCH"
       },
@@ -59598,7 +59598,7 @@
         "current_price": 176.65,
         "pivot_price": 192.24,
         "stop_loss_price": 177.82,
-        "rs_rating": 35.9,
+        "rs_rating": 35.8,
         "volume_ratio": 0.63,
         "grade": "WATCH"
       },
@@ -59608,7 +59608,7 @@
         "current_price": 162.81,
         "pivot_price": 192.88,
         "stop_loss_price": 178.41,
-        "rs_rating": 35.8,
+        "rs_rating": 35.6,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -59618,7 +59618,7 @@
         "current_price": 98.86,
         "pivot_price": 123.97,
         "stop_loss_price": 114.67,
-        "rs_rating": 35.6,
+        "rs_rating": 35.5,
         "volume_ratio": 0.7,
         "grade": "WATCH"
       },
@@ -59628,7 +59628,7 @@
         "current_price": 86.52,
         "pivot_price": 126.38,
         "stop_loss_price": 116.9,
-        "rs_rating": 35.4,
+        "rs_rating": 35.3,
         "volume_ratio": 0.67,
         "grade": "WATCH"
       },
@@ -59638,7 +59638,7 @@
         "current_price": 176.91,
         "pivot_price": 196.09,
         "stop_loss_price": 181.38,
-        "rs_rating": 35.2,
+        "rs_rating": 35.1,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -59648,7 +59648,7 @@
         "current_price": 296.02,
         "pivot_price": 316.87,
         "stop_loss_price": 293.1,
-        "rs_rating": 35.0,
+        "rs_rating": 34.9,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -59658,7 +59658,7 @@
         "current_price": 36.69,
         "pivot_price": 40.53,
         "stop_loss_price": 37.49,
-        "rs_rating": 34.8,
+        "rs_rating": 34.7,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -59668,7 +59668,7 @@
         "current_price": 30.1,
         "pivot_price": 30.66,
         "stop_loss_price": 28.36,
-        "rs_rating": 34.7,
+        "rs_rating": 34.5,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -59678,7 +59678,7 @@
         "current_price": 90.84,
         "pivot_price": 97.37,
         "stop_loss_price": 90.07,
-        "rs_rating": 34.5,
+        "rs_rating": 34.3,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -59688,7 +59688,7 @@
         "current_price": 171.59,
         "pivot_price": 184.72,
         "stop_loss_price": 170.87,
-        "rs_rating": 34.3,
+        "rs_rating": 34.2,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -59698,7 +59698,7 @@
         "current_price": 139.56,
         "pivot_price": 141.34,
         "stop_loss_price": 130.74,
-        "rs_rating": 34.1,
+        "rs_rating": 34.0,
         "volume_ratio": 0.32,
         "grade": "WATCH"
       },
@@ -59708,8 +59708,8 @@
         "current_price": 479.48,
         "pivot_price": 534.31,
         "stop_loss_price": 494.24,
-        "rs_rating": 33.9,
-        "volume_ratio": 0.46,
+        "rs_rating": 33.8,
+        "volume_ratio": 0.47,
         "grade": "WATCH"
       },
       {
@@ -59718,7 +59718,7 @@
         "current_price": 61.72,
         "pivot_price": 68.25,
         "stop_loss_price": 63.13,
-        "rs_rating": 33.7,
+        "rs_rating": 33.6,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -59728,7 +59728,7 @@
         "current_price": 26.63,
         "pivot_price": 27.27,
         "stop_loss_price": 25.22,
-        "rs_rating": 33.5,
+        "rs_rating": 33.4,
         "volume_ratio": 0.59,
         "grade": "WATCH"
       },
@@ -59738,7 +59738,7 @@
         "current_price": 226.91,
         "pivot_price": 242.06,
         "stop_loss_price": 223.91,
-        "rs_rating": 33.4,
+        "rs_rating": 33.2,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -59748,7 +59748,7 @@
         "current_price": 118.22,
         "pivot_price": 130.46,
         "stop_loss_price": 120.68,
-        "rs_rating": 33.2,
+        "rs_rating": 33.0,
         "volume_ratio": 0.61,
         "grade": "WATCH"
       },
@@ -59758,7 +59758,7 @@
         "current_price": 100.92,
         "pivot_price": 102.35,
         "stop_loss_price": 94.67,
-        "rs_rating": 33.0,
+        "rs_rating": 32.9,
         "volume_ratio": 0.74,
         "grade": "WATCH"
       },
@@ -59768,7 +59768,7 @@
         "current_price": 166.42,
         "pivot_price": 176.65,
         "stop_loss_price": 163.4,
-        "rs_rating": 32.8,
+        "rs_rating": 32.7,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -59778,7 +59778,7 @@
         "current_price": 273.84,
         "pivot_price": 278.4,
         "stop_loss_price": 257.52,
-        "rs_rating": 32.6,
+        "rs_rating": 32.5,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -59788,7 +59788,7 @@
         "current_price": 156.29,
         "pivot_price": 182.4,
         "stop_loss_price": 168.72,
-        "rs_rating": 32.4,
+        "rs_rating": 32.3,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -59798,7 +59798,7 @@
         "current_price": 106.37,
         "pivot_price": 126.95,
         "stop_loss_price": 117.43,
-        "rs_rating": 32.2,
+        "rs_rating": 32.1,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -59808,7 +59808,7 @@
         "current_price": 71.58,
         "pivot_price": 80.6,
         "stop_loss_price": 74.55,
-        "rs_rating": 32.1,
+        "rs_rating": 31.9,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -59818,7 +59818,7 @@
         "current_price": 99.25,
         "pivot_price": 116.16,
         "stop_loss_price": 107.45,
-        "rs_rating": 31.9,
+        "rs_rating": 31.8,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -59828,7 +59828,7 @@
         "current_price": 129.56,
         "pivot_price": 140.05,
         "stop_loss_price": 129.55,
-        "rs_rating": 31.7,
+        "rs_rating": 31.6,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -59838,7 +59838,7 @@
         "current_price": 17.61,
         "pivot_price": 19.65,
         "stop_loss_price": 18.18,
-        "rs_rating": 31.5,
+        "rs_rating": 31.4,
         "volume_ratio": 0.88,
         "grade": "WATCH"
       },
@@ -59848,7 +59848,7 @@
         "current_price": 384.24,
         "pivot_price": 430.5,
         "stop_loss_price": 398.21,
-        "rs_rating": 31.3,
+        "rs_rating": 31.2,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -59858,7 +59858,7 @@
         "current_price": 220.18,
         "pivot_price": 270.82,
         "stop_loss_price": 250.51,
-        "rs_rating": 31.1,
+        "rs_rating": 31.0,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -59868,7 +59868,7 @@
         "current_price": 152.78,
         "pivot_price": 170.0,
         "stop_loss_price": 157.25,
-        "rs_rating": 31.0,
+        "rs_rating": 30.8,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -59878,7 +59878,7 @@
         "current_price": 266.4,
         "pivot_price": 302.37,
         "stop_loss_price": 279.69,
-        "rs_rating": 30.8,
+        "rs_rating": 30.6,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -59888,7 +59888,7 @@
         "current_price": 121.98,
         "pivot_price": 123.8,
         "stop_loss_price": 114.52,
-        "rs_rating": 30.6,
+        "rs_rating": 30.5,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -59898,7 +59898,7 @@
         "current_price": 176.7,
         "pivot_price": 191.07,
         "stop_loss_price": 176.74,
-        "rs_rating": 30.4,
+        "rs_rating": 30.3,
         "volume_ratio": 0.76,
         "grade": "WATCH"
       },
@@ -59908,7 +59908,7 @@
         "current_price": 278.82,
         "pivot_price": 284.54,
         "stop_loss_price": 263.2,
-        "rs_rating": 30.2,
+        "rs_rating": 30.1,
         "volume_ratio": 0.77,
         "grade": "WATCH"
       },
@@ -59918,7 +59918,7 @@
         "current_price": 106.18,
         "pivot_price": 113.28,
         "stop_loss_price": 104.78,
-        "rs_rating": 30.0,
+        "rs_rating": 29.9,
         "volume_ratio": 0.66,
         "grade": "WATCH"
       },
@@ -59928,7 +59928,7 @@
         "current_price": 419.66,
         "pivot_price": 485.13,
         "stop_loss_price": 448.75,
-        "rs_rating": 29.8,
+        "rs_rating": 29.7,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -59938,7 +59938,7 @@
         "current_price": 196.95,
         "pivot_price": 215.14,
         "stop_loss_price": 199.0,
-        "rs_rating": 29.7,
+        "rs_rating": 29.5,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -59948,7 +59948,7 @@
         "current_price": 67.55,
         "pivot_price": 74.84,
         "stop_loss_price": 69.23,
-        "rs_rating": 29.5,
+        "rs_rating": 29.3,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -59958,7 +59958,7 @@
         "current_price": 94.92,
         "pivot_price": 96.14,
         "stop_loss_price": 88.93,
-        "rs_rating": 29.3,
+        "rs_rating": 29.2,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -59968,7 +59968,7 @@
         "current_price": 146.81,
         "pivot_price": 151.73,
         "stop_loss_price": 140.35,
-        "rs_rating": 29.1,
+        "rs_rating": 29.0,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -59978,7 +59978,7 @@
         "current_price": 163.08,
         "pivot_price": 182.39,
         "stop_loss_price": 168.71,
-        "rs_rating": 28.9,
+        "rs_rating": 28.8,
         "volume_ratio": 0.31,
         "grade": "WATCH"
       },
@@ -59988,8 +59988,8 @@
         "current_price": 82.64,
         "pivot_price": 86.58,
         "stop_loss_price": 80.09,
-        "rs_rating": 28.7,
-        "volume_ratio": 0.51,
+        "rs_rating": 28.6,
+        "volume_ratio": 0.52,
         "grade": "WATCH"
       },
       {
@@ -59998,7 +59998,7 @@
         "current_price": 3081.88,
         "pivot_price": 3426.13,
         "stop_loss_price": 3169.17,
-        "rs_rating": 28.6,
+        "rs_rating": 28.4,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -60008,7 +60008,7 @@
         "current_price": 107.88,
         "pivot_price": 122.08,
         "stop_loss_price": 112.92,
-        "rs_rating": 28.4,
+        "rs_rating": 28.2,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -60018,7 +60018,7 @@
         "current_price": 40.31,
         "pivot_price": 42.3,
         "stop_loss_price": 39.13,
-        "rs_rating": 28.2,
+        "rs_rating": 28.0,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -60028,7 +60028,7 @@
         "current_price": 39.03,
         "pivot_price": 39.5,
         "stop_loss_price": 36.54,
-        "rs_rating": 28.0,
+        "rs_rating": 27.9,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -60038,7 +60038,7 @@
         "current_price": 24.08,
         "pivot_price": 24.91,
         "stop_loss_price": 23.04,
-        "rs_rating": 27.8,
+        "rs_rating": 27.7,
         "volume_ratio": 0.61,
         "grade": "WATCH"
       },
@@ -60048,7 +60048,7 @@
         "current_price": 31.52,
         "pivot_price": 33.62,
         "stop_loss_price": 31.1,
-        "rs_rating": 27.6,
+        "rs_rating": 27.5,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -60058,7 +60058,7 @@
         "current_price": 311.19,
         "pivot_price": 347.2,
         "stop_loss_price": 321.16,
-        "rs_rating": 27.4,
+        "rs_rating": 27.3,
         "volume_ratio": 0.59,
         "grade": "WATCH"
       },
@@ -60068,7 +60068,7 @@
         "current_price": 50.21,
         "pivot_price": 65.27,
         "stop_loss_price": 60.37,
-        "rs_rating": 27.3,
+        "rs_rating": 27.1,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -60078,7 +60078,7 @@
         "current_price": 22.06,
         "pivot_price": 23.49,
         "stop_loss_price": 21.73,
-        "rs_rating": 27.1,
+        "rs_rating": 26.9,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -60088,7 +60088,7 @@
         "current_price": 87.39,
         "pivot_price": 90.22,
         "stop_loss_price": 83.45,
-        "rs_rating": 26.9,
+        "rs_rating": 26.8,
         "volume_ratio": 0.91,
         "grade": "WATCH"
       },
@@ -60098,7 +60098,7 @@
         "current_price": 404.16,
         "pivot_price": 413.5,
         "stop_loss_price": 382.49,
-        "rs_rating": 26.7,
+        "rs_rating": 26.6,
         "volume_ratio": 0.36,
         "grade": "WATCH"
       },
@@ -60108,7 +60108,7 @@
         "current_price": 432.49,
         "pivot_price": 463.25,
         "stop_loss_price": 428.51,
-        "rs_rating": 26.5,
+        "rs_rating": 26.4,
         "volume_ratio": 0.63,
         "grade": "WATCH"
       },
@@ -60118,8 +60118,8 @@
         "current_price": 141.18,
         "pivot_price": 147.44,
         "stop_loss_price": 136.38,
-        "rs_rating": 26.3,
-        "volume_ratio": 0.4,
+        "rs_rating": 26.2,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
@@ -60128,7 +60128,7 @@
         "current_price": 33.34,
         "pivot_price": 36.21,
         "stop_loss_price": 33.49,
-        "rs_rating": 26.1,
+        "rs_rating": 26.0,
         "volume_ratio": 0.74,
         "grade": "WATCH"
       },
@@ -60138,8 +60138,8 @@
         "current_price": 115.26,
         "pivot_price": 126.67,
         "stop_loss_price": 117.17,
-        "rs_rating": 26.0,
-        "volume_ratio": 0.55,
+        "rs_rating": 25.8,
+        "volume_ratio": 0.57,
         "grade": "WATCH"
       },
       {
@@ -60148,7 +60148,7 @@
         "current_price": 107.91,
         "pivot_price": 113.68,
         "stop_loss_price": 105.15,
-        "rs_rating": 25.8,
+        "rs_rating": 25.6,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -60158,7 +60158,7 @@
         "current_price": 56.41,
         "pivot_price": 65.54,
         "stop_loss_price": 60.62,
-        "rs_rating": 25.6,
+        "rs_rating": 25.5,
         "volume_ratio": 0.67,
         "grade": "WATCH"
       },
@@ -60168,7 +60168,7 @@
         "current_price": 353.01,
         "pivot_price": 375.13,
         "stop_loss_price": 347.0,
-        "rs_rating": 25.4,
+        "rs_rating": 25.3,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -60178,7 +60178,7 @@
         "current_price": 80.39,
         "pivot_price": 90.71,
         "stop_loss_price": 83.91,
-        "rs_rating": 25.2,
+        "rs_rating": 25.1,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -60188,8 +60188,8 @@
         "current_price": 79.33,
         "pivot_price": 86.86,
         "stop_loss_price": 80.35,
-        "rs_rating": 25.0,
-        "volume_ratio": 0.56,
+        "rs_rating": 24.9,
+        "volume_ratio": 0.57,
         "grade": "WATCH"
       },
       {
@@ -60198,7 +60198,7 @@
         "current_price": 26.92,
         "pivot_price": 33.06,
         "stop_loss_price": 30.58,
-        "rs_rating": 24.9,
+        "rs_rating": 24.7,
         "volume_ratio": 0.79,
         "grade": "WATCH"
       },
@@ -60208,7 +60208,7 @@
         "current_price": 171.6,
         "pivot_price": 174.36,
         "stop_loss_price": 161.28,
-        "rs_rating": 24.7,
+        "rs_rating": 24.5,
         "volume_ratio": 0.39,
         "grade": "WATCH"
       },
@@ -60218,7 +60218,7 @@
         "current_price": 116.76,
         "pivot_price": 127.49,
         "stop_loss_price": 117.93,
-        "rs_rating": 24.5,
+        "rs_rating": 24.3,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -60228,7 +60228,7 @@
         "current_price": 81.39,
         "pivot_price": 87.38,
         "stop_loss_price": 80.83,
-        "rs_rating": 24.3,
+        "rs_rating": 24.2,
         "volume_ratio": 0.72,
         "grade": "WATCH"
       },
@@ -60238,7 +60238,7 @@
         "current_price": 295.67,
         "pivot_price": 334.89,
         "stop_loss_price": 309.77,
-        "rs_rating": 24.1,
+        "rs_rating": 24.0,
         "volume_ratio": 0.76,
         "grade": "WATCH"
       },
@@ -60248,7 +60248,7 @@
         "current_price": 53.32,
         "pivot_price": 61.5,
         "stop_loss_price": 56.89,
-        "rs_rating": 23.9,
+        "rs_rating": 23.8,
         "volume_ratio": 0.69,
         "grade": "WATCH"
       },
@@ -60258,7 +60258,7 @@
         "current_price": 13.02,
         "pivot_price": 13.54,
         "stop_loss_price": 12.52,
-        "rs_rating": 23.7,
+        "rs_rating": 23.6,
         "volume_ratio": 0.46,
         "grade": "WATCH"
       },
@@ -60268,7 +60268,7 @@
         "current_price": 66.35,
         "pivot_price": 74.14,
         "stop_loss_price": 68.58,
-        "rs_rating": 23.6,
+        "rs_rating": 23.4,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -60278,7 +60278,7 @@
         "current_price": 208.82,
         "pivot_price": 244.81,
         "stop_loss_price": 226.45,
-        "rs_rating": 23.4,
+        "rs_rating": 23.2,
         "volume_ratio": 0.29,
         "grade": "WATCH"
       },
@@ -60288,7 +60288,7 @@
         "current_price": 57.79,
         "pivot_price": 58.33,
         "stop_loss_price": 53.96,
-        "rs_rating": 23.2,
+        "rs_rating": 23.0,
         "volume_ratio": 0.61,
         "grade": "WATCH"
       },
@@ -60298,7 +60298,7 @@
         "current_price": 47.06,
         "pivot_price": 54.95,
         "stop_loss_price": 50.83,
-        "rs_rating": 23.0,
+        "rs_rating": 22.9,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -60308,7 +60308,7 @@
         "current_price": 93.26,
         "pivot_price": 102.19,
         "stop_loss_price": 94.53,
-        "rs_rating": 22.8,
+        "rs_rating": 22.7,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -60318,7 +60318,7 @@
         "current_price": 39.29,
         "pivot_price": 45.08,
         "stop_loss_price": 41.7,
-        "rs_rating": 22.6,
+        "rs_rating": 22.5,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -60328,8 +60328,8 @@
         "current_price": 305.86,
         "pivot_price": 328.31,
         "stop_loss_price": 303.69,
-        "rs_rating": 22.4,
-        "volume_ratio": 0.57,
+        "rs_rating": 22.3,
+        "volume_ratio": 0.65,
         "grade": "WATCH"
       },
       {
@@ -60338,7 +60338,7 @@
         "current_price": 175.47,
         "pivot_price": 225.84,
         "stop_loss_price": 208.9,
-        "rs_rating": 22.3,
+        "rs_rating": 22.1,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -60348,7 +60348,7 @@
         "current_price": 248.2,
         "pivot_price": 295.19,
         "stop_loss_price": 273.05,
-        "rs_rating": 22.1,
+        "rs_rating": 21.9,
         "volume_ratio": 0.35,
         "grade": "WATCH"
       },
@@ -60358,7 +60358,7 @@
         "current_price": 172.58,
         "pivot_price": 188.14,
         "stop_loss_price": 174.03,
-        "rs_rating": 21.9,
+        "rs_rating": 21.7,
         "volume_ratio": 0.39,
         "grade": "WATCH"
       },
@@ -60368,7 +60368,7 @@
         "current_price": 31.89,
         "pivot_price": 35.1,
         "stop_loss_price": 32.47,
-        "rs_rating": 21.7,
+        "rs_rating": 21.6,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -60378,7 +60378,7 @@
         "current_price": 445.43,
         "pivot_price": 456.79,
         "stop_loss_price": 422.53,
-        "rs_rating": 21.5,
+        "rs_rating": 21.4,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -60388,7 +60388,7 @@
         "current_price": 94.38,
         "pivot_price": 110.6,
         "stop_loss_price": 102.3,
-        "rs_rating": 21.3,
+        "rs_rating": 21.2,
         "volume_ratio": 0.66,
         "grade": "WATCH"
       },
@@ -60398,7 +60398,7 @@
         "current_price": 174.42,
         "pivot_price": 183.82,
         "stop_loss_price": 170.03,
-        "rs_rating": 21.2,
+        "rs_rating": 21.0,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -60408,7 +60408,7 @@
         "current_price": 688.13,
         "pivot_price": 705.93,
         "stop_loss_price": 652.99,
-        "rs_rating": 21.0,
+        "rs_rating": 20.8,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -60418,8 +60418,8 @@
         "current_price": 113.43,
         "pivot_price": 137.27,
         "stop_loss_price": 126.97,
-        "rs_rating": 20.8,
-        "volume_ratio": 0.54,
+        "rs_rating": 20.6,
+        "volume_ratio": 0.55,
         "grade": "WATCH"
       },
       {
@@ -60428,7 +60428,7 @@
         "current_price": 203.3,
         "pivot_price": 234.95,
         "stop_loss_price": 217.33,
-        "rs_rating": 20.6,
+        "rs_rating": 20.5,
         "volume_ratio": 0.72,
         "grade": "WATCH"
       },
@@ -60438,8 +60438,8 @@
         "current_price": 108.53,
         "pivot_price": 129.92,
         "stop_loss_price": 120.18,
-        "rs_rating": 20.4,
-        "volume_ratio": 0.41,
+        "rs_rating": 20.3,
+        "volume_ratio": 0.44,
         "grade": "WATCH"
       },
       {
@@ -60448,7 +60448,7 @@
         "current_price": 146.18,
         "pivot_price": 177.04,
         "stop_loss_price": 163.76,
-        "rs_rating": 20.2,
+        "rs_rating": 20.1,
         "volume_ratio": 0.58,
         "grade": "WATCH"
       },
@@ -60458,7 +60458,7 @@
         "current_price": 67.37,
         "pivot_price": 68.35,
         "stop_loss_price": 63.22,
-        "rs_rating": 20.0,
+        "rs_rating": 19.9,
         "volume_ratio": 0.41,
         "grade": "WATCH"
       },
@@ -60468,7 +60468,7 @@
         "current_price": 197.85,
         "pivot_price": 243.22,
         "stop_loss_price": 224.98,
-        "rs_rating": 19.9,
+        "rs_rating": 19.7,
         "volume_ratio": 0.6,
         "grade": "WATCH"
       },
@@ -60478,7 +60478,7 @@
         "current_price": 179.79,
         "pivot_price": 207.44,
         "stop_loss_price": 191.88,
-        "rs_rating": 19.7,
+        "rs_rating": 19.5,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -60488,8 +60488,8 @@
         "current_price": 78.87,
         "pivot_price": 81.97,
         "stop_loss_price": 75.82,
-        "rs_rating": 19.5,
-        "volume_ratio": 0.78,
+        "rs_rating": 19.3,
+        "volume_ratio": 0.79,
         "grade": "WATCH"
       },
       {
@@ -60498,7 +60498,7 @@
         "current_price": 122.96,
         "pivot_price": 134.58,
         "stop_loss_price": 124.49,
-        "rs_rating": 19.3,
+        "rs_rating": 19.2,
         "volume_ratio": 0.33,
         "grade": "WATCH"
       },
@@ -60508,7 +60508,7 @@
         "current_price": 47.63,
         "pivot_price": 50.07,
         "stop_loss_price": 46.31,
-        "rs_rating": 19.1,
+        "rs_rating": 19.0,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -60518,7 +60518,7 @@
         "current_price": 42.79,
         "pivot_price": 50.42,
         "stop_loss_price": 46.64,
-        "rs_rating": 18.9,
+        "rs_rating": 18.8,
         "volume_ratio": 0.65,
         "grade": "WATCH"
       },
@@ -60528,7 +60528,7 @@
         "current_price": 33.09,
         "pivot_price": 35.5,
         "stop_loss_price": 32.84,
-        "rs_rating": 18.8,
+        "rs_rating": 18.6,
         "volume_ratio": 0.43,
         "grade": "WATCH"
       },
@@ -60538,7 +60538,7 @@
         "current_price": 142.97,
         "pivot_price": 164.83,
         "stop_loss_price": 152.47,
-        "rs_rating": 18.6,
+        "rs_rating": 18.4,
         "volume_ratio": 0.77,
         "grade": "WATCH"
       },
@@ -60548,7 +60548,7 @@
         "current_price": 24.5,
         "pivot_price": 28.93,
         "stop_loss_price": 26.76,
-        "rs_rating": 18.4,
+        "rs_rating": 18.2,
         "volume_ratio": 0.59,
         "grade": "WATCH"
       },
@@ -60558,7 +60558,7 @@
         "current_price": 1375.28,
         "pivot_price": 1563.46,
         "stop_loss_price": 1446.2,
-        "rs_rating": 18.2,
+        "rs_rating": 18.0,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -60568,7 +60568,7 @@
         "current_price": 809.29,
         "pivot_price": 869.93,
         "stop_loss_price": 804.69,
-        "rs_rating": 18.0,
+        "rs_rating": 17.9,
         "volume_ratio": 0.39,
         "grade": "WATCH"
       },
@@ -60578,7 +60578,7 @@
         "current_price": 429.63,
         "pivot_price": 458.67,
         "stop_loss_price": 424.27,
-        "rs_rating": 17.8,
+        "rs_rating": 17.7,
         "volume_ratio": 0.46,
         "grade": "WATCH"
       },
@@ -60588,7 +60588,7 @@
         "current_price": 172.93,
         "pivot_price": 175.42,
         "stop_loss_price": 162.26,
-        "rs_rating": 17.6,
+        "rs_rating": 17.5,
         "volume_ratio": 0.43,
         "grade": "WATCH"
       },
@@ -60598,7 +60598,7 @@
         "current_price": 49.14,
         "pivot_price": 49.93,
         "stop_loss_price": 46.19,
-        "rs_rating": 17.5,
+        "rs_rating": 17.3,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -60608,7 +60608,7 @@
         "current_price": 130.48,
         "pivot_price": 158.58,
         "stop_loss_price": 146.69,
-        "rs_rating": 17.3,
+        "rs_rating": 17.1,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -60618,7 +60618,7 @@
         "current_price": 626.93,
         "pivot_price": 705.3,
         "stop_loss_price": 652.4,
-        "rs_rating": 17.1,
+        "rs_rating": 16.9,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -60628,7 +60628,7 @@
         "current_price": 146.46,
         "pivot_price": 149.49,
         "stop_loss_price": 138.28,
-        "rs_rating": 16.9,
+        "rs_rating": 16.7,
         "volume_ratio": 0.37,
         "grade": "WATCH"
       },
@@ -60638,8 +60638,8 @@
         "current_price": 166.79,
         "pivot_price": 192.01,
         "stop_loss_price": 177.61,
-        "rs_rating": 16.7,
-        "volume_ratio": 0.42,
+        "rs_rating": 16.6,
+        "volume_ratio": 0.43,
         "grade": "WATCH"
       },
       {
@@ -60648,7 +60648,7 @@
         "current_price": 813.62,
         "pivot_price": 926.99,
         "stop_loss_price": 857.47,
-        "rs_rating": 16.5,
+        "rs_rating": 16.4,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -60658,8 +60658,8 @@
         "current_price": 111.68,
         "pivot_price": 125.48,
         "stop_loss_price": 116.07,
-        "rs_rating": 16.3,
-        "volume_ratio": 0.44,
+        "rs_rating": 16.2,
+        "volume_ratio": 0.46,
         "grade": "WATCH"
       },
       {
@@ -60668,8 +60668,8 @@
         "current_price": 392.43,
         "pivot_price": 436.39,
         "stop_loss_price": 403.66,
-        "rs_rating": 16.2,
-        "volume_ratio": 0.53,
+        "rs_rating": 16.0,
+        "volume_ratio": 0.54,
         "grade": "WATCH"
       },
       {
@@ -60678,7 +60678,7 @@
         "current_price": 55.75,
         "pivot_price": 65.82,
         "stop_loss_price": 60.88,
-        "rs_rating": 16.0,
+        "rs_rating": 15.8,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -60688,7 +60688,7 @@
         "current_price": 191.4,
         "pivot_price": 223.25,
         "stop_loss_price": 206.51,
-        "rs_rating": 15.8,
+        "rs_rating": 15.6,
         "volume_ratio": 0.65,
         "grade": "WATCH"
       },
@@ -60698,7 +60698,7 @@
         "current_price": 232.53,
         "pivot_price": 274.27,
         "stop_loss_price": 253.7,
-        "rs_rating": 15.6,
+        "rs_rating": 15.4,
         "volume_ratio": 0.42,
         "grade": "WATCH"
       },
@@ -60708,7 +60708,7 @@
         "current_price": 84.12,
         "pivot_price": 89.09,
         "stop_loss_price": 82.41,
-        "rs_rating": 15.4,
+        "rs_rating": 15.3,
         "volume_ratio": 0.78,
         "grade": "WATCH"
       },
@@ -60718,8 +60718,8 @@
         "current_price": 47.68,
         "pivot_price": 53.43,
         "stop_loss_price": 49.42,
-        "rs_rating": 15.2,
-        "volume_ratio": 0.83,
+        "rs_rating": 15.1,
+        "volume_ratio": 0.84,
         "grade": "WATCH"
       },
       {
@@ -60728,7 +60728,7 @@
         "current_price": 88.07,
         "pivot_price": 98.6,
         "stop_loss_price": 91.2,
-        "rs_rating": 15.1,
+        "rs_rating": 14.9,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -60738,7 +60738,7 @@
         "current_price": 19.32,
         "pivot_price": 21.11,
         "stop_loss_price": 19.53,
-        "rs_rating": 14.9,
+        "rs_rating": 14.7,
         "volume_ratio": 0.59,
         "grade": "WATCH"
       },
@@ -60748,7 +60748,7 @@
         "current_price": 18.12,
         "pivot_price": 21.44,
         "stop_loss_price": 19.83,
-        "rs_rating": 14.7,
+        "rs_rating": 14.5,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -60758,7 +60758,7 @@
         "current_price": 342.59,
         "pivot_price": 415.51,
         "stop_loss_price": 384.35,
-        "rs_rating": 14.5,
+        "rs_rating": 14.3,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -60768,7 +60768,7 @@
         "current_price": 81.53,
         "pivot_price": 89.63,
         "stop_loss_price": 82.91,
-        "rs_rating": 14.3,
+        "rs_rating": 14.2,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -60778,7 +60778,7 @@
         "current_price": 47.19,
         "pivot_price": 50.73,
         "stop_loss_price": 46.93,
-        "rs_rating": 14.1,
+        "rs_rating": 14.0,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -60788,7 +60788,7 @@
         "current_price": 285.55,
         "pivot_price": 304.73,
         "stop_loss_price": 281.88,
-        "rs_rating": 13.9,
+        "rs_rating": 13.8,
         "volume_ratio": 0.57,
         "grade": "WATCH"
       },
@@ -60798,7 +60798,7 @@
         "current_price": 50.53,
         "pivot_price": 57.17,
         "stop_loss_price": 52.88,
-        "rs_rating": 13.8,
+        "rs_rating": 13.6,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -60808,7 +60808,7 @@
         "current_price": 62.57,
         "pivot_price": 72.86,
         "stop_loss_price": 67.4,
-        "rs_rating": 13.6,
+        "rs_rating": 13.4,
         "volume_ratio": 0.55,
         "grade": "WATCH"
       },
@@ -60818,7 +60818,7 @@
         "current_price": 107.61,
         "pivot_price": 110.5,
         "stop_loss_price": 102.21,
-        "rs_rating": 13.4,
+        "rs_rating": 13.2,
         "volume_ratio": 0.43,
         "grade": "WATCH"
       },
@@ -60828,7 +60828,7 @@
         "current_price": 48.41,
         "pivot_price": 63.8,
         "stop_loss_price": 59.02,
-        "rs_rating": 13.2,
+        "rs_rating": 13.0,
         "volume_ratio": 0.76,
         "grade": "WATCH"
       },
@@ -60838,7 +60838,7 @@
         "current_price": 281.75,
         "pivot_price": 301.38,
         "stop_loss_price": 278.78,
-        "rs_rating": 13.0,
+        "rs_rating": 12.9,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -60848,7 +60848,7 @@
         "current_price": 58.06,
         "pivot_price": 64.31,
         "stop_loss_price": 59.49,
-        "rs_rating": 12.8,
+        "rs_rating": 12.7,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -60858,7 +60858,7 @@
         "current_price": 30.61,
         "pivot_price": 35.47,
         "stop_loss_price": 32.81,
-        "rs_rating": 12.6,
+        "rs_rating": 12.5,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -60868,7 +60868,7 @@
         "current_price": 57.5,
         "pivot_price": 64.06,
         "stop_loss_price": 59.26,
-        "rs_rating": 12.5,
+        "rs_rating": 12.3,
         "volume_ratio": 0.46,
         "grade": "WATCH"
       },
@@ -60878,7 +60878,7 @@
         "current_price": 46.01,
         "pivot_price": 47.21,
         "stop_loss_price": 43.67,
-        "rs_rating": 12.3,
+        "rs_rating": 12.1,
         "volume_ratio": 0.6,
         "grade": "WATCH"
       },
@@ -60888,7 +60888,7 @@
         "current_price": 30.98,
         "pivot_price": 36.68,
         "stop_loss_price": 33.93,
-        "rs_rating": 12.1,
+        "rs_rating": 11.9,
         "volume_ratio": 0.79,
         "grade": "WATCH"
       },
@@ -60898,7 +60898,7 @@
         "current_price": 18.81,
         "pivot_price": 23.94,
         "stop_loss_price": 22.14,
-        "rs_rating": 11.9,
+        "rs_rating": 11.7,
         "volume_ratio": 0.63,
         "grade": "WATCH"
       },
@@ -60908,7 +60908,7 @@
         "current_price": 279.02,
         "pivot_price": 339.65,
         "stop_loss_price": 314.18,
-        "rs_rating": 11.7,
+        "rs_rating": 11.6,
         "volume_ratio": 0.62,
         "grade": "WATCH"
       },
@@ -60918,7 +60918,7 @@
         "current_price": 98.19,
         "pivot_price": 102.44,
         "stop_loss_price": 94.76,
-        "rs_rating": 11.5,
+        "rs_rating": 11.4,
         "volume_ratio": 0.43,
         "grade": "WATCH"
       },
@@ -60928,7 +60928,7 @@
         "current_price": 333.16,
         "pivot_price": 368.63,
         "stop_loss_price": 340.98,
-        "rs_rating": 11.4,
+        "rs_rating": 11.2,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -60938,7 +60938,7 @@
         "current_price": 14.79,
         "pivot_price": 16.42,
         "stop_loss_price": 15.19,
-        "rs_rating": 11.2,
+        "rs_rating": 11.0,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -60948,7 +60948,7 @@
         "current_price": 279.66,
         "pivot_price": 346.44,
         "stop_loss_price": 320.46,
-        "rs_rating": 11.0,
+        "rs_rating": 10.8,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -60958,7 +60958,7 @@
         "current_price": 26.34,
         "pivot_price": 31.19,
         "stop_loss_price": 28.85,
-        "rs_rating": 10.8,
+        "rs_rating": 10.6,
         "volume_ratio": 0.4,
         "grade": "WATCH"
       },
@@ -60968,7 +60968,7 @@
         "current_price": 62.71,
         "pivot_price": 75.36,
         "stop_loss_price": 69.71,
-        "rs_rating": 10.6,
+        "rs_rating": 10.4,
         "volume_ratio": 0.6,
         "grade": "WATCH"
       },
@@ -60978,7 +60978,7 @@
         "current_price": 149.19,
         "pivot_price": 167.21,
         "stop_loss_price": 154.67,
-        "rs_rating": 10.4,
+        "rs_rating": 10.3,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -60988,7 +60988,7 @@
         "current_price": 1493.68,
         "pivot_price": 1559.86,
         "stop_loss_price": 1442.87,
-        "rs_rating": 10.2,
+        "rs_rating": 10.1,
         "volume_ratio": 0.47,
         "grade": "WATCH"
       },
@@ -60998,7 +60998,7 @@
         "current_price": 8.68,
         "pivot_price": 8.93,
         "stop_loss_price": 8.26,
-        "rs_rating": 10.1,
+        "rs_rating": 9.9,
         "volume_ratio": 0.89,
         "grade": "WATCH"
       },
@@ -61008,7 +61008,7 @@
         "current_price": 13.44,
         "pivot_price": 15.91,
         "stop_loss_price": 14.72,
-        "rs_rating": 9.9,
+        "rs_rating": 9.7,
         "volume_ratio": 0.56,
         "grade": "WATCH"
       },
@@ -61018,7 +61018,7 @@
         "current_price": 40.24,
         "pivot_price": 46.64,
         "stop_loss_price": 43.14,
-        "rs_rating": 9.7,
+        "rs_rating": 9.5,
         "volume_ratio": 0.45,
         "grade": "WATCH"
       },
@@ -61028,7 +61028,7 @@
         "current_price": 169.58,
         "pivot_price": 205.43,
         "stop_loss_price": 190.02,
-        "rs_rating": 9.5,
+        "rs_rating": 9.3,
         "volume_ratio": 0.48,
         "grade": "WATCH"
       },
@@ -61038,7 +61038,7 @@
         "current_price": 28.49,
         "pivot_price": 38.1,
         "stop_loss_price": 35.24,
-        "rs_rating": 9.3,
+        "rs_rating": 9.2,
         "volume_ratio": 0.61,
         "grade": "WATCH"
       },
@@ -61048,7 +61048,7 @@
         "current_price": 277.85,
         "pivot_price": 351.39,
         "stop_loss_price": 325.04,
-        "rs_rating": 9.1,
+        "rs_rating": 9.0,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -61058,8 +61058,8 @@
         "current_price": 175.15,
         "pivot_price": 264.85,
         "stop_loss_price": 244.99,
-        "rs_rating": 9.0,
-        "volume_ratio": 0.75,
+        "rs_rating": 8.8,
+        "volume_ratio": 0.78,
         "grade": "WATCH"
       },
       {
@@ -61068,7 +61068,7 @@
         "current_price": 88.31,
         "pivot_price": 102.4,
         "stop_loss_price": 94.72,
-        "rs_rating": 8.8,
+        "rs_rating": 8.6,
         "volume_ratio": 0.58,
         "grade": "WATCH"
       },
@@ -61078,7 +61078,7 @@
         "current_price": 205.01,
         "pivot_price": 251.34,
         "stop_loss_price": 232.49,
-        "rs_rating": 8.6,
+        "rs_rating": 8.4,
         "volume_ratio": 0.66,
         "grade": "WATCH"
       },
@@ -61088,7 +61088,7 @@
         "current_price": 1183.71,
         "pivot_price": 1277.07,
         "stop_loss_price": 1181.29,
-        "rs_rating": 8.4,
+        "rs_rating": 8.2,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -61098,7 +61098,7 @@
         "current_price": 453.63,
         "pivot_price": 465.99,
         "stop_loss_price": 431.04,
-        "rs_rating": 8.2,
+        "rs_rating": 8.0,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -61108,7 +61108,7 @@
         "current_price": 139.4,
         "pivot_price": 155.6,
         "stop_loss_price": 143.93,
-        "rs_rating": 8.0,
+        "rs_rating": 7.9,
         "volume_ratio": 0.5,
         "grade": "WATCH"
       },
@@ -61118,7 +61118,7 @@
         "current_price": 74.19,
         "pivot_price": 91.47,
         "stop_loss_price": 84.61,
-        "rs_rating": 7.8,
+        "rs_rating": 7.7,
         "volume_ratio": 0.49,
         "grade": "WATCH"
       },
@@ -61128,8 +61128,8 @@
         "current_price": 50.77,
         "pivot_price": 63.37,
         "stop_loss_price": 58.62,
-        "rs_rating": 7.7,
-        "volume_ratio": 0.46,
+        "rs_rating": 7.5,
+        "volume_ratio": 0.48,
         "grade": "WATCH"
       },
       {
@@ -61138,7 +61138,7 @@
         "current_price": 29.55,
         "pivot_price": 30.55,
         "stop_loss_price": 28.26,
-        "rs_rating": 7.5,
+        "rs_rating": 7.3,
         "volume_ratio": 0.3,
         "grade": "WATCH"
       },
@@ -61148,7 +61148,7 @@
         "current_price": 353.26,
         "pivot_price": 380.0,
         "stop_loss_price": 351.5,
-        "rs_rating": 7.3,
+        "rs_rating": 7.1,
         "volume_ratio": 0.51,
         "grade": "WATCH"
       },
@@ -61158,7 +61158,7 @@
         "current_price": 58.86,
         "pivot_price": 71.26,
         "stop_loss_price": 65.92,
-        "rs_rating": 7.1,
+        "rs_rating": 6.9,
         "volume_ratio": 1.03,
         "grade": "WATCH"
       },
@@ -61168,7 +61168,7 @@
         "current_price": 160.87,
         "pivot_price": 177.8,
         "stop_loss_price": 164.47,
-        "rs_rating": 6.9,
+        "rs_rating": 6.7,
         "volume_ratio": 0.58,
         "grade": "WATCH"
       },
@@ -61178,7 +61178,7 @@
         "current_price": 37.99,
         "pivot_price": 43.93,
         "stop_loss_price": 40.64,
-        "rs_rating": 6.7,
+        "rs_rating": 6.6,
         "volume_ratio": 0.53,
         "grade": "WATCH"
       },
@@ -61188,7 +61188,7 @@
         "current_price": 36.72,
         "pivot_price": 41.73,
         "stop_loss_price": 38.6,
-        "rs_rating": 6.5,
+        "rs_rating": 6.4,
         "volume_ratio": 0.44,
         "grade": "WATCH"
       },
@@ -61198,7 +61198,7 @@
         "current_price": 63.03,
         "pivot_price": 65.75,
         "stop_loss_price": 60.82,
-        "rs_rating": 6.4,
+        "rs_rating": 6.2,
         "volume_ratio": 0.67,
         "grade": "WATCH"
       },
@@ -61208,7 +61208,7 @@
         "current_price": 97.78,
         "pivot_price": 114.69,
         "stop_loss_price": 106.09,
-        "rs_rating": 6.2,
+        "rs_rating": 6.0,
         "volume_ratio": 0.71,
         "grade": "WATCH"
       },
@@ -61218,7 +61218,7 @@
         "current_price": 139.43,
         "pivot_price": 164.08,
         "stop_loss_price": 151.77,
-        "rs_rating": 6.0,
+        "rs_rating": 5.8,
         "volume_ratio": 0.43,
         "grade": "WATCH"
       },
@@ -61228,7 +61228,7 @@
         "current_price": 282.04,
         "pivot_price": 299.55,
         "stop_loss_price": 277.08,
-        "rs_rating": 5.8,
+        "rs_rating": 5.6,
         "volume_ratio": 0.52,
         "grade": "WATCH"
       },
@@ -61238,7 +61238,7 @@
         "current_price": 33.42,
         "pivot_price": 40.22,
         "stop_loss_price": 37.2,
-        "rs_rating": 5.6,
+        "rs_rating": 5.4,
         "volume_ratio": 0.67,
         "grade": "WATCH"
       },
@@ -61248,7 +61248,7 @@
         "current_price": 183.45,
         "pivot_price": 214.37,
         "stop_loss_price": 198.29,
-        "rs_rating": 5.4,
+        "rs_rating": 5.3,
         "volume_ratio": 0.38,
         "grade": "WATCH"
       },
@@ -61258,18 +61258,8 @@
         "current_price": 115.26,
         "pivot_price": 130.77,
         "stop_loss_price": 120.96,
-        "rs_rating": 5.3,
-        "volume_ratio": 0.49,
-        "grade": "WATCH"
-      },
-      {
-        "symbol": "CAT",
-        "name": "Caterpillar",
-        "current_price": 584.0,
-        "pivot_price": 613.57,
-        "stop_loss_price": 567.55,
         "rs_rating": 5.1,
-        "volume_ratio": 0.36,
+        "volume_ratio": 0.51,
         "grade": "WATCH"
       },
       {
@@ -61299,7 +61289,7 @@
         "pivot_price": 123.58,
         "stop_loss_price": 114.31,
         "rs_rating": 4.5,
-        "volume_ratio": 0.41,
+        "volume_ratio": 0.42,
         "grade": "WATCH"
       },
       {
@@ -61388,7 +61378,7 @@
         "current_price": 181.22,
         "pivot_price": 241.22,
         "stop_loss_price": 223.13,
-        "rs_rating": 2.8,
+        "rs_rating": 2.9,
         "volume_ratio": 0.54,
         "grade": "WATCH"
       },
@@ -61489,7 +61479,7 @@
         "pivot_price": 73.49,
         "stop_loss_price": 67.98,
         "rs_rating": 0.0,
-        "volume_ratio": 0.52,
+        "volume_ratio": 0.53,
         "grade": "WATCH"
       }
     ]
@@ -65541,7 +65531,7 @@
       "close": 24936.33,
       "change": -154.3,
       "pct": -0.61,
-      "vol_pct": -18.3,
+      "vol_pct": -17.3,
       "date": "2026-12-29",
       "chart": {
         "dates": [
@@ -67285,7 +67275,7 @@
           7235620000.0,
           6351610000.0,
           7950300000.0,
-          6497754000.0
+          6575604000.0
         ],
         "vol_ma50": [
           9092416800.0,
@@ -67437,7 +67427,7 @@
           9313004200.0,
           9268670800.0,
           9210277600.0,
-          9150132680.0
+          9151689680.0
         ],
         "up_day": [
           false,
@@ -67599,7 +67589,7 @@
       "close": 7393.4,
       "change": -25.57,
       "pct": -0.34,
-      "vol_pct": -53.6,
+      "vol_pct": -52.9,
       "date": "2026-12-29",
       "chart": {
         "dates": [
@@ -69343,7 +69333,7 @@
           4013590000.0,
           2065920000.0,
           3919760000.0,
-          1819619000.0
+          1845033000.0
         ],
         "vol_ma50": [
           5388702000.0,
@@ -69495,7 +69485,7 @@
           5542838600.0,
           5465045400.0,
           5422327200.0,
-          5349078380.0
+          5349586660.0
         ],
         "up_day": [
           false,
