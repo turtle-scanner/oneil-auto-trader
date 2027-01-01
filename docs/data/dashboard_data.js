@@ -1,5 +1,5 @@
 window.ONEIL_DASHBOARD_DATA = {
-  "updated_at": "2027-01-01 14:33:38 KST",
+  "updated_at": "2027-01-01 18:46:21 KST",
   "mode": "PAPER",
   "kr": {
     "market": "KR",
